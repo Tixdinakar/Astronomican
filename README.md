@@ -1,6 +1,6 @@
 # 3D Anatomi Atlası
 
-Tarayıcıda çalışan, çevrilebilen 3D anatomi modeli: kemik, kas, bağ, sinir ve damar katmanları, kemik üzerindeki noktalar, kas yapışma yerleri ve sınama ("Bu ne?", "Bul") ve test bölümü (çoktan seçmeli, modelde bulma, eşleştirme, hangi kemikte; çalışma, sınav ve süreli mod). Kurul 3 ve Kurul 4 anatomi konularına göre hazır görünümler var.
+Tarayıcıda çalışan, çevrilebilen 3D anatomi modeli: kemik, kas, bağ, sinir ve damar katmanları, kemik üzerindeki noktalar, kas yapışma yerleri ve alıştırma (adını seç, modelde bul) ve test bölümü (çoktan seçmeli, modelde bulma, eşleştirme, hangi kemikte; çalışma, sınav ve süreli mod). Kurul 3 ve Kurul 4 anatomi konularına göre hazır görünümler var.
 
 - `index.html`, `stil.css`, `uygulama.js`: sayfa. `sahne.js`: bölgeler ve konular.
 - `test.js`: test bölümü. Yarım test `an3d.t1`, yanlışlar `an3d.y1`, sonuçlar `an3d.g1` olarak yalnız cihazda durur.
