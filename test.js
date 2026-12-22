@@ -14,7 +14,7 @@ const tc=(o,b,p)=>`<button class="chip" data-tt="${o}" aria-pressed="${!!p}">${b
 function tBas(m=''){const y=oku(TK),A=hepsi(),va=[...new Set(A.map(h=>h.t))],yn=Object.keys(oku(YK2)||{}).length;if(!tur||!va.some(t=>tur.has(t)))tur=new Set(va.filter(t=>va.some(k=>kat.has(k))?kat.has(t):true));if(tAyar.kap=='y'&&!yn)tAyar.kap='bu';
  P.innerHTML=(y?`<button class="big" data-tt="devam" style="margin:0 0 14px">Kaldığın yerden devam et (${y.a.filter(x=>x!=null).length} / ${y.q.length})</button>`:'')+(m?`<p style="color:var(--o)">${m}</p>`:'')
  +`<h3 style="margin-top:0">Nereden sorulsun?</h3><div class="sr">${tc('kap:bu',esc(G.ad),tAyar.kap=='bu')}${KONU.map(([a],i)=>tc('kap:'+i,a+' karma',tAyar.kap==i)).join('')}${yn?tc('kap:y',`Yanlışlarım (${yn})`,tAyar.kap=='y'):''}</div>${tAyar.kap=='bu'?`<p>Konuyu en üstteki düğmeden değiştir. Kas, bağ, sinir ve damar sorusu için soldan katmanını aç.</p>`:''}`
- +(tAyar.kap=='bu'&&va.length>1?`<h3>Ne sorulsun?</h3><div class="sr">${va.map(t=>tc('tur:'+t,TUR[t],tur.has(t))).join('')}</div>`:'')
+ +(tAyar.kap=='bu'&&va.length>1?`<h3>Ne sorulsun?</h3><div class="sr">${va.map(t=>tc('tur:'+t,TUR[t],tur.has(t))).join('')}</div>`:'')+(ayrTus()?`<div class="sr">${ayrTus()}</div>`:'')
  +(tAyar.kap!='y'?`<h3>Soru biçimi</h3><div class="sr">${Object.entries(TIP).map(([k,v])=>tc('tip:'+k,v,tAyar.tip.includes(k))).join('')}</div>`:'')
  +`<h3>Soru sayısı</h3><div class="sr">${[10,20,40].map(n=>tc('n:'+n,n,tAyar.n==n)).join('')}</div><h3>Mod</h3><div class="sr">${Object.entries(MOD).map(([k,v])=>tc('mod:'+k,v,tAyar.mod==k)).join('')}</div><p>${{c:'Her cevaptan sonra doğrusu görünür.',s:'Değerlendirme en sonda. Cevaplarını değiştirebilirsin.',z:'Süre bitince test kendiliğinden biter.'}[tAyar.mod]}</p>${tAyar.mod=='z'?`<p><label>Süre (dakika) <input id="dk" type="number" inputmode="numeric" min="1" max="180" value="${tAyar.dk}"></label></p>`:''}<button class="big" data-tt="basla">Başla</button>`}
 // soru üretimi
@@ -47,11 +47,11 @@ function tDevam(){const y=oku(TK);if(!y)return tBas();T={ek:'soru',...y};documen
 const ss=n=>`${n/60|0}:${String(n%60).padStart(2,'0')}`,tSure=()=>T.mod=='z'?ss(Math.max(0,T.dk*60-T.sn)):ss(T.sn);
 function tSay(){clearInterval(tSaat);tSaat=setInterval(()=>{if(!T||T.bitti||T.ek!='soru'||document.hidden)return;T.sn++;const e=$('#ts');if(e)e.textContent=tSure();if(T.sn%10==0)tKaydet();if(T.mod=='z'&&T.sn>=T.dk*60)tBitir()},1000)}
 const acik=i=>T.bitti||T.mod=='c'&&T.a[i]!=null&&(T.q[i].k!='esle'||T.a[i][4]);
-async function tGoster(i){const no=++tNo,q=T.q[i];T.i=i;T.ek='soru';T.sor=0;quiz=null;lab.innerHTML='';await tSahne(q.s);if(no!=tNo||!T)return;
+async function tGoster(i){const no=++tNo,q=T.q[i];T.i=i;T.ek='soru';T.sor=0;quiz=null;kesBirak();lab.innerHTML='';await tSahne(q.s);if(no!=tNo||!T)return;
  const b=D.find(x=>x.id==q.b);if(!b||!b.m){P.innerHTML='<h3>Bu sorunun modeli inmedi</h3><p>İnternetini kontrol et.</p><button class="big" data-tt="git:'+i+'">Yeniden dene</button>';return}
  const l=q.l?b.L.find(x=>x.la==q.l):null;mode=q.k=='bul'||q.k=='kem'?'bul':'ne';kaldir=false;gizli=D.filter(x=>(G.giz||[]).includes(x.id)&&x!=b);const a=T.a[i];
  quiz={b,l:q.p?b.L.find(x=>x.la==q.p[0]):l,t:q.t,bitti:acik(i)?1:0,gz:q.k=='kem',pins:q.p?q.p.map(x=>b.L.find(z=>z.la==x)):null,dogru:tDog(q,a)};if(quiz.pins)quiz.pins.forEach(x=>{delete x.g});if(q.k=='bul'&&a){if(a.p)quiz.tp=a.p;else quiz.sc=D.find(x=>x.id==a.id)}
- boya();cubuk();if(q.p)cerceve([b],{az:q.y[0],el:q.y[1]});else if(quiz.gz&&!quiz.bitti)kadraj(konu&&konu.y||[0,0]);else if(mode=='ne'||quiz.bitti)l?yakin(l,b,3.2):enIyi(b);else if(l)cerceve([b],{az:0,el:0});else kadraj(konu&&konu.y||[0,0]);tPanel();P.scrollTop=0}
+ boya();cubuk();if(q.p)cerceve([b],{az:q.y[0],el:q.y[1]});else if(quiz.gz&&!quiz.bitti)kadraj(konu&&konu.y||[0,0]);else if(mode=='ne'||quiz.bitti)l?yakin(l,b,3.2):enIyi(b);else if(l)cerceve([b],genisYon(b));else kadraj(konu&&konu.y||[0,0]);tPanel();P.scrollTop=0}
 function tPanel(){const i=T.i,q=T.q[i],a=T.a[i],ac=acik(i),n=T.q.length,b=quiz.b,d=tDog(q,a),l=quiz.l;
  const kok=q.k=='sec'?({n:'İşaretli yer neresi?',k:'Turuncu kemik hangisi?',m:'Turuncu kas hangisi?',b:'Turuncu bağ hangisi?',s:'Turuncu sinir hangisi?',d:'Turuncu damar hangisi?'}[q.t]):q.k=='bul'?'Modelde bul ve dokun':q.k=='esle'?'Numaralı yerleri adlarıyla eşleştir':'Bu oluşum hangi kemikte?';
  const optik=T.op?`<div class="op">${T.q.map((x,j)=>`<button data-tt="git:${j}" class="${j==i?'i ':''}${acik(j)?(tDog(x,T.a[j])?'d':T.a[j]==null?'':'y'):T.a[j]!=null?'c':''}">${j+1}</button>`).join('')}</div>`:'';

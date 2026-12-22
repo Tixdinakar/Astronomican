@@ -9,12 +9,12 @@ ust:{ad:'Üst ekstremite',b:['omuz','kol','onkol','el'],g:['omuz','pek','kolf','
 omuz:{ad:'Omuz',b:['omuz','kol'],h:['omuz'],g:['omuz','pek'],j:['omuz'],s:['ust'],d:['ust']},
 kol:{ad:'Kol',b:['omuz','kol','onkol'],h:['kol'],g:['kolf','kole'],j:['kol'],s:['ust'],d:['ust']},
 onkol:{ad:'Ön kol',b:['kol','onkol','el'],h:['onkol'],g:['onkolf','onkole'],j:['kol','onkol'],s:['ust'],d:['ust']},
-el:{ad:'El',b:['onkol','el'],h:['el'],g:['el'],j:['el'],s:['ust'],d:['ust']},
+el:{ad:'El',giz:['palmar-aponeurosis'],b:['onkol','el'],h:['el'],g:['el'],j:['el'],s:['ust'],d:['ust']},
 alt:{ad:'Alt ekstremite',b:['legen','uyluk','bacak','ayak'],g:['kal','ilp','uyo','uyi','uya','bao','bay','baa','ayak'],j:['legen','uyluk','bacak','ayak'],s:['alt'],d:['alt']},
 legen:{ad:'Pelvis ve kalça',b:['legen','omurga','uyluk'],h:['legen'],al:/^(?!vertebra-[ct]|vertebra-l[1-4]|atlas|axis)/,g:['kal','ilp'],j:['legen'],s:['alt'],d:['alt'],iki:1},
 uyluk:{ad:'Uyluk',b:['legen','uyluk','bacak'],h:['uyluk'],g:['uyo','uyi','uya'],j:['uyluk'],s:['alt'],d:['alt']},
 bacak:{ad:'Bacak',b:['uyluk','bacak','ayak'],h:['bacak'],g:['bao','bay','baa'],j:['bacak','uyluk'],s:['alt'],d:['alt']},
-ayak:{ad:'Ayak',b:['bacak','ayak'],h:['ayak'],g:['ayak'],j:['ayak'],s:['alt'],d:['alt']},
+ayak:{ad:'Ayak',giz:['plantar-aponeurosis'],b:['bacak','ayak'],h:['ayak'],g:['ayak'],j:['ayak'],s:['alt'],d:['alt']},
 hepsi:{ad:'Bütün vücut',...TUM,iki:1}};
 const YUZK=/^(maxilla|zygomatic|nasal|lacrimal|palatine|vomer|inferior-nasal|mandible|hyoid|upper|lower|greater-alar|lesser-alar|lateral-)/,BEYK=/^(frontal|parietal|occipital|temporal|sphenoid|ethmoid)/;
 // Konular: r bölge görünümü temel alınır, verilen alanlar üstüne yazılır; l açık katmanlar
