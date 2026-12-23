@@ -1,5 +1,5 @@
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 98f38fb..6685c80 100644
+index a77dc56..92152c9 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -66,7 +66,7 @@ index 98f38fb..6685c80 100644
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -262,7 +269,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -263,7 +270,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -76,13 +76,14 @@ index 98f38fb..6685c80 100644
  - Senkron: `syncNow` sürerken yeniden çağrılırsa aynı sözü (`SY.p`) döndürür; GitHub istekleri `fetchT` ile 20 sn'de keser. (Eskiden meşgulken hemen dönüyordu ve Düello'nun "senkron bekleniyor" yeniden çizimi sonsuz döngüye girip uygulamayı donduruyordu.) Düello ilk açılışta yalnız bir kez kendiliğinden eşitler (`SY.dt`).
  - Denetim betiği api.github.com isteklerini engeller; gerçek senkron verisine dokunmaz.
 diff --git a/app.css b/app.css
-index 37428c6..993752a 100644
+index 47d0865..1215a44 100644
 --- a/app.css
 +++ b/app.css
-@@ -876,3 +876,36 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
- .shell.fs ~ .zmp,.zmp.fs{top:12px}
- .fsz{right:calc(58px + env(safe-area-inset-right, 0px))}
- body:has(.shell.fs) .zmp{top:calc(58px + var(--sat, 0px))}
+@@ -881,3 +881,37 @@ body:has(.shell.fs) .zmp{top:calc(58px + var(--sat, 0px))}
+ .qmark{position:absolute;pointer-events:none;background:rgba(255,213,61,.26);box-shadow:0 0 0 2px rgba(214,158,0,.85);border-radius:4px;mix-blend-mode:multiply}
+ body:has(>.fsx) #spane .shead{padding-right:58px}
+ .spane .zmp{position:static;transform:none;width:auto;max-width:none;margin:8px 8px 0;box-shadow:none;flex:none}
++
 +/* ---------- 3D atlas ---------- */
 +.atp{flex:1;min-height:0;min-width:0;display:flex;position:relative;background:#0c1122}
 +.atp iframe{flex:1;border:0;width:100%;height:100%;background:#0c1122}
@@ -117,10 +118,10 @@ index 37428c6..993752a 100644
 +.pnb+.pnb{margin-left:0}
 +.pnb.on{background:var(--accent-soft);color:var(--accent)}
 diff --git a/app.js b/app.js
-index 83cd87a..96e5a35 100644
+index 435787e..10e31eb 100644
 --- a/app.js
 +++ b/app.js
-@@ -280,12 +280,14 @@ const strip = s => String(s || "").replace(/<\/?[a-z!][^>]*>/gi, " ").replace(/\
+@@ -289,12 +289,14 @@ const strip = s => String(s || "").replace(/<\/?[a-z!][^>]*>/gi, " ").replace(/\
  const exE = (e, o, ok) => { let n = 0; return String(e || "").replace(/<span class="ct" data-o="(\d)">[\s\S]*?<\/span>/g, (m, i) => ok ? "" : o == null || o < 0 ? (n++ ? "" : m) : +i === +o ? m : ""); };
  const LS = {
    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -136,7 +137,7 @@ index 83cd87a..96e5a35 100644
    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
    unfull: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
-@@ -594,7 +596,7 @@ function qhRecord(qh, key, ok, meta) {
+@@ -603,7 +605,7 @@ function qhRecord(qh, key, ok, meta) {
    const d = today(), h = qh[key] = Object.assign({ n: 0, k: 0 }, qh[key]);
    if (h.d === d) return false;
    h.d = d; h.n++; if (ok) h.k++; h.l = ok ? 1 : 0; h.t = meta.t; h.c = meta.c; h.at = Date.now();
@@ -145,7 +146,7 @@ index 83cd87a..96e5a35 100644
    return true;
  }
  // Bütün ekranlarda aynı konu adı: (ders, konu) için testlerde en çok geçen yazılış; katalogdaki "ta" eşlemesi
-@@ -664,7 +666,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
+@@ -673,7 +675,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
  const PKEY = id => "ml.p." + id;
  const engKey = k => "ml.e." + PID + "." + k;
  const blankProfile = (id, name) => ({ v: 1, id, name, at: Date.now(), srs: {}, tres: {}, hist: [], qh: {}, days: {}, bm: {}, real: {}, eng: {}, rot: {}, last: {}, rep: {}, rd: {}, tm: {}, dz: null, mix: null });
@@ -163,7 +164,7 @@ index 83cd87a..96e5a35 100644
  const PS = {
    get(k, d) { const v = P ? P[k] : undefined; return v === undefined || v === null ? d : v; },
    set(k, v) { if (!P) return; P[k] = v; P.at = Date.now(); clearTimeout(saveT2); saveT2 = setTimeout(saveProfile, 300); syncSoon(); },
-@@ -699,7 +710,7 @@ function mergeP(a, b) {
+@@ -708,7 +719,7 @@ function mergeP(a, b) {
    const o = Object.assign({}, a);
    o.name = (b.at > a.at ? b.name : a.name) || a.name || b.name;
    o.srs = mergeMap(a.srs, b.srs, "u");
@@ -172,7 +173,7 @@ index 83cd87a..96e5a35 100644
    o.cs = mergeMap(a.cs, b.cs, "u");
    const newer = (x, y) => !x ? y : !y ? x : (y.at || 0) > (x.at || 0) ? y : x;
    o.mix = newer(a.mix, b.mix); o.dz = newer(a.dz, b.dz);
-@@ -856,6 +867,7 @@ function shell() {
+@@ -865,6 +876,7 @@ function shell() {
      + '<a data-nav="duello" href="#/duello">' + icon("duel") + 'Düello</a>'
      + '<a data-nav="karma" href="#/karma">' + icon("mix") + 'Karma deneme</a>'
      + (S.cat.lex || S.cat.lat ? '<a data-nav="sozluk" href="#/sozluk">' + icon("lex") + 'Anatomi Latincesi</a>' : "")
@@ -180,7 +181,7 @@ index 83cd87a..96e5a35 100644
      + '<a data-nav="ara" href="#/ara">' + icon("search") + 'Ara</a>'
      + '<div class="sep"></div><a data-nav="ayarlar" href="#/ayarlar">' + icon("set") + 'Ayarlar</a></nav>'
      + '<div class="clockchip cc-s" hidden></div><div class="foot" id="side-foot"></div></aside>'
-@@ -874,10 +886,11 @@ function shell() {
+@@ -883,10 +895,11 @@ function shell() {
    clockTick();
  }
  // Alttaki "Diğer": yukarı doğru açılan menü (telefonun geri tuşu kapatır)
@@ -193,7 +194,17 @@ index 83cd87a..96e5a35 100644
      ["plan", "#/plan", "today", "Plan", "Haftalık çalışma planın"],
      ["ilerleme", "#/ilerleme", "chart", "İlerleme", "Seri, konu hakimiyeti, deneme geçmişi"],
      ["saat", "#/saat", "clock", "Saat", "Kronometre ve çalışma turu"],
-@@ -967,7 +980,7 @@ function navKey(h) {
+@@ -925,7 +938,8 @@ function setNav(key, immersive) {
+   tabH();
+ }
+ // testten açılan slayt paneli telefonda alttaki çubuğun üstünde biter
+-function tabH() { const t = $(".tabs"), c = $(".cc-m"); document.documentElement.style.setProperty("--tabh", ((t ? t.offsetHeight : 0) + (c && !c.hidden ? c.offsetHeight : 0)) + "px"); }
++// aşağı yuvarlanır: 56,5 px 57'ye yuvarlanınca panel ile alt çubuk arasından alttaki sayfa görünüyordu
++function tabH() { const y = e => (e && !e.hidden ? e.getBoundingClientRect().height : 0); document.documentElement.style.setProperty("--tabh", Math.floor(y($(".tabs")) + y($(".cc-m"))) + "px"); }
+ addEventListener("resize", () => tabH());
+ function bar(o) {
+   const back = o.back ? '<a class="ibtn bk" href="' + o.back + '" data-back aria-label="Geri">' + icon("back") + "</a>" : "";
+@@ -976,7 +990,7 @@ function navKey(h) {
    return "/" + a.join("/");
  }
  function findUp(href) {                                          // geride, yığında aynı ekran var mı
@@ -202,15 +213,15 @@ index 83cd87a..96e5a35 100644
    for (let k = S.nav - 1; k >= 1; k--) {
      const h = A[k];
      if (h && (h === href || (!exact && navKey(h) === navKey(href)))) return k;
-@@ -1076,6 +1089,7 @@ async function routeView() {
+@@ -1085,6 +1099,7 @@ async function routeView() {
      if (a === "kurulum") return viewInstall(true);
      if (a === "saat") return viewClock();
      if (a === "plan") return viewPlan(q);
-+    if (a === "atlas") return viewAtlas();
++    if (a === "atlas" && atlasOn()) return viewAtlas();
      if (a === "duello") return viewDuel();
      if (a === "kartlar") return viewKartlar(parts, q);
      viewHome();
-@@ -1549,13 +1563,15 @@ function viewCourse(g, cs) {
+@@ -1558,13 +1573,15 @@ function viewCourse(g, cs) {
        + (pc ? '<span class="pbar"><i class="' + (o && o.ok ? "ok" : "") + '" style="width:' + pc + '%"></i></span>' : "")
        + '<div class="tc-a">' + btn(d) + others.map(btn).join("")
        + (n || (L && L.length) ? '<button type="button" class="tcb" style="--kc:' + KIND.test.c + '" data-bq="' + d.id + '">' + icon("test") + "Soru <small>" + (st && st.done ? st.done + "/" + st.n : L ? L.length : n) + "</small></button>" : "")
@@ -227,7 +238,7 @@ index 83cd87a..96e5a35 100644
          + grp("Hazır testler", multi) + grp(groups.length ? "Diğer notlar" : "Notlar ve dosyalar", loose) + grp("Çıkmışlar", cxs);
      } else if (F.by === "konu") {
        rows = groups.sort((a, b) => (b.d.d || "").localeCompare(a.d.d || "")).map(G => {
-@@ -1801,6 +1817,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1810,6 +1827,7 @@ function mountDoc(el, it, page, opts) {
      const img = f.querySelector("img"); if (img) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); img.replaceWith(ph); }
      f.dataset.l = ""; loadP(f);
    };
@@ -235,7 +246,7 @@ index 83cd87a..96e5a35 100644
    return { goto, reload, notes: drawNotes, destroy() { io.disconnect(); ro && ro.disconnect(); el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); }, get page() { return curP; } };
  }
  /* ---------- sayfa notları (1.8): slayt/not sayfasına açıklayıcı not; "Arkadaşım da görsün" ise senkronla öbür profile gider ----------
-@@ -2066,6 +2083,7 @@ function closeSlide(fromPop) {
+@@ -2127,6 +2145,7 @@ function closeSlide(fromPop) {
    if (!p || p.hidden) return;
    if (p._full) spFull(p, false, fromPop === true);
    if (p._v) { p._v.destroy(); p._v = null; }
@@ -243,7 +254,16 @@ index 83cd87a..96e5a35 100644
    if (p.dataset.float) p.remove(); else { p.hidden = true; p.innerHTML = ""; }
    if (fromPop !== true && slideTok) { const t = slideTok; slideTok = null; ovDone(t); }
  }
-@@ -2118,6 +2136,7 @@ function fsExit(fromPop) {
+@@ -2146,6 +2165,8 @@ function fsAnchor() {
+   const go = () => { const t2 = d.getBoundingClientRect().top, r2 = pg.getBoundingClientRect(); d.scrollTop += (r2.top + f * r2.height) - t2; };
+   return () => { go(); requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 800); };
+ }
++// dokunuşu kendi belgesinde kalan çerçeveler (test, atlas ekranı, slaytın yanındaki atlas) dahil bütün belgeler
++const fsDocs = () => [document].concat($$(".tpane iframe,#spane .atp iframe").map(f => { try { return f.contentDocument; } catch (e) { return null; } }).filter(Boolean));
+ function fsFrame(on) { const fr = $(".tpane iframe"); try { if (fr && fr.contentDocument) fr.contentDocument.documentElement.classList.toggle("mlfs", on); } catch (e) {} }
+ function fsEnter() {
+   if (FS) return;
+@@ -2179,6 +2200,7 @@ function fsExit(fromPop) {
    f.x.remove(); if (f.z) f.z.remove(); { const zp = document.getElementById("zmp"); if (zp) zp.remove(); } fsFrame(false);
    if (document.fullscreenElement) { try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
    if (!fromPop) ovDone(f.tok); else { const i = OV.indexOf(f.tok); if (i >= 0) OV.splice(i, 1); }
@@ -251,7 +271,28 @@ index 83cd87a..96e5a35 100644
  }
  function fsReq() { try { const de = document.documentElement, p = de.requestFullscreen && de.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
  // Başka uygulamaya geçince Android tam ekranı kendisi kapatır. Bu bir "çıkış" değil: görünüm tam ekran kalır,
-@@ -2156,6 +2175,10 @@ window.MLBridge = function (win) {
+@@ -2188,9 +2210,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
+ function fsRearm() {
+   if (!FS || FS.arm || document.fullscreenElement) return;
+   const f = FS, g = () => { fsDisarm(f); if (FS === f && !document.fullscreenElement) fsReq(); };
+-  const fr = $(".tpane iframe"), docs = [document];
+-  try { if (fr && fr.contentDocument) docs.push(fr.contentDocument); } catch (e) {}
+-  f.arm = docs.map(d => { d.addEventListener("pointerup", g, true); d.addEventListener("click", g, true); return [d, g]; });
++  f.arm = fsDocs().map(d => { d.addEventListener("pointerup", g, true); d.addEventListener("click", g, true); return [d, g]; });
+ }
+ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (document.visibilityState === "visible" && FS && FS.lost) fsRearm(); });
+ // 2.6.3: tam ekrandayken yanda Gemini açılıp kapanınca Android üstte (durum çubuğunun yerinde) gri şerit bırakıyor; pencere eski
+@@ -2200,8 +2220,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
+ let FW = null, FWR = false;                                      // FW: tam ekranın asıl ölçüsü, FWR: tazeleme sürüyor
+ function fwArm() {
+   if (!FW || FW.arm || FWR) return;
+-  const w = FW, docs = [document], fr = $(".tpane iframe");
+-  try { if (fr && fr.contentDocument) docs.push(fr.contentDocument); } catch (e) {}
++  const w = FW, docs = fsDocs();
+   let tx = 0, ty = 0, el = null;
+   const ts = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; el = null; };
+   const tm = e => {
+@@ -2277,6 +2296,10 @@ window.MLBridge = function (win) {
      if (fz) { e.preventDefault(); return fbClick(C, fz); }
      const rb = e.target.closest && e.target.closest("[data-mlr]");
      if (rb) { e.preventDefault(); return reportQ(C, rb.dataset.mlr); }
@@ -262,7 +303,7 @@ index 83cd87a..96e5a35 100644
      const gb = e.target.closest && e.target.closest("[data-mlg]");
      if (gb) { e.preventDefault(); guessAdd(C, gb.dataset.mlg); gb.outerHTML = '<span class="ml-rep ml-gsd">Tekrar listesine eklendi · yarın sorulacak</span>'; return; }
      const ob = e.target.closest && e.target.closest("[data-mlo]");
-@@ -2199,6 +2222,13 @@ window.MLBridge = function (win) {
+@@ -2320,6 +2343,13 @@ window.MLBridge = function (win) {
        }).join("");
        return '<div class="panel"><h2>Bakman gereken slaytlar</h2><div class="ml-decks">' + rows + '</div><p class="ml-note">Numaraya dokununca deste o sayfada açılır; bu destedeki bütün işaretli sayfalar vurgulu olur, üstteki ‹ › ile aralarında geçersin. Kesikli çerçeveli (~) numaralar tahminidir.</p></div>';
      },
@@ -276,7 +317,7 @@ index 83cd87a..96e5a35 100644
      rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
      fb(run, ok, n) { return fbPanel(C, run, ok, n); },
      save(state) { onEngineSave(C, state); },
-@@ -2266,7 +2296,7 @@ function onEngineSave(C, st) {
+@@ -2387,7 +2417,7 @@ function onEngineSave(C, st) {
      const key = C.src ? C.src[id] : C.it.id + "|" + id;
      if (r.mlc.indexOf(id) < 0) {
        r.mlc.push(id); nNew++; chq = true;
@@ -285,7 +326,7 @@ index 83cd87a..96e5a35 100644
      }
      if (a === q.a) {                             // doğrular tekrar listesine girmez; "emin değilim" dediysen girer (Tahmin ettim gibi, yarın)
        if ((r.uns && r.uns[id]) || (r.om && r.om[id] && Object.values(r.om[id]).includes("u"))) { const e = srs[key]; if (!(e && e.r === r.mlid)) { srs[key] = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { m: 0, due: addDays(td, 1), u: Date.now(), r: r.mlid }); ch = true; } }
-@@ -2370,6 +2400,7 @@ async function viewTest(id) {
+@@ -2491,6 +2521,7 @@ async function viewTest(id) {
      blob = await loadTest(it);
      blob = Object.assign({}, blob, { data: blob.data.map(q => { const t = tname(it.c, q.t); return t === q.t ? q : Object.assign({}, q, { t }); }) });
    }
@@ -293,7 +334,7 @@ index 83cd87a..96e5a35 100644
    const tpl = await engineTpl();
    if (parseHash().parts[1] !== id) return;
    const byQ = {}; blob.data.forEach(q => { byQ[q.id] = q; });
-@@ -2476,6 +2507,7 @@ function reportText() {
+@@ -2597,6 +2628,7 @@ function reportText() {
    const reps = openReps(), errs = LS.get("ml.errs", []);
    const L = ["MedLock hata bildirimleri · " + (P.name || "") + " · " + fdate(today(), true) + " · sürüm " + (APPV || "?"), ""];
    reps.forEach((r, i) => {
@@ -301,7 +342,7 @@ index 83cd87a..96e5a35 100644
      if (r.k === "fb") {
        L.push((i + 1) + ") Test yorumu · " + r.c + " · " + r.t + " [" + r.tid + "]" + (r.sc ? " · sonuç " + r.sc : ""));
        if (r.z) L.push("   Zorluk: " + r.z); if (r.s && r.s.length) L.push("   Sorular: " + r.s.join(", ")); if (r.n) L.push("   Not: " + r.n); L.push(""); return;
-@@ -2749,7 +2781,7 @@ function viewReview() {
+@@ -2870,7 +2902,7 @@ function viewReview() {
      + '<div class="stat3"><div class="card"><b style="color:var(--flame)">' + due.length + '</b><span>bugün</span></div><div class="card"><b>' + tomorrow + '</b><span>yarın</span></div><div class="card"><b>' + week + "</b><span>bu hafta</span></div></div>"
      + '<div class="row-btns" style="margin:14px 0 4px">' + (due.length ? '<a class="btn flame" href="#/tekrar?s=1">' + icon("rep") + "Tekrara başla (" + due.length + ")</a>" : "")
      + (active.length ? '<a class="btn' + (due.length ? "" : " primary") + '" href="#/tekrar?s=1&all=1">Hepsini çalış (' + active.length + ")</a>" : "") + "</div>"
@@ -310,7 +351,7 @@ index 83cd87a..96e5a35 100644
      + (byC.size ? '<h2 class="sec">Derslere göre</h2><div class="card">' + Array.from(byC.entries()).sort((a, b) => b[1].due - a[1].due || b[1].all - a[1].all).map(([c, o]) =>
        '<div class="crow"><i class="cdot" style="background:' + ccol(c) + '"></i><div class="txt"><b>' + esc(c) + '</b></div><span class="n">' + o.due + " / " + o.all + '</span><a class="btn" href="#/tekrar?s=1&c=' + encodeURIComponent(c) + (o.due ? "" : "&all=1") + '">Çalış</a><button type="button" class="ibtn" data-ux="' + esc(c) + '" title="Tekrardan çıkar" aria-label="' + esc(c) + ' tekrardan çıkar">' + icon("close") + "</button></div>").join("") + "</div>" : "")
      + offRevHTML(s)
-@@ -2884,6 +2916,7 @@ async function viewSession(q) {
+@@ -3005,6 +3037,7 @@ async function viewSession(q) {
    await Promise.all(items.map(loadTest));
    if (items.some(i => i.k === "lex")) S.lex = await loadLex();
    if (items.some(i => i.k === "lat")) S.lat = await loadLat();
@@ -318,7 +359,7 @@ index 83cd87a..96e5a35 100644
    const queue = keys.map(k => ({ k, again: false }));
    let pos = 0, nOk = 0, nBad = 0;
    const draw = () => {
-@@ -2918,7 +2951,7 @@ async function viewSession(q) {
+@@ -3039,7 +3072,7 @@ async function viewSession(q) {
        + qHTML(qq) + '<ul class="opts rvopts">' + ord.map((oi, i) => '<li class="rvrow hast"><button class="opt" data-i="' + i + '"><span class="bub">' + L[i] + "</span><span>" + qq.o[oi] + '</span></button><span class="rvt"><button class="otool u" data-t="u" data-i="' + i + '" aria-label="' + L[i] + ' şıkkından emin değilim">?</button><button class="otool x" data-t="x" data-i="' + i + '" aria-label="' + L[i] + ' şıkkını ele">✕</button></span></li>').join("")
        + '</ul><div id="fbx"></div></div><div id="rvscr"></div><div class="qnav rvpre"><button class="btn" id="rvskip" title="Bu soruyu oturumun sonuna at">Sona at</button><button class="btn" id="rvidk">Bilmiyorum</button></div>';
      // 2.5 (14 Ara, Buğra): tekrarda da şık başına ? (emin değilim) ve ✕ (ele); elenen şık seçilemez; Bilmiyorum; Sona at
@@ -327,7 +368,7 @@ index 83cd87a..96e5a35 100644
      scrRv($("#rvscr", box), cur.k, qq);
      const paint = () => $$(".rvrow", box).forEach(li => { const i = +li.querySelector(".opt").dataset.i, m = om[i];
        li.querySelector(".opt").classList.toggle("elim", m === "x"); li.querySelector(".opt").classList.toggle("ounsure", m === "u");
-@@ -2932,10 +2965,19 @@ async function viewSession(q) {
+@@ -3053,10 +3086,19 @@ async function viewSession(q) {
        $$(".rvt", box).forEach(x => x.remove()); $$(".rvrow", box).forEach(x => x.classList.remove("hast"));
        const pre = $(".rvpre", box); if (pre) pre.innerHTML = '<button class="btn primary" id="nx">Sonraki</button>';
        $$(".opt", box).forEach((x, j) => { x.disabled = true; if (j === ca) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); else x.classList.add("dim"); });
@@ -349,7 +390,7 @@ index 83cd87a..96e5a35 100644
        const g = $("#gss"); if (g) { if (unsure) { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; } else g.onclick = () => { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; }; }
        $("#nx").onclick = () => { pos++; draw(); $("#rv").parentNode.scrollTop = 0; };
      };
-@@ -3403,7 +3445,8 @@ function latDecodeHTML(D, input, opts) {
+@@ -3524,7 +3566,8 @@ function latDecodeHTML(D, input, opts) {
    const norm = dec.toks.map(t => t.w).join(" "), ei = D.exBy[norm];
    const read = ei != null ? D.ex[ei][1] : latReading(D, dec);
    const rows = dec.toks.map(t => latGloss(D, t));
@@ -359,7 +400,7 @@ index 83cd87a..96e5a35 100644
      + (read ? '<div class="lxread">' + (ei != null ? "" : '<span class="tag">kabaca</span>') + esc(read) + "</div>" : "")
      + '<div class="lxw">' + rows.map(r => '<div class="lxwr' + (r.miss ? " miss" : "") + '"><div class="a"><b>' + esc(r.lat) + "</b>"
        + (r.lem && r.lem !== r.lat ? '<span class="muted"> ← ' + esc(r.lem) + "</span>" : "") + (r.gram ? '<span class="gr">' + esc(r.gram) + "</span>" : "") + "</div>"
-@@ -3483,6 +3526,295 @@ function latQuestion(D, mode) {
+@@ -3604,6 +3647,295 @@ function latQuestion(D, mode) {
  }
  const LATMODES = [["lt", "Terimi çöz", "Latince terim → Türkçesi"], ["tl", "Terimi bul", "Türkçe → Latince terim"], ["kel", "Kelimeler", "Latince kelime → anlamı"], ["dil", "Çoğul ve -in hâli", "fossa → fossae, foramen → foramina"]];
  
@@ -626,7 +667,7 @@ index 83cd87a..96e5a35 100644
 +  pane.hidden = false;
 +  pane.innerHTML = '<div class="shead"><button class="ibtn" data-sclose aria-label="Kapat">' + icon(innerWidth < 900 ? "back" : "close") + '</button><div class="t">' + esc(ad || "3D atlas") + '<small>3D atlas</small></div><button type="button" class="ibtn" data-sfull title="Tam ekran" aria-label="Tam ekran">' + icon("expand") + '</button></div><div class="atp"></div>';
 +  atlasMount($(".atp", pane), adres, false);
-+  pane._v = { destroy: atlasUnmount };
++  pane._v = { destroy: atlasUnmount }; pane._fit = null;
 +  if (pane.dataset.float) $("#shell").classList.add("yan");      // tablette slayt solda daralır, model sağda
 +  $("[data-sclose]", pane).onclick = () => { if (AT.tok) { const tk = AT.tok; AT.tok = null; ovDone(tk); } ovAfter(() => closeSlide(false)); };
 +  $("[data-sfull]", pane).onclick = () => (pane._full ? spFull(pane, false) : spFull(pane, true));
@@ -655,7 +696,7 @@ index 83cd87a..96e5a35 100644
  /* ---------- terimler sayfası ---------- */
  async function viewLexicon(q) {
    if (!S.cat.lex && !S.cat.lat) return notFound();
-@@ -3599,12 +3931,13 @@ function latSheet(title, html) {
+@@ -3720,12 +4052,13 @@ function latSheet(title, html) {
    let tok = null;
    const close = fromPop => { if (!bg.isConnected) return; bg.remove(); if (!fromPop) ovDone(tok); };
    bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) close(false); };
@@ -670,7 +711,7 @@ index 83cd87a..96e5a35 100644
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -4212,14 +4545,14 @@ async function viewSettings() {
+@@ -4333,14 +4666,14 @@ async function viewSettings() {
    $("#lo").onclick = async () => {
      if (!sure) { sure = true; $("#lo").textContent = "Emin misin? Tekrar dokun"; return; }
      LS.del("ml.k");
@@ -687,7 +728,7 @@ index 83cd87a..96e5a35 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4351,6 +4684,7 @@ async function pruneCache() {
+@@ -4472,6 +4805,7 @@ async function pruneCache() {
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
      S.cat.items.forEach(it => { if (it.x) want.set("d/" + it.x, it.v); });
      ["lat", "lex"].forEach(k => { if (S.cat[k]) want.set("d/" + S.cat[k].x, S.cat[k].v); });
@@ -695,7 +736,7 @@ index 83cd87a..96e5a35 100644
      let n = 0;
      for (const req of keys) {
        const u = new URL(req.url), m = u.pathname.match(/\/(d\/[^/]+)(\/[^/]+)?$/);
-@@ -4375,7 +4709,7 @@ async function checkUpdate2(manual) {
+@@ -4496,7 +4830,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
@@ -924,11 +965,23 @@ index 1cb4614..1325eab 100644
      v = hashlib.sha256(json.dumps(D, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
 diff --git a/tools/atlas_adlar.py b/tools/atlas_adlar.py
 new file mode 100644
-index 0000000..18167a0
+index 0000000..ca7757b
 --- /dev/null
 +++ b/tools/atlas_adlar.py
-@@ -0,0 +1,1340 @@
-+"""Latince ad → 3D atlas adresi. ELLE DÜZENLEME: Tixdinakar/Astronomican › kaynak/uyum.py medlock yazar."""
+@@ -0,0 +1,1352 @@
++"""Latince ad → 3D atlas adresi. ELLE DÜZENLEME: Tixdinakar/Astronomican › kaynak/uyum.py medlock yazar. Aranan ad önce duz() ile yazılır."""
++import re, unicodedata
++
++KIS = {"m.": "musculus", "mm.": "musculi", "n.": "nervus", "nn.": "nervi", "a.": "arteria", "aa.": "arteriae", "v.": "vena", "vv.": "venae", "lig.": "ligamentum", "ligg.": "ligamenta", "r.": "ramus", "rr.": "rami", "art.": "articulatio", "proc.": "processus", "for.": "foramen"}
++
++
++def duz(s):
++    """MedLock'taki latNorm ile birebir aynı olmalı: küçük harf, aksansız, parantezsiz, kısaltmalar açık, tek boşluk."""
++    s = re.sub(r"\([^)]*\)", " ", s).lower().replace("ı", "i")
++    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
++    return re.sub(r"[^a-z0-9.]+", " ", " ".join(KIS.get(w, w) for w in s.split())).replace(".", "").strip()
++
++
 +ADLAR = {
 + "acetabulum": "y=hip-bone&n=Acetabulum",
 + "acromion": "y=scapula&n=Acromion",

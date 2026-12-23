@@ -5,7 +5,7 @@
   python3 kaynak/uyum.py damga                     # sürüm damgaları (veri/ozet.js, index.html); her değişiklikten sonra
 Ad kuralı: önce hocanın slaytı, sonra MedLock sözlüğü (tools/anatomi.py › EX), sonra atlas. Aynı yapının Türkçesi her yerde aynı başlar;
 atlas parantez içinde ek bilgi verebilir. Bir Latince ad değişirse eskisi ESKI'ye yazılır (kayıtlar ve bağlantılar kopmasın)."""
-import hashlib, json, os, re, sys, unicodedata
+import hashlib, inspect, json, os, re, sys, unicodedata
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 yol = lambda *a: os.path.join(KOK, *a)
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
@@ -137,7 +137,8 @@ def adlar(medlock):
 def medlock(klasor):
     A = json.load(open(yol("veri/adlar.json"), encoding="utf-8"))
     with open(os.path.join(klasor, "tools", "atlas_adlar.py"), "w", encoding="utf-8") as f:
-        f.write('"""Latince ad → 3D atlas adresi. ELLE DÜZENLEME: Tixdinakar/Astronomican › kaynak/uyum.py medlock yazar."""\nADLAR = {\n')
+        f.write('"""Latince ad → 3D atlas adresi. ELLE DÜZENLEME: Tixdinakar/Astronomican › kaynak/uyum.py medlock yazar. Aranan ad önce duz() ile yazılır."""\n'
+                "import re, unicodedata\n\nKIS = " + json.dumps(KIS, ensure_ascii=False) + "\n\n\n" + inspect.getsource(duz) + "\n\nADLAR = {\n")
         f.writelines(f" {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)},\n" for k, v in A.items()); f.write("}\n")
     print(len(A), "ad kopyalandı")
 

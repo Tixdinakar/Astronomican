@@ -24,7 +24,7 @@ Kayıtlar ve bağlantılar bunlara dayanır; **değiştirilmez**, yalnız ekleni
 - Nokta: üstünde durduğu yapının içindeki Latince adıyla (`Fossa infraspinata`). Ad değişirse eskisi `dizin.json` › `es`'e yazılır, eski kayıtlar çalışmayı sürdürür.
 - Konu: `sahne.js` › `KONU` › `id` (`ust-kemik`, `fossa-poplitea`). Sıra ve ad değişebilir, id değişmez.
 - **Atlas adresi:** `y=<yapı>[&n=<nokta>]` · `k=<konu>` · `b=<bölge>` · `t=y` (yanlışlarını sor). Atlasta `#y=…`, MedLock'ta `#/atlas?y=…`. `y` Latince ad da olabilir.
-- `veri/adlar.json`: Latince ad → adres. MedLock bunu sözlüğüne kopyalar; slaytta geçen terimden atlasa bununla gidilir. Ad sadeleştirme kuralı iki tarafta birebir aynıdır (`kaynak/uyum.py duz` = `app.js latNorm`).
+- `veri/adlar.json`: Latince ad → adres. MedLock bunu sözlüğüne kopyalar; slaytta geçen terimden atlasa bununla gidilir. Ad sadeleştirme kuralı iki tarafta birebir aynıdır (`kaynak/uyum.py duz` = `app.js latNorm`); kural listeyle birlikte MedLock'a kopyalanır (`tools/atlas_adlar.py`), yardımcının denetimi de onu kullanır.
 - Soru ve slayt: MedLock'un kendi kimliği (`bk2cx-025`; deste id + sayfa). Şıklar **yazıldığı sırayla 0–4** anılır; harf yalnız ekranda konur, çünkü Tekrar şıkları karıştırır.
 
 ## Adlar
@@ -87,9 +87,9 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 ## Yayına alma (Buğra onaylayınca)
 
 1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak.
-2. MedLock'ta `git apply --3way <atlas>/medlock/uyum.patch` (gerekirse çakışan satırları elle birleştir; `d/` yamada yok).
+2. MedLock'ta `git apply --3way <atlas>/medlock/uyum.patch` (gerekirse çakışan satırları elle birleştir; `d/` yamada yok). Yama MedLock 2.6.4 (`2692b63`) üstüne kurulu; MedLock başka sohbetlerde de değişiyor, sonradan gelen sürümlerin panel, tam ekran ve geri tuşu değişikliklerinde atlas panelini de düşün (`#spane .atp iframe`, `fsDocs`).
 3. `python3 tools/medlock.py index`, `python3 tools/medlock.py atlas on`; VERSION ve CHANGES notu; `stamp`.
-4. `bash tools/check_site.sh` ve `bash tools/uyum.sh <atlas klasörü> [yardımcı klasörü]`; `check`, commit, push.
+4. `bash tools/check_site.sh` ve `bash tools/uyum.sh <atlas klasörü> [ekran görüntüsü klasörü]`; `check`, commit, push.
 5. Yardımcı ayrı onay ister: `python3 tools/yardimci.py ekle <yardımcı klasörü>`. Bu yapılmadan düğmeleri görünmez.
 6. Kurul 3 anatomi desteleri gelince: `medlock.py atlas <deste-id> <konu-id>` (ders sayfasında "3D" düğmesi).
 
