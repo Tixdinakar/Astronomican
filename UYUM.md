@@ -94,3 +94,21 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 6. Kurul 3 anatomi desteleri gelince: `medlock.py atlas <deste-id> <konu-id>` (ders sayfasında "3D" düğmesi).
 
 Atlasın kendisi değişince: `kaynak/uyum.py damga`, commit, push; artifact da istenirse `kaynak/uyum.py artifact <klasör>` çıktısı yayımlanır.
+
+## Tek takvim
+
+| Ne zaman | Ne |
+|---|---|
+| 25 Aralık'a kadar | MedLock'ta değişiklik yok (Kurul 2 sınavı) |
+| Sınavdan sonra, Buğra "aç" deyince | MedLock tarafı yayına alınır: önbellek ve depo düzeltmeleri, sözlük, soru başına süre ve yanlış şık kaydı; Pages açıksa atlas |
+| 28 Ara – 15 Mar, Kurul 3 | **Kemikler bu kurulun konusu, atlas bu yüzden önce.** Anatomi destesi geldikçe ad ve nokta denetimi (slayt esas), destenin "3D" düğmesi |
+| 1–10 Ocak | Kurul 1 gözden geçirmesi; modüllerden önce gelir |
+| 11–31 Ocak | Yardımcı: Kurul 3'ün ilk destelerine hazır anlatım, Buğra onaylarsa MedLock'ta tek derste. Hesap açılırsa model denemesi (20 soru, 10 slayt) |
+| Şubat | Yardımcı öteki derslere; koç (Aralık'tan beri biriken süre ve yanlış şıklarla); Claude'a rapor |
+| 1–15 Mart | Yeni özellik yok |
+| 16 Mar – 14 May, Kurul 4 | Atlasın kas, eklem, sinir ve damar konuları slaytlarla eşlenir |
+| 15–31 Mayıs | Final; yeni özellik yok |
+
+## Buğra'nın vereceği kararlar
+
+Sınavdan önce sorulmaz. 1) MedLock tarafı yayına girsin mi, 2) `Astronomican` için Pages'i açmak, 3) yardımcının konuşan modeli için hesap ve slayt metninin oraya gitmesi, 4) yardımcıyı Efe de kullanacak mı, 5) tabletin modeli ve belleği.

@@ -117,7 +117,7 @@ index 37428c6..993752a 100644
 +.pnb+.pnb{margin-left:0}
 +.pnb.on{background:var(--accent-soft);color:var(--accent)}
 diff --git a/app.js b/app.js
-index 83cd87a..47bc936 100644
+index 83cd87a..96e5a35 100644
 --- a/app.js
 +++ b/app.js
 @@ -280,12 +280,14 @@ const strip = s => String(s || "").replace(/<\/?[a-z!][^>]*>/gi, " ").replace(/\
@@ -359,7 +359,7 @@ index 83cd87a..47bc936 100644
      + (read ? '<div class="lxread">' + (ei != null ? "" : '<span class="tag">kabaca</span>') + esc(read) + "</div>" : "")
      + '<div class="lxw">' + rows.map(r => '<div class="lxwr' + (r.miss ? " miss" : "") + '"><div class="a"><b>' + esc(r.lat) + "</b>"
        + (r.lem && r.lem !== r.lat ? '<span class="muted"> ← ' + esc(r.lem) + "</span>" : "") + (r.gram ? '<span class="gr">' + esc(r.gram) + "</span>" : "") + "</div>"
-@@ -3483,6 +3526,294 @@ function latQuestion(D, mode) {
+@@ -3483,6 +3526,295 @@ function latQuestion(D, mode) {
  }
  const LATMODES = [["lt", "Terimi çöz", "Latince terim → Türkçesi"], ["tl", "Terimi bul", "Türkçe → Latince terim"], ["kel", "Kelimeler", "Latince kelime → anlamı"], ["dil", "Çoğul ve -in hâli", "fossa → fossae, foramen → foramina"]];
  
@@ -407,7 +407,8 @@ index 83cd87a..47bc936 100644
 +    const b = bag || {};
 +    const ic = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
 +      .replace(/\[s\.?\s*([\d,\s–-]+)\]/g, (m, n) => (n.match(/\d+/g) || []).map(p => (b.s && b.s(+p)) || "").filter(Boolean).join(" ") || m)
-+      .replace(/\[atlas:\s*([^\]]+)\]/g, (m, ad) => (b.a && b.a(ad.trim())) || ad.trim());
++      .replace(/\[atlas:\s*([^\]]+)\]/g, (m, ad) => (b.a && b.a(ad.trim())) || ad.trim())
++      .replace(/<\/button>(?=[.,;:)])/g, "</button>&#8288;");        // nokta düğmeden kopup alt satıra düşmesin
 +    let h = "", ul = false;
 +    for (const s of String(t || "").split("\n")) {
 +      const m = s.match(/^\s*[-•]\s+(.*)/);
@@ -654,7 +655,7 @@ index 83cd87a..47bc936 100644
  /* ---------- terimler sayfası ---------- */
  async function viewLexicon(q) {
    if (!S.cat.lex && !S.cat.lat) return notFound();
-@@ -3599,12 +3930,13 @@ function latSheet(title, html) {
+@@ -3599,12 +3931,13 @@ function latSheet(title, html) {
    let tok = null;
    const close = fromPop => { if (!bg.isConnected) return; bg.remove(); if (!fromPop) ovDone(tok); };
    bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) close(false); };
@@ -669,7 +670,7 @@ index 83cd87a..47bc936 100644
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -4212,14 +4544,14 @@ async function viewSettings() {
+@@ -4212,14 +4545,14 @@ async function viewSettings() {
    $("#lo").onclick = async () => {
      if (!sure) { sure = true; $("#lo").textContent = "Emin misin? Tekrar dokun"; return; }
      LS.del("ml.k");
@@ -686,7 +687,7 @@ index 83cd87a..47bc936 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4351,6 +4683,7 @@ async function pruneCache() {
+@@ -4351,6 +4684,7 @@ async function pruneCache() {
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
      S.cat.items.forEach(it => { if (it.x) want.set("d/" + it.x, it.v); });
      ["lat", "lex"].forEach(k => { if (S.cat[k]) want.set("d/" + S.cat[k].x, S.cat[k].v); });
@@ -694,7 +695,7 @@ index 83cd87a..47bc936 100644
      let n = 0;
      for (const req of keys) {
        const u = new URL(req.url), m = u.pathname.match(/\/(d\/[^/]+)(\/[^/]+)?$/);
-@@ -4375,7 +4708,7 @@ async function checkUpdate2(manual) {
+@@ -4375,7 +4709,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
