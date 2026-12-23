@@ -92,11 +92,11 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 
 ## Yayına alma (Buğra onaylayınca)
 
-MedLock tarafı 3.0'dır: atlas ve yardımcı bağları, canlı slaytlar, hazırlık haritası, Çalış, konuşma. Kod `medlock/uyum.patch`'te; şifreli katmanlar (`d/<x>/k`, `d/<x>/o`) yamada **yok**, yayın sırasında yeniden kurulur.
+MedLock tarafı 3.0'dır: atlas ve yardımcı bağları, canlı slaytlar, hazırlık haritası, Çalış, konuşma. Kod `medlock/uyum.patch`'te; slayt katmanları yamada **yok**: kelime yerleri ve elle yazılmış kapatma listeleri (`d/<x>/k`, `d/<x>/e`; MedLock'un anahtarıyla şifreli) `medlock/katman.tar`'da, gerisi (`o`) yayın sırasında kurulur.
 
 1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak. (Açmazsa 3.0 yine yayımlanabilir: 5. adımda `atlas on` yazılmaz, atlas düğmeleri görünmez.)
 2. MedLock'ta temiz bir çalışma kopyasında `git fetch`, sonra `git apply --3way <atlas>/medlock/uyum.patch`. Yamanın üstüne kurulduğu commit yamanın ilk satırlarında yazar. MedLock başka sohbetlerde de değişiyor (23 Ara'da bir günde sekiz kez): araya giren sürümlerde sürüm satırı, `CHANGES`, `APPV` ve `CLAUDE.md` sürüm listesi hep çakışır, ikisini birleştir; panel, tam ekran, geri tuşu ve klavye değişikliklerinde yandaki atlası (`#spane .atp iframe`, `fsDocs`) ve konuşma panelini (`#sorp`) de düşün.
-3. Kelime yerleri: `python3 tools/katman.py yeni` (slaytlar; tesseract `tur`+`eng`, iki çekirdekte yaklaşık 40 dk), istenirse not ve özetler için `yeni <id …>` (seçim ve arama işareti). 23 Ara'da kurulan şifreli `k` dosyaları geliştirme ortamında `/home/claude/katman-k`'de duruyorsa `yenile.sh` aynı işi 20 saniyede yapar.
+3. Katmanlar: MedLock'un kökünde `tar -xf <atlas>/medlock/katman.tar` (240 belge, elle yazılmış 43 kapatma listesi). Bu arada yenilenen ya da eklenen desteleri 4. adımdaki `index` kendisi çıkarır (tesseract `tur`+`eng`, sayfa başına ~0,5 sn); not ve özetler için istenirse `python3 tools/katman.py yeni <id …>`. Geliştirme ortamında `/home/claude/katman-k/yenile.sh` bütün adımları tek başına yapar (göndermez).
 4. `python3 tools/medlock.py yildiz tara` (elle yıldızlı slaytlar), `python3 tools/yardimci.py ekle <yardımcı klasörü>` (hazır anlatımlar; önce `hazir.py ac`), `python3 tools/medlock.py index`.
 5. `python3 tools/medlock.py atlas on`; `CHANGES`'teki 3.0 notunun tarihi; `stamp`.
 6. `bash tools/check_site.sh` (içinde `yeni3.js`: canlı slayt, Çalış, konuşma) ve `bash tools/uyum.sh <atlas klasörü> [ekran görüntüsü klasörü]`; `check`, commit, push.

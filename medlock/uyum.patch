@@ -1,7 +1,7 @@
 # MedLock 3.0 yaması · 2026-12-23 · taban: MedLock 0597704 2.7.1: bilgisayarda kart tuşları (sağ/sol ok, Boşluk)
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 7440b53..1b6b0b0 100644
+index 7440b53..a38e1dd 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,13 +3,14 @@
@@ -20,7 +20,7 @@ index 7440b53..1b6b0b0 100644
  
  ## Yapı
  - `k.json`: veri anahtarı (DEK), şifreden türetilen anahtarla sarılı (PBKDF2-SHA256 600k + AES-GCM). Şifre değişince sadece bu dosya değişir (`passwd`).
-@@ -176,25 +177,38 @@ Bir dersin akışı:
+@@ -176,25 +177,39 @@ Bir dersin akışı:
  6. `lede`'deki soru sayılarını düzelt, `test-load`, çıkmış değiştiyse `build_cx.py <kod> --src`, `check`, commit, push. Şifresiz scratchpad dosyalarını sil.
  7. Buğra'ya kısa sonuç: test başına önce/sonra soru sayısı, kaç çevrildi/düzeltildi, bilerek bırakılanlar. Ayrıntılı rapor belgesi istemiyor.
  
@@ -28,8 +28,9 @@ index 7440b53..1b6b0b0 100644
 -Amaç (Buğra'nın sözü): Claude'un yanında çalışan, MedLock'un içinde anlık yardım eden ve Claude'a rapor veren bir yardımcı; "saha elemanı". Claude merkez: içerik, düzeltme, uygulama. Yardımcı saha: yalnız kişiye yardım, kodlama yok. Uzun süreli, cilalanarak eklenir. 22 Ara, Buğra: geliştirmeye şimdiden başla ama ayrı yerde tut, belirli bir seviyeye gelmeden ve o onaylamadan MedLock'a ekleme. Kod `Tixdinakar/Astronomican-` deposunda (notları kendi CLAUDE.md'sinde), deneme sayfası özel artifact 72534dbf-c77c-42d3-8898-28abdc5448ee.
 +## 3.0: canlı slayt, hazırlık haritası, Çalış, yardımcıyla konuşma
 +Buğra 23 Ara: "bu 3 modeli mümkün olan en iyi şekline çıkar… bir sonraki güncellemede çağ atlayalım". Onayına kadar yalnız geliştirme dalında durur.
-+- **Canlı slayt katmanı** (`tools/katman.py`): sayfa görselindeki kelimelerin yeri OCR'dan, harfleri `t` metninden. `d/<x>/k` (satırlar; sürüm katalogda `kv`), `d/<x>/o` (`s` sayfa puanı, `m` kapatılacak kelimeler, `q` sorunun dayandığı satırlar; sürüm `kt`), katalogda `on` (puanı ≥ 2 olan önemli sayfa sayısı) ve `pw` (destenin ağırlığı). Yeni slayt destesinde ve soru/kart/vurgu değişince `index` ile kendiliğinden yenilenir (`katman_yenile`; tesseract `tur`+`eng` gerekir, sayfa başına ~0,5 sn). Elle: `katman.py yeni <deste>`, gözle bakmak için `bak <deste> <sayfa> x.png`. Not ve özetlerde yalnız seçim ve arama işareti var, kapat-aç yok. Sayfa puanı: hoca "soru gelir" 3; vurgu ya da elle yıldız (`yl`) 2; her çıkmış 3 (en çok iki); her soru 0,8 (en çok üç); "sormam" sayfaları Önemliler'e girmez. **Yeni destede slaytları yıldız için taradıktan sonra** `python3 tools/medlock.py yildiz <deste> 4,7,9` yaz (`tara`: K2 için vurgulu yerler destesinden okur; 75 sayfa, 20 deste).
-+  Uygulamada: "Slayta git" sorunun satırını sarıya boyar; dock'ta Kapat-aç (kelimeler kapanır, dokununca açılır), Önemliler (`?on=N`, yalnız puanlı sayfalar), Yazı (sayfanın metni büyük), yazı seçip Sor. Sayfa görseli ile `k` sayfa sayısı tutmazsa `check` uyarır.
++- **Canlı slayt katmanı** (`tools/katman.py`): sayfa görselindeki kelimelerin yeri OCR'dan, harfleri `t` metninden. OCR'ın yanlış okuduğu ya da atladığı da metinden düzelir (AG → ΔG, 8(1-4) → β(1-4), "= < → ·" işleçleri, %); "Yazı" görünümü tabloları satır satır, formülleri doğru verir. `d/<x>/k` (satırlar; sürüm katalogda `kv`), `d/<x>/o` (`s` sayfa puanı, `m` kapatılacak kelimeler, `q` sorunun dayandığı satırlar; sürüm `kt`), katalogda `on` (puanı ≥ 2 olan önemli sayfa sayısı) ve `pw` (destenin ağırlığı). Yeni slayt destesinde ve soru/kart/vurgu değişince `index` ile kendiliğinden yenilenir (`katman_yenile`; tesseract `tur`+`eng` gerekir, sayfa başına ~0,5 sn). Elle: `katman.py yeni <deste>`, gözle bakmak için `bak <deste> <sayfa> x.png`. Not ve özetlerde yalnız seçim ve arama işareti var, kapat-aç yok. Sayfa puanı: hoca "soru gelir" 3; vurgu ya da elle yıldız (`yl`) 2; her çıkmış 3 (en çok iki); her soru 0,8 (en çok üç); "sormam" sayfaları Önemliler'e girmez. **Yeni destede slaytları yıldız için taradıktan sonra** `python3 tools/medlock.py yildiz <deste> 4,7,9` yaz (`tara`: K2 için vurgulu yerler destesinden okur; 75 sayfa, 20 deste).
++  **Kapatılacak sözler (Kapat-aç):** kendiliğinden seçim kart, soru, kalın yazı ve liste/tablodan gelir; iyi ama tam değil. **Yeni destede kartları yazarken önemli sayfaların listesini elle de yaz** (Kurul 2'de 43 deste, 240 sayfa böyle): `katman.py bos <deste> 1` en çok bir sözü olan önemli sayfaları yazısıyla döker; `{"43": ["substrat konsantrasyonu"], "68": ["artar", "değişmez"]}` biçiminde yazıp `katman.py kapat <deste> liste.json` (şifreli `d/<x>/e`; o sayfada yalnız bunlar kapanır, `"söz#2"` yalnız ikinci geçtiği yer, `[]` hiçbiri). Sayfa başına 2–6 söz: hocanın sorduğu, vurguladığı, karıştırılan terim, yön (artar/azalır) ve değer; cümle parçası, yıl, tek hastalık adı değil; söz sayfada başka yerde açıkta kalmasın. Kaynak satırları ve her sayfada yinelenen alt yazılar (`o`daki `a`) kapanmaz, "Yazı"da da çıkmaz.
++  Uygulamada: "Slayta git" sorunun satırını sarıya boyar; dock'ta Kapat-aç (kelimeler kapanır, dokununca açılır), Önemliler (`?on=N`, yalnız puanlı sayfalar), Yazı (sayfanın metni büyük), yazı seçip Sor. Sayfa görseli ile `k` sayfa sayısı tutmazsa `check` uyarır; deste sonradan yenilenmişse (`k`deki `g` ≠ öğenin `v`si) `index` katmanı yeniden çıkarır.
 +- **Hazırlık tahmini** (`hazirlik(g)`): deste başına "yeni soruyu bilme olasılığı"; çözülen her soru son sonucuna ve üstünden geçen güne göre (FSRS unutma eğrisi, `KALICI`) sayılır, az çözülmüş deste `.36`'dan başlar; ağırlık = dersin gerçek soru payı (`dag`) × `pw`. 40 sorudan önce sayı göstermez. Girilen gerçek puan (`real`) varsa o günkü tahminle farkı kendini düzeltir (`sapma`). Harita (`gokyuzu`): deste = yıldız, ders = takımyıldız; dokununca deste kartı.
 +- **Çalış** (`akisKur`): seçilen süreye göre tekrar → en çok puan kazandıracak destenin önemli sayfaları → o desteden sorular; günlük durum `ml.ak` (cihazda), üstte ince şerit (`#akb`). Ana sayfadaki tek büyük düğme budur; Karma, Çıkmışlar, Prova, Latince altta küçük durur.
 +- **Yardımcıyla konuşma** (`YRK`, kaynak `Astronomican-/konus.js`; ekran `SOR*`): kendi ücretsiz Google (Gemini) ya da Groq anahtarıyla, **yalnız cihazda** (`ml.ai`), sunucu yok, Claude hakkı kullanmaz. Slaytta, notta, çözülen soruda, 3D atlasta ve hazırlık penceresinde (koç). İstek: sistem talimatı + en ilgili slayt sayfalarının metni (gerekirse sayfa görseli) + sorunun şıkları ve kişinin işaretleri; yanıttaki `[s. 43]` slayta, `[atlas: …]` 3D'ye gider. Anahtar yoksa hazır anlatımlar yine çalışır, "Gemini'ye gönder" metni paylaşır. Google'ın ücretsiz katmanı gönderileni kendi ürünlerini geliştirmede kullanabilir (kurulum ekranında yazar). Sınav ve zamana karşı modunda test bitmeden görünmez. "Oturmadı" notları hata bildirimleriyle kopyalanır.
@@ -71,7 +72,7 @@ index 7440b53..1b6b0b0 100644
  
  ## Tekrar, sınav öncesi ve final dönemi
  Aralıklar 1, 3, 7, 14, 30 gün; yanlışta kutu bir basamak geri iner (sıfırlanmaz), soru ertesi gün gelir. "Tahmin ettim" (testte ve tekrarda doğru cevaptan sonra): yarın yeniden sorulur, aralık uzamaz. Yaklaşan sınavın (7 gün içinde; kurul sonu ya da `sinavlar`) soruları önce gelir; sınavdan önceki 3 gün (`EXW`) o sınavın öğrenilmiş soruları bir kez daha sorulur (son tur, `xr`). Şıklar her seferinde karışır ("hepsi", "I ve II" gibi şıkka dayanan sorular hariç, `NOSHUF`).
-@@ -219,10 +233,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
+@@ -219,10 +234,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
  `tools/anatomi.py`: genel anatomi Latincesi (ders kaynağı değil, uygulamada böyle yazıyor; Buğra bunu açıkça istedi): kelimeler (isim/sıfat, kategori, Türkçe anlam ve -in/iyelik biçimleri), örnek terimler (`EX`, Latince + doğru Türkçe adı), dilbilgisi dersleri. `python3 tools/anatomi.py` örneklerin hepsi çözülüyor mu diye bakar.
  - Blob `d/<hid("anatomi")>`, katalogda `lat`. `index`/`add-doc` her seferinde yeniden kurar ve slaytlardaki Latince terimleri tarar (`sl`, sayfa dizini `pg`; slayt görünümünde sözlük düğmesi çıkar).
  - Anatomi/Histoloji slaytları gelince: slaytta geçen ama çözülemeyen kelimeleri (`anatomi.py` içinde N/A listelerine) ekle; testlerde yine yalnız slayt kaynak olur. 24 Kas: Deniz Ay'ın 5 destesindeki 78 kelime eklendi (anlamlar slayttan). Slaytlarda cins hataları var (os "Masc.", systema "Fem.", funiculus "Fem."); sözlük ve kartlar doğrusunu kullanır (slayt 155: os neutrum). latinceye-giris s. 84'te "Crus (Fem)" yanlış, crus neutrum. 4 Ara taramasında da: foramen "Fem." (anatomide-sik-kullanilan-terimler s. 4), systema "Fem." (latince-sifatlar s. 48), "Corpus cavernosus" (latince-sifatlar s. 70; doğrusu cavernosum).
@@ -84,7 +85,7 @@ index 7440b53..1b6b0b0 100644
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -264,7 +279,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -264,7 +280,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -297,7 +298,7 @@ index 6bcbc1b..370ffb2 100644
  .zmp{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(440px,calc(100vw - 24px))}
  .zmp input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
 diff --git a/app.js b/app.js
-index f37a494..6b94787 100644
+index f37a494..79b9baf 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,15 @@
@@ -322,7 +323,7 @@ index f37a494..6b94787 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "254b84102f";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "9d177b1caa";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "3c0decd487";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -727,7 +728,7 @@ index f37a494..6b94787 100644
          + grp("Hazır testler", multi) + grp(groups.length ? "Diğer notlar" : "Notlar ve dosyalar", loose) + grp("Çıkmışlar", cxs);
      } else if (F.by === "konu") {
        rows = groups.sort((a, b) => (b.d.d || "").localeCompare(a.d.d || "")).map(G => {
-@@ -1796,6 +2005,148 @@ async function deckCxSheet(d) {
+@@ -1796,6 +2005,158 @@ async function deckCxSheet(d) {
  function hvSheet(it, p) {
    sheet("<h3>Hoca derste vurguladı</h3>" + hvRows(it, hvList(it, p)) + '<p class="muted small">Ders kaydının yapay zekâ dökümünden; döküm birebir değil, slaytla karşılaştırılarak yazıldı.</p><div class="row-btns" style="margin-top:10px"><button class="btn" data-close>Kapat</button></div>');
  }
@@ -744,29 +745,39 @@ index f37a494..6b94787 100644
 +function katEn(t) { if (!KCTX) { KCTX = document.createElement("canvas").getContext("2d"); KCTX.font = "100px Inter,system-ui,sans-serif"; } return KCTX.measureText(t).width || 1; }
 +// satır kutusu: görselin yüzdesi; OCR kutusu harfin gövdesine sıkı oturur, biraz pay verilir
 +const katKutu = (l, a, b, py) => { const k = l[3], x0 = k[3 * a], x1 = k[3 * b] + k[3 * b + 1], h = l[1]; return "left:" + (x0 / 10 - .35) + "%;width:" + ((x1 - x0) / 10 + .7) + "%;top:" + ((l[0] - h * .1) / 10 - (py || 0)) + "%;height:" + ((h * 1.24) / 10 + 2 * (py || 0)) + "%"; };
-+function katYazi(L, V, masks) {                                // sayfanın yazısı: paragraf ve maddeler; hocanın kalın yazdığı kalın kalır
-+  const P = []; let son = null;
++const IM = /^[•●▪■◦○➢➤✓✔❖]+/;                                 // kelimeye yapışık madde imi
++function katYazi(L, it, masks, alt) {                          // sayfanın yazısı: paragraf ve maddeler; hocanın kalın yazdığı kalın kalır; alt: kaynak ve yinelenen alt yazılar (çıkmaz)
++  const P = [], A = new Set(alt || []), ar = it.r || 1.333; let son = null;
 +  const soz = (l, i) => {
 +    const v = new Set(l[5] || []), M = (masks || []).filter(m => m[0] === i);
-+    let h = "", ac = 0;
++    let h = "", ac = 0; const k = l[3], no = k.length > 3 && /^\d{1,2}$/.test(k[2]) && /^[\p{Lu}]/u.test(k[5]) && k[3] - k[0] - k[1] > .5 * l[1] / ar;      // yuvarlak içindeki sıra numarası
 +    katSoz(l).forEach((w, j) => {
++      if (no && !j) return;
++      if (!j) w = w.replace(IM, "");
 +      const m = M.find(x => x[1] === j); if (m) { h += (h ? " " : "") + '<button type="button" class="mky" data-mk="' + i + "," + m[1] + '"><span>'; ac = m[2] + 1; } else if (h && !/<span>$/.test(h)) h += " ";
 +      h += v.has(j) ? "<b>" + esc(w) + "</b>" : esc(w);
 +      if (ac && j === ac - 1) { h += "</span></button>"; ac = 0; }
 +    });
 +    return h;
 +  };
-+  const S1 = []; L.map((l, i) => [l, i]).filter(([l]) => l[4] !== 3 && l[4] !== 2).sort((a, b) => a[0][0] - b[0][0]).forEach(x => { const r = S1[S1.length - 1]; if (r && Math.abs(r[0][0][0] - x[0][0]) < .6 * Math.max(r[0][0][1], x[0][1])) r.push(x); else S1.push([x]); });
++  const S1 = []; L.map((l, i) => [l, i]).filter(([l, i]) => l[4] !== 3 && l[4] !== 2 && !A.has(i)).sort((a, b) => a[0][0] - b[0][0]).forEach(x => { const r = S1[S1.length - 1]; if (r && Math.abs(r[0][0][0] - x[0][0]) < .6 * Math.max(r[0][0][1], x[0][1])) r.push(x); else S1.push([x]); });
 +  const iki = S1.filter(r => r.length > 1), sol = iki.map(r => r.slice().sort((a, b) => a[0][3][0] - b[0][3][0])[0][0]);
-+  if (iki.length >= 4 && iki.length >= .6 * S1.length && sol.filter(l => Math.abs(l[3][0] - sol[0][3][0]) < 15).length >= .8 * sol.length && sol.reduce((n, l) => n + l[3].length / 3, 0) / sol.length <= 4) {
++  const mrk = l => (l[3][0] + l[3][l[3].length - 3] + l[3][l[3].length - 2]) / 2, hiza = f => sol.filter(l => Math.abs(f(l) - f(sol[sol.length >> 1])) < 15).length >= .8 * sol.length;
++  if (iki.length >= 4 && iki.length >= .6 * S1.length && (hiza(l => l[3][0]) || hiza(mrk)) && sol.reduce((n, l) => n + l[3].length / 3, 0) / sol.length <= 4) {
 +    const ust = L.map((l, i) => [l, i]).filter(([l]) => l[4] === 2);
-+    return ust.map(([l, i]) => "<h3>" + soz(l, i) + "</h3>").join("") + S1.map(r => { r.sort((a, b) => a[0][3][0] - b[0][3][0]); return '<div class="str"><b>' + soz(r[0][0], r[0][1]) + "</b><span>" + r.slice(1).map(x => soz(x[0], x[1])).join(" · ") + "</span></div>"; }).join("");
++    return ust.map(([l, i]) => "<h3>" + soz(l, i) + "</h3>").join("") + S1.map(r => { r.sort((a, b) => a[0][3][0] - b[0][3][0]); return r.length < 2 ? "<p>" + soz(r[0][0], r[0][1]) + "</p>" : '<div class="str"><b>' + soz(r[0][0], r[0][1]) + "</b><span>" + r.slice(1).map(x => soz(x[0], x[1])).join(" · ") + "</span></div>"; }).join("");
 +  }
++  const sag = l => l[3][l[3].length - 3] + l[3][l[3].length - 2], en = l => { let w = 0; L.forEach(m => { if (m[4] !== 2 && Math.abs(m[3][0] - l[3][0]) < 30) w = Math.max(w, sag(m) - m[3][0]); }); return w; };
 +  L.forEach((l, i) => {
-+    if (l[4] === 3) return;
-+    const h = soz(l, i);
-+    if (son && son.b === l[2] && l[4] !== 1) son.h += " " + h; else P.push(son = { b: l[2], t: l[4] || 0, h });
++    if (l[4] === 3 || A.has(i)) return;
++    const h = soz(l, i), o = son && son.l, ilk = l[3][2], bit = o && /[.:;!?]$/.test(o[3][o[3].length - 1]);
++    // aynı paragraf sürüyor mu: satır kısa bitip büyük harfle başlıyorsa yeni madde; cümle bitmeden küçük harfle başlıyorsa devamı
++    const surer = son && son.t !== 2 && l[4] !== 1 && l[4] !== 2 && /^[\p{Ll}(]/u.test(ilk) && !bit && l[0] - o[0] > 0 && l[0] - o[0] < 3.2 * l[1];
++    const kes = son && son.b === l[2] && l[4] !== 2 && !bit && /^[\p{Lu}\d]/u.test(ilk) && l[0] - o[0] > .6 * l[1] && (sag(o) - o[3][0] < .7 * en(o) || o[3].length <= 9 && l[3].length <= 9), md = l[4] === 1 || IM.test(ilk) && !IM.test(ilk.slice(-1));
++    if (son && (son.b === l[2] && !md && !kes || surer)) { son.h += " " + h; son.l = l; son.b = l[2]; }
++    else P.push(son = { b: l[2], t: kes && son.t === 1 || md ? 1 : l[4] || 0, h, l });
 +  });
++  if (P.length > 1 && !P.some(p => p.t === 2) && !P[0].t && P[0].l[0] < 330 && P[0].l[3].length <= 24 && L.every(m => m[4] === 3 || m[0] >= P[0].l[0] - 8)) P[0].t = 2;      // sayfanın en üstündeki kısa satır başlıktır
 +  return P.map(p => p.t === 2 ? "<h3>" + p.h + "</h3>" : '<p class="' + (p.t === 1 ? "md" : "") + '">' + p.h + "</p>").join("");
 +}
 +// el: .doc; it: belge; ops: {q: soru id, f: aranan söz, dock: bu ekranda alt çubuk olsun}
@@ -798,7 +809,7 @@ index f37a494..6b94787 100644
 +    if (!C.D) return;
 +    const L = C.D.k[p - 1] || [], M = C.ac ? C.D.o.m[p] || [] : [];
 +    if (C.ac && fig._kat) pi.insertAdjacentHTML("beforeend", M.map(m => '<button type="button" class="msk' + (C.acik.has(p + ":" + m[0] + "," + m[1]) ? " ac" : "") + '" data-mk="' + m[0] + "," + m[1] + '" aria-label="Kapalı kelime, dokun ve gör" style="' + katKutu(L[m[0]], m[1], m[2]) + '"></button>').join(""));
-+    if (C.yz) { const h = katYazi(L, it, M); if (h.replace(/<[^>]+>/g, "").trim().split(/\s+/).length > 5) { pi.insertAdjacentHTML("afterend", '<div class="yzt">' + h + "</div>"); $$(".yzt [data-mk]", fig).forEach(b => b.classList.toggle("ac", C.acik.has(p + ":" + b.dataset.mk))); } }
++    if (C.yz) { const h = katYazi(L, it, M, (C.D.o.a || {})[p]); if (h.replace(/<[^>]+>/g, "").trim().split(/\s+/).length > 5) { pi.insertAdjacentHTML("afterend", '<div class="yzt">' + h + "</div>"); $$(".yzt [data-mk]", fig).forEach(b => b.classList.toggle("ac", C.acik.has(p + ":" + b.dataset.mk))); } }
 +  };
 +  const hepsi = f => $$(".pg", el).forEach(f);
 +  let ON = null;                                               // Çalış akışı: yalnız en yüksek puanlı N sayfa
@@ -876,7 +887,7 @@ index f37a494..6b94787 100644
  function mountDoc(el, it, page, opts) {
    opts = opts || {};
    const hl = new Set(opts.highlight || []);
-@@ -1828,6 +2179,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1828,6 +2189,7 @@ function mountDoc(el, it, page, opts) {
        const img = new Image(); img.alt = "Sayfa " + fig.dataset.p; img.decoding = "async"; img.src = u;
        await img.decode().catch(() => {});
        const ph = fig.querySelector(".ph"); if (ph) ph.replaceWith(img); else fig.querySelector(".pgi").prepend(img);
@@ -884,7 +895,7 @@ index f37a494..6b94787 100644
      } catch (e) { fig.dataset.l = ""; const ph = fig.querySelector(".ph"); if (ph) ph.textContent = "Yüklenemedi · tekrar kaydır"; }
    };
    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadP(e.target); }), { root: el, rootMargin: "120% 0px" });
-@@ -1838,8 +2190,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1838,8 +2200,8 @@ function mountDoc(el, it, page, opts) {
      raf = 0;
      let p = 1;
      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) p = it.n;
@@ -895,7 +906,7 @@ index f37a494..6b94787 100644
      hlLbl();
    };
    const hlLbl = () => { const b = el.querySelector(".hli"); if (b) { const i = hls.filter(x => x <= curP).length; b.textContent = hls.includes(curP) || i ? String(i || 1) : "–"; } };
-@@ -1868,8 +2220,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1868,8 +2230,8 @@ function mountDoc(el, it, page, opts) {
    const onScroll = () => { ancTake(); if (!raf) raf = requestAnimationFrame(calc); };
    el.addEventListener("scroll", onScroll, { passive: true });
    figs.forEach(f => io.observe(f));
@@ -906,7 +917,7 @@ index f37a494..6b94787 100644
    el.querySelectorAll("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.closest(".pg").dataset.p, t = +b.dataset.go; goto(t); toast("Sayfa " + t, "Listeye dön", () => goto(f), 6000); });
    el.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => {
      const d = +b.dataset.hn, t = d > 0 ? hls.find(x => x > curP) : hls.slice().reverse().find(x => x < curP);
-@@ -1878,9 +2230,13 @@ function mountDoc(el, it, page, opts) {
+@@ -1878,9 +2240,13 @@ function mountDoc(el, it, page, opts) {
    const reload = p => {
      const f = el.querySelector('[data-p="' + p + '"]'); if (!f) return;
      const img = f.querySelector("img"); if (img) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); img.replaceWith(ph); }
@@ -922,7 +933,7 @@ index f37a494..6b94787 100644
  }
  /* ---------- sayfa notları (1.8): slayt/not sayfasına açıklayıcı not; "Arkadaşım da görsün" ise senkronla öbür profile gider ----------
     profilde sn {nid: {d, p, txt, vis: "acik"|"gizli", at, del?}}; arkadaşınkiler cihazda ml.osn (senkron yazar). Açık/kapalı durumu cihazda ml.sno. */
-@@ -1902,10 +2258,10 @@ function bindNotes(root, it, redraw) {
+@@ -1902,10 +2268,10 @@ function bindNotes(root, it, redraw) {
    $$(".pnote", root).forEach(d => d.ontoggle = () => { const S0 = new Set(LS.get("ml.sno", []) || []); if (d.open) S0.add(d.dataset.nid); else S0.delete(d.dataset.nid); LS.set("ml.sno", Array.from(S0).slice(-400)); });
    $$("[data-ne]", root).forEach(b => b.onclick = e => { e.stopPropagation(); const n = PS.get("sn", {})[b.dataset.ne]; if (n) noteSheet(it, n.p, b.dataset.ne, redraw); });
  }
@@ -935,7 +946,7 @@ index f37a494..6b94787 100644
      + '<label class="chk"><input type="checkbox" id="nsh"' + (share ? " checked" : "") + "> Arkadaşım da görsün (senkronla gider)</label>"
      + '<div class="row-btns"><button class="btn primary" id="nok">' + icon("check") + "Kaydet</button>" + (cur ? '<button class="btn" id="ndel">Sil</button>' : "") + '<button class="btn ghost" data-close>Vazgeç</button></div>');
    const ta = $("#ntx", bg); setTimeout(() => ta.focus(), 60);
-@@ -1921,6 +2277,22 @@ function noteSheet(it, p, nid, redraw) {
+@@ -1921,6 +2287,22 @@ function noteSheet(it, p, nid, redraw) {
    const del = $("#ndel", bg);
    if (del) del.onclick = () => { const X = Object.assign({}, PS.get("sn", {})); X[nid] = { del: 1, at: Date.now() }; PS.set("sn", X); bg.close(); redraw && redraw(); toast("Not silindi"); };
  }
@@ -958,7 +969,7 @@ index f37a494..6b94787 100644
  /* ---------- cihaza indir: sayfa görsellerinden PDF (cihazda yapılır, internete bir şey gitmez) ---------- */
  async function docPDF(it, prog) {
    const E = new TextEncoder(), parts = [], off = [];
-@@ -1969,8 +2341,8 @@ function viewDoc(id, page, q) {
+@@ -1969,8 +2351,8 @@ function viewDoc(id, page, q) {
    const it = S.byId[id];
    if (!it || it.k === "test" || it.k === "kart") return notFound();
    if (docRes) { if (decodeURIComponent(docRes) === id) { page = 0; q = new URLSearchParams(); } docRes = null; }
@@ -969,7 +980,7 @@ index f37a494..6b94787 100644
    setNav("lib", true);
    const k = kurulById(it.g);
    const back = "#/lib/" + it.g + "/" + slug(it.c);
-@@ -1992,9 +2364,11 @@ function viewDoc(id, page, q) {
+@@ -1992,9 +2374,11 @@ function viewDoc(id, page, q) {
    const hl = hraw.map(x => +x.replace("~", "")).filter(Boolean), hest = new Set(hraw.filter(x => x[0] === "~").map(x => +x.slice(1)));
    // Sorudan/aramadan işaretli sayfaya gelindiyse (h=) kaldığın yer değişmesin; oradan okumaya devam edilirse (4. ayrı sayfa) yazılır
    const seenP = new Set([page]); let saveT = 0, pend = 0;
@@ -982,7 +993,7 @@ index f37a494..6b94787 100644
      onNotes: N => {
        const box = $("#dnotes"); if (!box) return;
        const L = Object.keys(N).map(Number).sort((a, b) => a - b).flatMap(p => N[p]);
-@@ -2002,14 +2376,14 @@ function viewDoc(id, page, q) {
+@@ -2002,14 +2386,14 @@ function viewDoc(id, page, q) {
        $$("[data-nj]", box).forEach(b => b.onclick = () => { const p = +b.dataset.nj; V && V.goto(p, true); });
      },
      onPage: p => {
@@ -1000,7 +1011,7 @@ index f37a494..6b94787 100644
    if (resumed > 1) toast("Kaldığın yerden: " + (it.k === "slayt" ? "slayt " : "sayfa ") + resumed, "Başa dön", () => V.goto(1), 5000);
    trkSet(it.c); S.cleanup.push(() => trkSet(""));
    // 1.8: bilgisayarda ok tuşlarıyla sayfa atlama (← → her zaman, PageUp/PageDown; slaytta ↑ ↓ da; Home/End)
-@@ -2019,8 +2393,8 @@ function viewDoc(id, page, q) {
+@@ -2019,8 +2403,8 @@ function viewDoc(id, page, q) {
      if ($(".sheet-bg")) return;
      const k = e.key, ud = it.k === "slayt" && (S.zoom || 1) === 1;
      let to = 0;
@@ -1011,7 +1022,7 @@ index f37a494..6b94787 100644
      else if (k === "Home") to = 1; else if (k === "End") to = it.n;
      if (!to) return;
      e.preventDefault();
-@@ -2113,7 +2487,7 @@ function openSlide(docId, pages, est, start, qid) {
+@@ -2113,7 +2497,7 @@ function openSlide(docId, pages, est, start, qid) {
    pane.hidden = false;
    pane.innerHTML = '<div class="shead"><button class="ibtn" data-sclose aria-label="Kapat">' + icon(innerWidth < 900 ? "back" : "close") + '</button><div class="t">' + esc(it.t)
      + "<small>" + (est === true ? "Tahmini " : "") + (it.k === "slayt" ? "slayt " : "sayfa ") + esc(pages.length > 6 ? pages.length + " sayfa işaretli" : pages.map(p => (isEst(p) && est instanceof Set ? "~" : "") + p).join(", ")) + " · " + esc(it.c) + '</small></div><button type="button" class="ibtn" data-szoom title="Yakınlaştır" aria-label="Yakınlaştır">' + icon("zoom") + '</button><button type="button" class="ibtn" data-sfull title="Tam ekran">' + icon("expand") + '</button></div><div class="doc"></div>';
@@ -1020,7 +1031,7 @@ index f37a494..6b94787 100644
    paneZoom(pane, start, (it.qb || {})[qid], (PS.get("rot", {})[it.x + "/" + start] || {}).a);
    $("[data-sclose]", pane).onclick = () => closeSlide(false);
    $("[data-sfull]", pane).onclick = () => (pane._full ? spFull(pane, false) : spFull(pane, true));
-@@ -2197,6 +2571,7 @@ function closeSlide(fromPop) {
+@@ -2197,6 +2581,7 @@ function closeSlide(fromPop) {
    if (!p || p.hidden) return;
    if (p._full) spFull(p, false, fromPop === true);
    if (p._v) { p._v.destroy(); p._v = null; }
@@ -1028,7 +1039,7 @@ index f37a494..6b94787 100644
    if (p.dataset.float) p.remove(); else { p.hidden = true; p.innerHTML = ""; }
    if (fromPop !== true && slideTok) { const t = slideTok; slideTok = null; ovDone(t); }
  }
-@@ -2216,6 +2591,8 @@ function fsAnchor() {
+@@ -2216,6 +2601,8 @@ function fsAnchor() {
    const go = () => { const t2 = d.getBoundingClientRect().top, r2 = pg.getBoundingClientRect(); d.scrollTop += (r2.top + f * r2.height) - t2; };
    return () => { go(); requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 800); };
  }
@@ -1037,7 +1048,7 @@ index f37a494..6b94787 100644
  function fsFrame(on) { const fr = $(".tpane iframe"); try { if (fr && fr.contentDocument) fr.contentDocument.documentElement.classList.toggle("mlfs", on); } catch (e) {} }
  function fsEnter() {
    if (FS) return;
-@@ -2249,6 +2626,7 @@ function fsExit(fromPop) {
+@@ -2249,6 +2636,7 @@ function fsExit(fromPop) {
    f.x.remove(); if (f.z) f.z.remove(); { const zp = document.getElementById("zmp"); if (zp) zp.remove(); } fsFrame(false);
    if (document.fullscreenElement) { try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
    if (!fromPop) ovDone(f.tok); else { const i = OV.indexOf(f.tok); if (i >= 0) OV.splice(i, 1); }
@@ -1045,7 +1056,7 @@ index f37a494..6b94787 100644
  }
  function fsReq() { try { const de = document.documentElement, p = de.requestFullscreen && de.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
  // Başka uygulamaya geçince Android tam ekranı kendisi kapatır. Bu bir "çıkış" değil: görünüm tam ekran kalır,
-@@ -2258,9 +2636,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
+@@ -2258,9 +2646,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
  function fsRearm() {
    if (!FS || FS.arm || document.fullscreenElement) return;
    const f = FS, g = () => { fsDisarm(f); if (FS === f && !document.fullscreenElement) fsReq(); };
@@ -1056,7 +1067,7 @@ index f37a494..6b94787 100644
  }
  document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (document.visibilityState === "visible" && FS && FS.lost) fsRearm(); });
  // 2.6.3: tam ekrandayken yanda Gemini açılıp kapanınca Android üstte (durum çubuğunun yerinde) gri şerit bırakıyor; pencere eski
-@@ -2270,8 +2646,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
+@@ -2270,8 +2656,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
  let FW = null, FWR = false;                                      // FW: tam ekranın asıl ölçüsü, FWR: tazeleme sürüyor
  function fwArm() {
    if (!FW || FW.arm || FWR) return;
@@ -1066,7 +1077,7 @@ index f37a494..6b94787 100644
    let tx = 0, ty = 0, el = null;
    const ts = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; el = null; };
    const tm = e => {
-@@ -2347,6 +2722,10 @@ window.MLBridge = function (win) {
+@@ -2347,6 +2732,10 @@ window.MLBridge = function (win) {
      if (fz) { e.preventDefault(); return fbClick(C, fz); }
      const rb = e.target.closest && e.target.closest("[data-mlr]");
      if (rb) { e.preventDefault(); return reportQ(C, rb.dataset.mlr); }
@@ -1077,7 +1088,7 @@ index f37a494..6b94787 100644
      const gb = e.target.closest && e.target.closest("[data-mlg]");
      if (gb) { e.preventDefault(); guessAdd(C, gb.dataset.mlg); gb.outerHTML = '<span class="ml-rep ml-gsd">Tekrar listesine eklendi · yarın sorulacak</span>'; return; }
      const ob = e.target.closest && e.target.closest("[data-mlo]");
-@@ -2354,7 +2733,7 @@ window.MLBridge = function (win) {
+@@ -2354,7 +2743,7 @@ window.MLBridge = function (win) {
      const b = e.target.closest && e.target.closest("[data-ml],[data-mld]");
      if (!b) return;
      e.preventDefault();
@@ -1086,7 +1097,7 @@ index f37a494..6b94787 100644
      else if (b.dataset.mlh) {
        const h = b.dataset.mlh.split(",");
        openSlide(b.dataset.mld, h.map(x => +x.replace("~", "")), new Set(h.filter(x => x[0] === "~").map(x => +x.slice(1))), +b.dataset.mlp);
-@@ -2390,6 +2769,13 @@ window.MLBridge = function (win) {
+@@ -2390,6 +2779,13 @@ window.MLBridge = function (win) {
        }).join("");
        return '<div class="panel"><h2>Bakman gereken slaytlar</h2><div class="ml-decks">' + rows + '</div><p class="ml-note">Numaraya dokununca deste o sayfada açılır; bu destedeki bütün işaretli sayfalar vurgulu olur, üstteki ‹ › ile aralarında geçersin. Kesikli çerçeveli (~) numaralar tahminidir.</p></div>';
      },
@@ -1100,7 +1111,7 @@ index f37a494..6b94787 100644
      rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
      fb(run, ok, n) { return fbPanel(C, run, ok, n); },
      save(state) { onEngineSave(C, state); },
-@@ -2460,7 +2846,7 @@ function onEngineSave(C, st) {
+@@ -2460,7 +2856,7 @@ function onEngineSave(C, st) {
      const key = C.src ? C.src[id] : C.it.id + "|" + id;
      if (r.mlc.indexOf(id) < 0) {
        r.mlc.push(id); nNew++; chq = true;
@@ -1109,7 +1120,7 @@ index f37a494..6b94787 100644
      }
      if (a === q.a) {                             // doğrular tekrar listesine girmez; "emin değilim" dediysen girer (Tahmin ettim gibi, yarın)
        if ((r.uns && r.uns[id]) || (r.om && r.om[id] && Object.values(r.om[id]).includes("u"))) { const e = srs[key]; if (!(e && e.r === r.mlid)) { srs[key] = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { m: 0, due: addDays(td, 1), u: Date.now(), r: r.mlid }); ch = true; } }
-@@ -2481,6 +2867,7 @@ function onEngineSave(C, st) {
+@@ -2481,6 +2877,7 @@ function onEngineSave(C, st) {
      const M = PS.get("mix", null), x = M && (PS.get("mx", {}))[M.k];
      if (!x || x.del || !(r.re || x.r > r.mlid)) mxKeep(M, { ok, bad, done, n: r.ids.length, fin: !!r.finished, r: r.mlid });
    }
@@ -1117,7 +1128,7 @@ index f37a494..6b94787 100644
  }
  /* 1.7: soru bankası, karma ve deste testlerinin sonuçları sen "Kaldır" diyene kadar saklanır (profilde mx) */
  const MX_MAX = 40;
-@@ -2560,7 +2947,7 @@ async function viewTest(id) {
+@@ -2560,7 +2957,7 @@ async function viewTest(id) {
    }
    setNav("lib", true);
    main().innerHTML = '<div class="fill">' + bar({
@@ -1126,7 +1137,7 @@ index f37a494..6b94787 100644
      actions: '<button class="ibtn" id="fsb" title="Tam ekran">' + icon("full") + "</button>" + (id === "mix" ? "" : '<button class="ibtn" id="tinfo" title="Testin kaynakları">' + icon("info") + "</button>"),
    }) + '<div class="tsplit"><div class="tpane"><div class="loading"><div><div class="spin"></div>Test açılıyor…</div></div></div><aside class="spane" id="spane" hidden></aside></div></div>';
    if (id === "mix") { const m = await mixBlob(PS.get("mix", null)); blob = m.blob; extra = { mix: 1, src: m.src, srcC: m.srcC }; }
-@@ -2568,6 +2955,7 @@ async function viewTest(id) {
+@@ -2568,6 +2965,7 @@ async function viewTest(id) {
      blob = await loadTest(it);
      blob = Object.assign({}, blob, { data: blob.data.map(q => { const t = tname(it.c, q.t); return t === q.t ? q : Object.assign({}, q, { t }); }) });
    }
@@ -1134,7 +1145,7 @@ index f37a494..6b94787 100644
    const tpl = await engineTpl();
    if (parseHash().parts[1] !== id) return;
    const byQ = {}; blob.data.forEach(q => { byQ[q.id] = q; });
-@@ -2674,6 +3062,7 @@ function reportText() {
+@@ -2674,6 +3072,7 @@ function reportText() {
    const reps = openReps(), errs = LS.get("ml.errs", []);
    const L = ["MedLock hata bildirimleri · " + (P.name || "") + " · " + fdate(today(), true) + " · sürüm " + (APPV || "?"), ""];
    reps.forEach((r, i) => {
@@ -1142,7 +1153,7 @@ index f37a494..6b94787 100644
      if (r.k === "fb") {
        L.push((i + 1) + ") Test yorumu · " + r.c + " · " + r.t + " [" + r.tid + "]" + (r.sc ? " · sonuç " + r.sc : ""));
        if (r.z) L.push("   Zorluk: " + r.z); if (r.s && r.s.length) L.push("   Sorular: " + r.s.join(", ")); if (r.n) L.push("   Not: " + r.n); L.push(""); return;
-@@ -2962,7 +3351,7 @@ function viewReview() {
+@@ -2962,7 +3361,7 @@ function viewReview() {
      + '<div class="stat3"><div class="card"><b style="color:var(--flame)">' + due.length + '</b><span>bugün</span></div><div class="card"><b>' + tomorrow + '</b><span>yarın</span></div><div class="card"><b>' + week + "</b><span>bu hafta</span></div></div>"
      + '<div class="row-btns" style="margin:14px 0 4px">' + (due.length ? '<a class="btn flame" href="#/tekrar?s=1">' + icon("rep") + "Tekrara başla (" + due.length + ")</a>" : "")
      + (active.length ? '<a class="btn' + (due.length ? "" : " primary") + '" href="#/tekrar?s=1&all=1">Hepsini çalış (' + active.length + ")</a>" : "") + "</div>"
@@ -1151,7 +1162,7 @@ index f37a494..6b94787 100644
      + (byC.size ? '<h2 class="sec">Derslere göre</h2><div class="card">' + Array.from(byC.entries()).sort((a, b) => b[1].due - a[1].due || b[1].all - a[1].all).map(([c, o]) =>
        '<div class="crow"><i class="cdot" style="background:' + ccol(c) + '"></i><div class="txt"><b>' + esc(c) + '</b></div><span class="n">' + o.due + " / " + o.all + '</span><a class="btn" href="#/tekrar?s=1&c=' + encodeURIComponent(c) + (o.due ? "" : "&all=1") + '">Çalış</a><button type="button" class="ibtn" data-ux="' + esc(c) + '" title="Tekrardan çıkar" aria-label="' + esc(c) + ' tekrardan çıkar">' + icon("close") + "</button></div>").join("") + "</div>" : "")
      + offRevHTML(s)
-@@ -3019,11 +3408,11 @@ function qHTML(q) {
+@@ -3019,11 +3418,11 @@ function qHTML(q) {
  function slideBtn(blob, qid) {
    const r = blob.refs && blob.refs[qid], d = r && S.byId[r[0]];
    if (!d) return "";
@@ -1165,7 +1176,7 @@ index f37a494..6b94787 100644
  });
  // Şıkları birbirine dayanan sorular karıştırılmaz ("hepsi", "I ve II", "A ve B"...)
  const NOSHUF = /(hepsi|hiçbiri|hicbiri|tümü|tumu|yukarıdaki|yukaridaki|^\s*[IVX]+(\s*(,|ve|-|–)\s*[IVX]+)+\s*$|\b[A-E] ve [A-E]\b)/i;
-@@ -3086,6 +3475,7 @@ async function viewSession(q) {
+@@ -3086,6 +3485,7 @@ async function viewSession(q) {
    // yaklaşan sınavın (7 gün içinde) soruları önce, en yakın sınav en önde; gerisi karışık
    const rank = k => { const i = X7.findIndex(x => x.has(srsKeyItem(k))); return i < 0 ? 99 : i; };
    keys = shuffled(keys).sort((a, b) => rank(a) - rank(b));
@@ -1173,7 +1184,7 @@ index f37a494..6b94787 100644
    main().innerHTML = '<div class="fill">' + bar({ title: "Tekrar", solid: 1, back: "#/tekrar", crumb: cf ? esc(cf) : all ? "Bütün liste" : "Bugünün soruları", actions: '<button class="ibtn fzx" data-d="-1" aria-label="Yazıyı küçült">A−</button><button class="ibtn fzx" data-d="1" aria-label="Yazıyı büyüt">A+</button><button class="ibtn" id="fsb" title="Tam ekran" aria-label="Tam ekran">' + icon("full") + "</button>" })
      + '<div class="doc" style="padding:16px 12px 60px"><div class="page narrow rvpage" id="rv" style="padding:0"><div class="loading"><div class="spin"></div></div></div></div></div>';
    fsBind();
-@@ -3097,6 +3487,7 @@ async function viewSession(q) {
+@@ -3097,6 +3497,7 @@ async function viewSession(q) {
    await Promise.all(items.map(loadTest));
    if (items.some(i => i.k === "lex")) S.lex = await loadLex();
    if (items.some(i => i.k === "lat")) S.lat = await loadLat();
@@ -1181,7 +1192,7 @@ index f37a494..6b94787 100644
    const queue = keys.map(k => ({ k, again: false }));
    let pos = 0, nOk = 0, nBad = 0;
    const draw = () => {
-@@ -3107,7 +3498,7 @@ async function viewSession(q) {
+@@ -3107,7 +3508,7 @@ async function viewSession(q) {
        box.innerHTML = '<div class="card empty"><div style="font:700 26px var(--f-cond);color:var(--ink)">Bitti</div><p>' + nOk + " doğru · " + nBad + " yanlış</p>"
          + '<p class="muted small">Bugün ' + dayN(PS.get("days", {}), today()) + " soru · seri " + myStreak() + " gün · yarın " + nTom + " soru</p>"
          + '<div class="row-btns" style="justify-content:center"><a class="btn primary" href="#/tekrar">Tekrar sayfası</a><a class="btn" href="#/">Ana sayfa</a></div></div>';
@@ -1190,7 +1201,7 @@ index f37a494..6b94787 100644
      }
      const cur = queue[pos], [tid, qid] = cur.k.split("|"), it = srsKeyItem(cur.k), blob = tid === "lex" ? S.lex : tid === "lat" ? S.lat : S.tests[tid];
      const head = '<div class="qprog"><span>' + (pos + 1) + " / " + queue.length + '</span><div class="prog"><i style="width:' + Math.round(100 * pos / queue.length) + '%;background:var(--flame)"></i></div></div>';
-@@ -3132,7 +3523,7 @@ async function viewSession(q) {
+@@ -3132,7 +3533,7 @@ async function viewSession(q) {
        + qHTML(qq) + '<ul class="opts rvopts">' + ord.map((oi, i) => '<li class="rvrow hast"><button class="opt" data-i="' + i + '"><span class="bub">' + L[i] + "</span><span>" + qq.o[oi] + '</span></button><span class="rvt"><button class="otool u" data-t="u" data-i="' + i + '" aria-label="' + L[i] + ' şıkkından emin değilim">?</button><button class="otool x" data-t="x" data-i="' + i + '" aria-label="' + L[i] + ' şıkkını ele">✕</button></span></li>').join("")
        + '</ul><div id="fbx"></div></div><div id="rvscr"></div><div class="qnav rvpre"><button class="btn" id="rvskip" title="Bu soruyu oturumun sonuna at">Sona at</button><button class="btn" id="rvidk">Bilmiyorum</button></div>';
      // 2.5 (14 Ara, Buğra): tekrarda da şık başına ? (emin değilim) ve ✕ (ele); elenen şık seçilemez; Bilmiyorum; Sona at
@@ -1199,7 +1210,7 @@ index f37a494..6b94787 100644
      scrRv($("#rvscr", box), cur.k, qq);
      const paint = () => $$(".rvrow", box).forEach(li => { const i = +li.querySelector(".opt").dataset.i, m = om[i];
        li.querySelector(".opt").classList.toggle("elim", m === "x"); li.querySelector(".opt").classList.toggle("ounsure", m === "u");
-@@ -3146,10 +3537,19 @@ async function viewSession(q) {
+@@ -3146,10 +3547,19 @@ async function viewSession(q) {
        $$(".rvt", box).forEach(x => x.remove()); $$(".rvrow", box).forEach(x => x.classList.remove("hast"));
        const pre = $(".rvpre", box); if (pre) pre.innerHTML = '<button class="btn primary" id="nx">Sonraki</button>';
        $$(".opt", box).forEach((x, j) => { x.disabled = true; if (j === ca) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); else x.classList.add("dim"); });
@@ -1221,7 +1232,7 @@ index f37a494..6b94787 100644
        const g = $("#gss"); if (g) { if (unsure) { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; } else g.onclick = () => { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; }; }
        $("#nx").onclick = () => { pos++; draw(); $("#rv").parentNode.scrollTop = 0; };
      };
-@@ -3179,7 +3579,7 @@ async function viewSession(q) {
+@@ -3179,7 +3589,7 @@ async function viewSession(q) {
      if (!queue[pos].again) PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), 1));
      gradeOnly(ok); pos++; draw();
    };
@@ -1230,7 +1241,7 @@ index f37a494..6b94787 100644
    draw();
  }
  
-@@ -3636,7 +4036,8 @@ function latDecodeHTML(D, input, opts) {
+@@ -3636,7 +4046,8 @@ function latDecodeHTML(D, input, opts) {
    const norm = dec.toks.map(t => t.w).join(" "), ei = D.exBy[norm];
    const read = ei != null ? D.ex[ei][1] : latReading(D, dec);
    const rows = dec.toks.map(t => latGloss(D, t));
@@ -1240,7 +1251,7 @@ index f37a494..6b94787 100644
      + (read ? '<div class="lxread">' + (ei != null ? "" : '<span class="tag">kabaca</span>') + esc(read) + "</div>" : "")
      + '<div class="lxw">' + rows.map(r => '<div class="lxwr' + (r.miss ? " miss" : "") + '"><div class="a"><b>' + esc(r.lat) + "</b>"
        + (r.lem && r.lem !== r.lat ? '<span class="muted"> ← ' + esc(r.lem) + "</span>" : "") + (r.gram ? '<span class="gr">' + esc(r.gram) + "</span>" : "") + "</div>"
-@@ -3716,6 +4117,712 @@ function latQuestion(D, mode) {
+@@ -3716,6 +4127,712 @@ function latQuestion(D, mode) {
  }
  const LATMODES = [["lt", "Terimi çöz", "Latince terim → Türkçesi"], ["tl", "Terimi bul", "Türkçe → Latince terim"], ["kel", "Kelimeler", "Latince kelime → anlamı"], ["dil", "Çoğul ve -in hâli", "fossa → fossae, foramen → foramina"]];
  
@@ -1953,7 +1964,7 @@ index f37a494..6b94787 100644
  /* ---------- terimler sayfası ---------- */
  async function viewLexicon(q) {
    if (!S.cat.lex && !S.cat.lat) return notFound();
-@@ -3834,12 +4941,13 @@ function latSheet(title, html) {
+@@ -3834,12 +4951,13 @@ function latSheet(title, html) {
    let tok = null;
    const close = fromPop => { if (!bg.isConnected) return; bg.remove(); if (!fromPop) ovDone(tok); };
    bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) close(false); };
@@ -1968,7 +1979,7 @@ index f37a494..6b94787 100644
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -3960,14 +5068,15 @@ function searchHits(I, qv, keep) {
+@@ -3960,14 +5078,15 @@ function searchHits(I, qv, keep) {
    ph.sort((a, b) => b[0] - a[0]); qh.sort((a, b) => b[0] - a[0]);
    const D = new Map();                              // sayfalar belgeye göre toplanır: bir deste bir satır
    ph.forEach(([sc, o, st]) => { if (!D.has(o.id)) D.set(o.id, { id: o.id, sc, pages: [], o, st }); D.get(o.id).pages.push(o.p); });
@@ -1988,7 +1999,7 @@ index f37a494..6b94787 100644
        + "</div>";
    }).join("") + "</div>";
  }
-@@ -4388,11 +5497,11 @@ async function viewSettings() {
+@@ -4388,11 +5507,11 @@ async function viewSettings() {
        : '<form class="row" id="ghf"><div class="txt"><b>Bu cihazdan dosya ekle</b><span>GitHub’da yalnız MedLock deposu için “Contents: Read and write” izinli bir anahtar (fine-grained token) oluşturup bir kez gir. Anahtar yalnız bu cihazda durur.</span>'
          + '<input id="ghin" type="password" autocomplete="off" placeholder="github_pat_…" class="stin"></div><button class="btn primary">Kaydet</button></form>')
      + "</div>"
@@ -2002,7 +2013,7 @@ index f37a494..6b94787 100644
    const ib = $("#inst"); if (ib) ib.onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewSettings(); };
    bindOff();
    $("#psw").onclick = () => { saveProfile(); LS.del("ml.prof"); location.hash = ""; location.reload(); };
-@@ -4449,14 +5558,14 @@ async function viewSettings() {
+@@ -4449,14 +5568,14 @@ async function viewSettings() {
    $("#lo").onclick = async () => {
      if (!sure) { sure = true; $("#lo").textContent = "Emin misin? Tekrar dokun"; return; }
      LS.del("ml.k");
@@ -2019,7 +2030,7 @@ index f37a494..6b94787 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4491,7 +5600,7 @@ function offUrls(g) {
+@@ -4491,7 +5610,7 @@ function offUrls(g) {
    const urls = [];
    S.cat.items.filter(i => i.g === g && i.k !== "video").forEach(it => {
      if (it.k === "test" || it.k === "kart") urls.push("d/" + it.x + "?v=" + it.v);
@@ -2028,7 +2039,7 @@ index f37a494..6b94787 100644
    });
    urls.push("d/s?v=" + S.cat.v);                         // arama ve Anatomi Latincesi de çevrimdışı çalışsın
    ["lat", "lex"].forEach(k => { if (S.cat[k]) urls.push("d/" + S.cat[k].x + "?v=" + S.cat[k].v); });
-@@ -4586,13 +5695,16 @@ async function pruneCache() {
+@@ -4586,13 +5705,16 @@ async function pruneCache() {
    try {
      const c = await caches.open("ml-data-1"), keys = await c.keys();
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
@@ -2047,7 +2058,7 @@ index f37a494..6b94787 100644
      }
      return n;
    } catch (e) { return 0; }
-@@ -4612,7 +5724,7 @@ async function checkUpdate2(manual) {
+@@ -4612,7 +5734,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
@@ -3645,31 +3656,35 @@ index 551b81a..f241dd0 100755
 +exit $(( R1 || R2 || R3 ))
 diff --git a/tools/katman.py b/tools/katman.py
 new file mode 100644
-index 0000000..0feeaae
+index 0000000..37d8595
 --- /dev/null
 +++ b/tools/katman.py
-@@ -0,0 +1,431 @@
+@@ -0,0 +1,584 @@
 +"""Canlı slayt katmanı: slayt görselindeki kelimelerin yeri (3.0).
 +  python3 tools/katman.py yeni [deste-id …]     # katmanı olmayan destelere kelime yerlerini çıkarır (OCR, sayfa başına ~0,5 sn) → d/<x>/k
 +  python3 tools/katman.py turet [deste-id …]    # önemli sayfalar, kapatılacak kelimeler, soruların slayttaki satırları → d/<x>/o (soru/vurgu değişince; medlock.py index de çağırır)
 +  python3 tools/katman.py bak <deste-id> <sayfa> <dosya.png>   # gözle bakmak için
++  python3 tools/katman.py bos <deste-id> [en çok]    # önemli olup kapatılacak sözü olmayan sayfalar
++  python3 tools/katman.py kapat <deste-id> liste.json   # {sayfa: ["söz", "söz#2", …]}: o sayfada yalnız bunlar kapatılır → d/<x>/e
 +Yazı kaynaktan gelir: OCR yalnız kelimenin yerini verir, harfler PDF'ten çıkan metinle (d/<x>/t) düzeltilir.
-+k: {v, p: [[satır, …], …]}; satır = [y, boy, blok, [x, en, "kelime", x, en, "kelime", …]] (binde, sayfanın enine/boyuna göre); blok = okuma sırasındaki parça no
++k: {v, g: hangi görsellerden çıktı (öğenin v'si; tutmuyorsa eskidir, medlock.py yeniden çıkarır), p: [[satır, …], …]}; satır = [y, boy, blok, [x, en, "kelime", x, en, "kelime", …]] (binde, sayfanın enine/boyuna göre); blok = okuma sırasındaki parça no
 +satırın 5. öğesi: 1 madde, 2 başlık, 3 şeklin içindeki yazı; 6. öğesi hocanın kalın/renkli yazdığı kelimeler
-+o: {v, s: [sayfa puanı], n: [hocanın "sormam" dediği sayfalar], m: {sayfa: [[satır, ilk, son], …]}, q: {soru id: [[sayfa, satır, …], …]}}"""
++o: {v, s: [sayfa puanı], n: [hocanın "sormam" dediği sayfalar], m: {sayfa: [[satır, ilk, son], …]}, q: {soru id: [[sayfa, satır, …], …]}, a: {sayfa: [kaynak ve yinelenen alt yazı satırları]}}"""
 +import difflib, hashlib, io, json, os, re, subprocess, sys, unicodedata
 +from collections import defaultdict
 +sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 +
 +SADE = re.compile(r"[^0-9a-zçğıöşüα-ω]+")
 +def sade(s):
-+    s = s.replace("İ", "i").replace("I", "ı").lower().replace("i̇", "i")
++    s = unicodedata.normalize("NFKC", s).replace("İ", "i").replace("I", "ı").lower().replace("i̇", "i")
 +    return SADE.sub("", s)
 +def kat(s):                                              # aksansız biçim: OCR ı/i, ş/s karıştırır
 +    s = "".join(c for c in unicodedata.normalize("NFD", sade(s)) if not unicodedata.combining(c))
-+    return s.replace("ı", "i").replace("0", "o").replace("1", "l").replace("5", "s")
++    return s.translate(BENZER)
++BENZER = str.maketrans("ı015δαβμεωτ", "iolsaabuewt")            # OCR'ın karıştırdıkları: ΔG'yi AG, α'yı a okur
 +
 +
++SEMBOL = re.compile(r"^[<>=≤≥≈≅≠±×÷→⇒←↔⇌+−∝*·/&]{1,3}$|^[–—-]$")      # OCR'ın atladığı işleçler: metinden alınır, komşu kelimeye yazılır
 +MADDE = re.compile(r"^(?:[•●▪■◦○➢➤✓✔❖»–—-]|o||\d{1,2}[.)]|[a-zA-Z][.)])$")
 +
 +
@@ -3709,9 +3724,37 @@ index 0000000..0feeaae
 +            r = difflib.SequenceMatcher(None, kt[i], ko[j]).ratio()
 +            if r > en: en, yer = r, i
 +        if yer is not None: es[j] = yer; bos.remove(yer)
++    # arası dolu olan boşluk: iki yanı eşleşmiş kelimeler sırayla eşleşir (Keg → Keq, 8(1-4) → β(1-4))
++    ay = lambda a, b: min(W[a][3] + W[a][5], W[b][3] + W[b][5]) - max(W[a][3], W[b][3]) > .4 * min(W[a][5], W[b][5]) and W[b][2] > W[a][2]      # aynı satırda, sağında
++    yuzde = lambda i, j: T[i].startswith(("%", "(%")) and ko[j].endswith(kt[i]) and len(ko[j]) - len(kt[i]) <= 2      # % işaretini 96, 90 okur
++    yakin = lambda i, j: difflib.SequenceMatcher(None, kt[i], ko[j]).ratio() >= .5
++    dolu = sorted(es)
++    for a, b in zip(dolu, dolu[1:]):
++        J = [j for j in range(a + 1, b) if ko[j]]; I = [i for i in range(es[a] + 1, es[b]) if kt[i]]
++        if not 0 < len(J) == len(I) <= 2 or set(I) & set(es.values()) or not all(ay(x, y) for x, y in zip(J, J[1:])): continue
++        sol, sag = ay(a, J[0]), ay(J[-1], b)
++        for j, i in zip(J, I):
++            if yuzde(i, j) or abs(len(kt[i]) - len(ko[j])) <= 1 + len(kt[i]) // 5 and (sol and sag or (sol or sag) and yakin(i, j)): es[j] = i
++    for j in range(len(W)):                              # yalnız bir komşusu eşleşmiş (satır başı, satır sonu)
++        if j in es or not ko[j]: continue
++        for n, f, yan in ((j + 1, -1, lambda: ay(j, j + 1)), (j - 1, 1, lambda: ay(j - 1, j))):
++            if n not in es or not yan(): continue
++            i = es[n] + f
++            if 0 <= i < len(T) and kt[i] and i not in es.values() and (yuzde(i, j) or abs(len(kt[i]) - len(ko[j])) <= 2 and yakin(i, j)): es[j] = i; break
++    ters = {i: j for j, i in es.items()}; on, art = defaultdict(list), defaultdict(list)
++    i = 0
++    while i < len(T):                                    # işleç dizisi: solundaki kelimeyle aynı satırdaysa ona, değilse sağındakine
++        k = i
++        while k < len(T) and SEMBOL.match(T[k]): k += 1
++        if k > i:
++            a, b = ters.get(i - 1), ters.get(k); S_ = T[i:k]; cizgi = all(c in "–—-*·" for c in S_)
++            if a is not None and b is not None and ay(a, b): art[a] += S_
++            elif b is not None and not cizgi: on[b] += S_
++            elif a is not None and not cizgi and k < len(T): art[a] += S_
++        i = max(k, i + 1)
 +    K = []
 +    for j, (t, g, x, y, w, h) in enumerate(W):
-+        if j in es: s = T[es[j]]
++        if j in es: s = " ".join([*on[j], T[es[j]], *art[j]])
 +        elif g >= 70 and len(ko[j]) >= 2 or g >= 45 and len(ko[j]) >= 5: s = t      # yalnız şeklin içinde geçen yazı
 +        else: continue
 +        i = es.get(j, -1); K.append([x, y, w, h, s, j in es, 1 if i > 0 and MADDE.match(T[i - 1]) else 0])
@@ -3778,6 +3821,23 @@ index 0000000..0feeaae
 +    return R
 +
 +
++def ikiz(S):
++    """İki okumada üst üste binen aynı kelime bir kez kalsın ("eşittir: eşittir:")."""
++    for l in S:
++        k = l[3]; W = [k[i:i + 3] for i in range(0, len(k), 3)]; al = []; yeni = {}
++        for i, w in enumerate(W):
++            if al:
++                o = al[-1]; ust = min(o[0] + o[1], w[0] + w[1]) - max(o[0], w[0])
++                if ust > .5 * min(o[1], w[1]) and (sade(o[2]) == sade(w[2]) or ust > .8 * max(o[1], w[1])):
++                    if len(w[2]) > len(o[2]): al[-1] = w
++                    yeni[i] = len(al) - 1; continue
++            yeni[i] = len(al); al.append(w)
++        if len(al) < len(W):
++            l[3] = [x for w in al for x in w]
++            if len(l) > 5: l[5] = sorted({yeni[i] for i in l[5]})
++    return S
++
++
 +def vurgular(gorsel, S):
 +    """Hocanın kalın ya da renkli yazdığı kelimeler: satırın 6. öğesi [kelime sırası, …]."""
 +    import cv2, numpy as np
@@ -3839,9 +3899,9 @@ index 0000000..0feeaae
 +
 +CINS = re.compile(r"^[(\[]*(fem|masc|neut|gr|lat|f|m|n)[.)\]]*$", re.I)
 +SIRANO = re.compile(r"^(0\d|\d)[.)]?$")                 # "03", "0 3", "2." : kartın ya da maddenin sıra numarası
-+def liste(S):
++def liste(S, haric=()):
 +    """'terim : anlam' listesi ya da iki sütunlu tablo: sağdaki hücreler kapatılır, soldakinden hatırlanır."""
-+    B = [(i, l) for i, l in enumerate(S) if l[4:5] != [2]]; sut = []
++    B = [(i, l) for i, l in enumerate(S) if l[4:5] != [2] and i not in haric]; sut = []
 +    for i, l in sorted(B, key=lambda b: b[1][3][0]):
 +        for c in sut:
 +            if abs(c["x"] - l[3][0]) <= 14: c["L"].append((i, l)); break
@@ -3870,15 +3930,59 @@ index 0000000..0feeaae
 +    return R if len(R) >= 4 else []
 +
 +
++INGEK = re.compile(r"(tion|tions|sion|ness|ated|ized|ased|ly|ship|ity|ing|ght)$")
++AYGUN = set("ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık pazartesi salı çarşamba perşembe cuma cumartesi pazar january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday".split())
++FIIL = re.compile(r"((ma|me)kt[ae](dır|dir)?|(mış|miş|muş|müş)(tır|tir|tur|tür)|(acak|ecek)(tır|tir)?|(malı|meli)(dır|dir)?|[ıiuü]r|(ıl|il|ul|ül|ın|in|un|ün|t)[ae]r|(ıp|ip|up|üp|arak|erek|ken|ınca|ince)|([ıiuü][ln]|[aeıiuü]y|[dtrşç]|al|el)[ae]n|[dt][ıiuü][ğk]\w*|m[ae]s[ıi]\w*|m[ıiuü]ş|[ıiuü]nc[ıiuü])$")
++AD_IR = set("sinir demir bakır sınır omur kültür tür tümör lümen metilen etilen asetilen membran oran".split())
++YON = set("artar azalır artırır arttırır azaltır düşer düşürür yükselir yükseltir uzar uzatır kısalır kısaltır kapanır açılır baskılanır susturur susturulur".split())
++HEDEF = re.compile(r"^\W*(öğrenim hedefleri|öğrenme hedefleri|hedefler|amaçlar|kazanımlar|içindekiler|içerik|ders planı|sunum planı|konu başlıkları)\W*$")
++def fiil(w):                                             # çekimli fiil: tek başına kapatılacak bilgi değil (yön söyleyenler hariç)
++    k = re.sub(r"(lar|ler)$", "", w); return k not in AD_IR and w not in YON and w not in AD_IR and bool(FIIL.search(k))
++KAYNAKCA = re.compile(r"^\W*(ileri okuma\b|(referans(lar)?|kaynak(ça|lar)?|erişim)\s*[:/]|(kaynaklar|kaynakça|referanslar)\W*$)")
++ATIF = re.compile(r"https?:|www\.|\bdoi\b|\bet al\b|\bve ark\b|\b(19|20)\d\d;\s?\d+|\bisbn\b", re.I)
++def alt_yazi(P):
++    """Kaynak/ileri okuma satırları ve her sayfada yinelenen alt-üst yazılar: kapatılmaz, soruya dayanak olmaz, "Yazı"da çıkmaz. → sayfa başına satır sıraları"""
++    n = len(P); yaz = lambda l: " ".join(l[3][2::3]); say = defaultdict(set); R = []
++    for p, S in enumerate(P):
++        for l in S: say[sade(yaz(l))].add(p)
++    for S in P:
++        kuc = [yaz(l).replace("İ", "i").replace("I", "ı").lower() for l in S]; A = set()
++        if any(l[4:5] == [2] and KAYNAKCA.match(t) and len(t) < 30 for l, t in zip(S, kuc)): R.append(set(range(len(S)))); continue
++        B = {l[2] for l, t in zip(S, kuc) if l[4:5] != [2] and KAYNAKCA.match(t)}
++        for i, (l, t) in enumerate(zip(S, kuc)):
++            m = sade(yaz(l)); k = len(say[m])
++            if l[2] in B or ATIF.search(t) or l[0] >= 900 and re.fullmatch(r"\d{1,3}", m) or l[4:5] != [2] and k >= max(4, .12 * n) or k >= max(3, .1 * n) and (l[0] >= 880 or l[0] + l[1] <= 60) and l[4:5] != [2]: A.add(i)
++        R.append(A)
++    return R
++
++
 +ING = set("the you your to it is are of and that this can cant need want for with from not".split())      # konuşma balonu, makale başlığı
-+YIL = re.compile(r"^(1[5-9]\d\d|20[0-3]\d)$")
++YIL = re.compile(r"^(1[5-9]\d\d|20[0-3]\d)(s|ler|lar|ları|leri|lı|li|lu|lü|de|da|te|ta)?$")
 +
 +
-+def turet(it, K, kartlar, sorular, genel=None):
-+    """K: k blobu; kartlar: [{p, f, b, z}]; sorular: [{id, q, o, a, e, p: [sayfa], cx}]"""
++def elle_yer(S, soz):
++    """Elle yazılan kapatılacak sözlerin yeri: "söz" geçtiği her yerde, "söz#2" yalnız ikincisinde. → ([(satır, ilk, son)], bulunamayanlar)"""
++    D = [(i, j, sade(w)) for i, l in enumerate(S) for j, w in enumerate(l[3][2::3]) if sade(w)]; R, yok = set(), []
++    for t in soz:
++        a, _, k = t.partition("#"); B = [sade(w) for w in a.split() if sade(w)]; Y = []
++        for es in (lambda x, y: x == y, lambda x, y: kat(x) == kat(y)):
++            i = 0
++            while B and i <= len(D) - len(B):
++                if all(es(D[i + x][2], b) for x, b in enumerate(B)): Y.append(D[i:i + len(B)]); i += len(B)
++                else: i += 1
++            if Y: break
++        if k.isdigit(): Y = Y[int(k) - 1:int(k)]
++        if not Y: yok.append(t)
++        for y in Y:
++            for i in {z[0] for z in y}: J = [z[1] for z in y if z[0] == i]; R.add((i, min(J), max(J)))
++    return sorted(r for r in R if not any(r != o and r[0] == o[0] and o[1] <= r[1] and r[2] <= o[2] for o in R)), yok
++
++
++def turet(it, K, kartlar, sorular, genel=None, elle=None):
++    """K: k blobu; kartlar: [{p, f, b, z}]; sorular: [{id, q, o, a, e, p: [sayfa], cx}]; elle: {sayfa: [kapatılacak söz, …]} (o sayfada yalnız bunlar)"""
 +    from math import log
 +    P = K["p"]; n = len(P)
-+    SZ = [[[sade(w) for w in l[3][2::3]] for l in p] for p in P]
++    AY = alt_yazi(P); SZ = [[[sade(w) if i not in a else "" for w in l[3][2::3]] for i, l in enumerate(p)] for p, a in zip(P, AY)]
 +    df = defaultdict(int)
 +    for p in SZ:
 +        for w in {kok(w) for l in p for w in l if w}: df[w] += 1
@@ -3906,13 +4010,20 @@ index 0000000..0feeaae
 +    for q in sorular:
 +        for p in q["p"]:
 +            if 1 <= p <= n: aday[p].append((3, q["o"][q["a"]]))
++    cevap = defaultdict(int)                             # terim dağarcığı: destenin kart ve sorularındaki kısa cevaplar
++    for t in [x for c in kartlar for x in [c.get("b") or "", *re.findall(r"\[\[(.+?)\]\]", c.get("z") or "")]] + [q["o"][q["a"]] for q in sorular]:
++        B = belirtec(t)
++        if 1 <= len(B) <= 3 and any(len(w) > 3 and re.search(r"[^\W\d_]{3}", w) for w in B): cevap[tuple(sorted(set(B)))] += 1
 +    for p in range(1, n + 1):
 +        L = SZ[p - 1]; bas = [w for l, s in zip(P[p - 1], L) if l[4:5] == [2] for w in s if w]; sec = {}
-+        tl = liste(P[p - 1])
++        if elle and str(p) in elle:
++            e = elle_yer(P[p - 1], elle[str(p)])[0]
++            if e: M[str(p)] = [list(x) for x in e]
++            continue
++        if any(HEDEF.match(" ".join(l[3][2::3]).replace("İ", "i").replace("I", "ı").lower()) for l in P[p - 1]): continue      # hedef ve içindekiler sayfası
++        tl = liste(P[p - 1], AY[p - 1])
 +        if tl: M[str(p)] = [list(x) for x in tl[:18]]; continue
-+        for ag, t in aday.get(p, []):
-+            B = belirtec(t)
-+            if not B or len(B) > 8: continue
++        def yerini_bul(B, ag, tam=False):                # ifade sayfada en iyi nerede geçiyor → (değer, satır, ilk, son)
 +            en = None
 +            for i, s in enumerate(L):
 +                if P[p - 1][i][4:5] == [2]: continue
@@ -3926,17 +4037,20 @@ index 0000000..0feeaae
 +                        elif s[k] and s[k] not in DUR: break
 +                        k += 1
 +                    kap = len(bul) / len(set(B)); d = ag * kap * sum(max(.2, idf(b)) for b in bul) / len(bul) ** .5
-+                    if kap >= (.99 if len(set(B)) < 3 else .5) and (en is None or d > en[0]): en = (d, i, j, son)
++                    if kap >= (.99 if tam or len(set(B)) < 3 else .5) and (en is None or d > en[0]): en = (d, i, j, son)
 +                    j = son + 1
-+            if en:
-+                _, i, a, b = en; s = L[i]
-+                while a < b and (not s[a] or s[a] in DUR or oz(s[a]) < .5): a += 1      # uçtaki sıradan kelimeler dışarıda
-+                while b > a and (not s[b] or s[b] in DUR or oz(s[b]) < .5): b -= 1
-+                if s[a] and max(idf(w) for w in s[a:b + 1] if w) > .9: sec[(i, a, b)] = max(sec.get((i, a, b), 0), en[0])
++            if not en: return None
++            d, i, a, b = en; s = L[i]
++            while a < b and (not s[a] or s[a] in DUR or oz(s[a]) < .5): a += 1      # uçtaki sıradan kelimeler dışarıda
++            while b > a and (not s[b] or s[b] in DUR or oz(s[b]) < .5): b -= 1
++            return (d, i, a, b) if s[a] and max(idf(w) for w in s[a:b + 1] if w) > .9 else None
++        for ag, t in aday.get(p, []):
++            B = belirtec(t); en = yerini_bul(B, ag) if B and len(B) <= 8 else None
++            if en: sec[en[1:]] = max(sec.get(en[1:], 0), en[0])
 +        par = defaultdict(int)
 +        for l, s in zip(P[p - 1], L): par[l[2]] += sum(1 for w in s if len(w) > 2)
 +        for i, l in enumerate(P[p - 1]):
-+            if len(l) < 6 or l[4] == 2: continue
++            if len(l) < 6 or l[4] in (2, 3): continue
 +            for a, b in ardisik(l[5]):
 +                W = [w for w in L[i][a:b + 1] if w and w not in DUR]
 +                if not W or b - a > 5 or par[l[2]] < len(W) + 4 or all(w in ETIKET for w in W): continue
@@ -3946,7 +4060,7 @@ index 0000000..0feeaae
 +        for (i, a, b), d in sorted(sec.items(), key=lambda x: -x[1]):
 +            W = [w for w in L[i][a:b + 1] if w and w not in DUR]
 +            if d < 1.5 or b - a > 6: continue
-+            if d < 3 and any(w in ING or YIL.match(w) for w in W): continue      # yıl ezberi sorulmaz
++            if d < 3 and any(w in ING or YIL.match(w) for w in W) or len(W) == 1 and (fiil(W[0]) or not re.search(r"\d.*\d|[^\W\d_]", W[0])): continue      # yıl ezberi sorulmaz; tek başına çekimli fiil, tek rakam bilgi değil
 +            if any(i == x[0] and a <= x[2] and b >= x[1] for x in al) or any(uyar(w, t) for w in W for t in bas): continue
 +            es = [(i2, j2) for i2, s in enumerate(L) for j2, w in enumerate(s) if w and (i2, j2) not in {(i, x) for x in range(a, b + 1)} and any(len(x) > 3 and uyar(w, x) for x in W)]
 +            if len(W) == 1 and es:                       # aynı kelime sayfada başka yerde açıkta kalmasın
@@ -3955,11 +4069,39 @@ index 0000000..0feeaae
 +                    if not any(i2 == x[0] and x[1] <= j2 <= x[2] for x in al): al.append((i2, j2, j2))
 +            al.append((i, a, b))
 +            if len(al) >= say: break
-+        G_ = [(i, l) for i, l in enumerate(P[p - 1]) if l[4:5] != [2] and any(L[i])]
-+        kisa = [(i, l) for i, l in G_ if len(l[3]) <= 12 and not any(w in ING for w in L[i]) and max((idf(w) for w in L[i] if len(w) > 2), default=0) > .9]
-+        if len(al) < 2 and 4 <= len(G_) <= 26 and len(kisa) >= max(4, .6 * len(G_)):      # şema: kutuların yarısı kapanır
-+            kisa.sort(key=lambda x: -max(idf(w) for w in L[x[0]] if len(w) > 2)); var = {x[0] for x in al}
-+            al += [(i, 0, len(L[i]) - 1) for i, l in kisa[:max(2, len(kisa) // 2)] if i not in var]
++        S = P[p - 1]; U = defaultdict(list)                  # parça: aynı kutudaki/paragraftaki satırlar
++        for i, l in enumerate(S):
++            if l[4:5] != [2] and any(L[i]): U[l[2]].append(i)
++        ek = lambda W: any(uyar(w, t) for w in W for t in bas)
++        E = []
++        for I in U.values():                             # kısa etiket: bütünüyle kapatılabilen kutu
++            W = [w for i in I for w in L[i] if w]; son = S[I[-1]][3][-1][-1:]
++            if len(I) > 2 or not 1 <= len(W) <= 4 or any(S[i][4:5] == [3] for i in I) or son in ".,;:?!…-" or ek(W): continue
++            if any(w in ING or w in AYGUN or w in ETIKET or YIL.match(w) or INGEK.search(w) for w in W) or not any(re.search(r"[^\W\d_]{4}", w) for w in W) or fiil(W[-1]): continue
++            if len(I) == 1 and S[I[0]][3][2][:1].islower() and len(W) < 3: continue      # cümlenin kopuk parçası
++            d = max(idf(w) for w in W)
++            if d > .9: E.append((d, I))
++        if len(al) < 2 and len(E) >= 3 and len(E) >= .5 * len(U) and len(U) <= 26:      # şema: kutuların yarısı kapanır
++            E.sort(key=lambda x: -x[0]); var = {x[0] for x in al}
++            for d, I in E[:max(2, len(E) // 2)]:
++                if not var & set(I): al += [(i, 0, len(L[i]) - 1) for i in I]
++        hedef = min(3, (top + 5) // 18)                  # yetmediyse: destenin başka kart ve sorularının kısa cevabı olan terim bu sayfada da geçiyorsa
++        if len({S[i][2] for i, a, b in al}) < hedef:
++            var = {w[:4] for s in L for w in s if w}; HV = belirtec(" ".join(h.get("n", "") for h in hv.get(p, []) if h.get("q", 0) >= 0)); A = []
++            for B, say_ in cevap.items():
++                if any(b[:4] not in var for b in B) or ek(B): continue
++                en = yerini_bul(B, 1, True)
++                if not en or S[en[1]][4:5] == [3] or en[3] - en[2] > 3: continue
++                W = [w for w in L[en[1]][en[2]:en[3] + 1] if w and w not in DUR]
++                if min(oz(w) for w in W) < .6 or max(oz(w) for w in W) < .9 or len(W) == 1 and fiil(W[0]) or sum(1 for i in U[S[en[1]][2]] for w in L[i] if len(w) > 2) < len(W) + 3: continue
++                A.append((en[0] * (1 + .1 * min(4, say_)) * (1.5 if any(uyar(w, h) for w in W for h in HV) else 1), *en[1:]))
++            for d, i, a, b in sorted(A, reverse=True):
++                if d < 1.6 or len({S[x[0]][2] for x in al}) >= hedef: break
++                if any(S[x[0]][2] == S[i][2] for x in al): continue
++                W = [w for w in L[i][a:b + 1] if w and w not in DUR]
++                es = [(i2, j2) for i2, s in enumerate(L) for j2, w in enumerate(s) if w and (i2 != i or not a <= j2 <= b) and any(uyar(w, x) for x in W)] if len(W) == 1 else []
++                if len(es) > 1: continue
++                al += [(i, a, b), *[(i2, j2, j2) for i2, j2 in es if not any(i2 == x[0] and x[1] <= j2 <= x[2] for x in al)]]
 +        al = [(i, a, b) for i, a, b in al if b - a + 1 < len(L[i]) or not SIRANO.match("".join(P[p - 1][i][3][2::3]))]      # tek başına duran sıra numarası
 +        if al: M[str(p)] = [list(x) for x in sorted(al)]
 +    for q in sorular:                                    # sorunun dayandığı satırlar
@@ -3982,7 +4124,7 @@ index 0000000..0feeaae
 +            if len(al) > max(4, .6 * len(P[p - 1])): al = Y[0][1]
 +            R.append([p, *sorted(al)])
 +        if R: Qs[q["id"]] = R
-+    return {"v": 1, "s": puan, **({"n": sorma} if sorma else {}), "m": M, "q": Qs}
++    return {"v": 1, "s": puan, **({"n": sorma} if sorma else {}), "m": M, "q": Qs, "a": {str(p): sorted(a) for p, a in enumerate(AY, 1) if a and P[p - 1]}}
 +
 +
 +def girdiler(V, it):
@@ -4017,7 +4159,7 @@ index 0000000..0feeaae
 +        iyi = [w for w in ham if w[1] >= 55 and len(kat(w[0])) > 1]
 +        S2 = hizala([w[:6] for w in ham] + [w for w in ek if not any(kes(w, h) > .3 * w[4] * w[5] for h in iyi)], metin, oran)
 +        if eslesme(S2, metin)[0] > o: S = S2
-+    return vurgular(gorsel, S)
++    return ikiz(vurgular(gorsel, S))
 +
 +
 +V0 = None
@@ -4037,7 +4179,7 @@ index 0000000..0feeaae
 +    R = dict(P.imap_unordered(_is, [(x, p, T[p - 1] if p <= len(T) else "", it.get("r") or 1.333, H[p - 1]) for p in range(1, it["n"] + 1)], chunksize=4))
 +    for p, s in R.items():
 +        if isinstance(s, str): print("  hata", it["id"], p, s); R[p] = []
-+    k = {"v": 1, "p": [R[p] for p in range(1, it["n"] + 1)]}; V.put_json(f"d/{x}/k", k)
++    k = {"v": 1, "g": it.get("v"), "p": [R[p] for p in range(1, it["n"] + 1)]}; V.put_json(f"d/{x}/k", k)
 +    it["kv"] = hashlib.sha256(json.dumps(k, ensure_ascii=False).encode()).hexdigest()[:6]
 +
 +
@@ -4050,6 +4192,17 @@ index 0000000..0feeaae
 +    return D, n
 +
 +
++def elle_oku(V, it): return V.get_json(f"d/{it['x']}/e") if os.path.exists(os.path.join(V.repo, "d", it["x"], "e")) else {}
++
++
++def bos_sayfa(V, it, en_cok=0):
++    """Önemli olup kapatılacak sözü olmayan (ya da en çok en_cok tane olan) sayfalar: elle liste yazarken."""
++    K, O = V.get_json(f"d/{it['x']}/k")["p"], V.get_json(f"d/{it['x']}/o")
++    for p, S in enumerate(K, 1):
++        if O["s"][p - 1] < 2 or len(O["m"].get(str(p), [])) > en_cok or p in O.get("n", []): continue
++        print(f"{p}: " + " / ".join(" ".join(l[3][2::3]) for i, l in enumerate(S) if i not in O.get("a", {}).get(str(p), []))[:700])
++
++
 +def turet_hepsi(V, idler=None):
 +    n = 0; G = genel_df(V)
 +    for it in V.cat["items"]:
@@ -4057,7 +4210,9 @@ index 0000000..0feeaae
 +        K = V.get_json(f"d/{it['x']}/k")
 +        if len(K["p"]) != it["n"]: print("  uymuyor, yeniden çıkar:", it["id"]); continue
 +        n += 1; it.setdefault("kv", hashlib.sha256(json.dumps(K, ensure_ascii=False).encode()).hexdigest()[:6])      # dosya var, katalog alanı düşmüş
-+        O = turet(it, K, *girdiler(V, it), G) if it["k"] == "slayt" else {"v": 1, "s": [0] * len(K["p"]), "m": {}, "q": {}}      # not ve özette yalnız seçim ve arama işareti
++        E = elle_oku(V, it); yok = {p: y for p, s in E.items() if int(p) <= it["n"] for y in [elle_yer(K["p"][int(p) - 1], s)[1]] if y}
++        if yok: print("  elle yazılan kapatma listesinde slaytta bulunamayanlar:", it["id"], yok)
++        O = turet(it, K, *girdiler(V, it), G, E) if it["k"] == "slayt" else {"v": 1, "s": [0] * len(K["p"]), "m": {}, "q": {}}      # not ve özette yalnız seçim ve arama işareti
 +        V.put_json(f"d/{it['x']}/o", O)
 +        it["kt"] = hashlib.sha256(json.dumps(O, sort_keys=True).encode()).hexdigest()[:6]; on = sum(1 for s in O["s"] if s >= 2)
 +        for a, d in (("on", on), ("pw", round(sum(O["s"])))):      # on: önemli sayfa sayısı, pw: destenin ağırlığı (harita ve Çalış)
@@ -4069,9 +4224,18 @@ index 0000000..0feeaae
 +if __name__ == "__main__":
 +    import medlock as M
 +    from multiprocessing import Pool
-+    if len(sys.argv) < 2 or sys.argv[1] not in ("yeni", "turet", "bak"): sys.exit(__doc__)
++    if len(sys.argv) < 2 or sys.argv[1] not in ("yeni", "turet", "bak", "kapat", "bos"): sys.exit(__doc__)
 +    V = M.Vault(); A = sys.argv[2:]
 +    if sys.argv[1] == "bak": bak(V, V.item(A[0]), int(A[1]), A[2], V.get_json(f"d/{V.item(A[0])['x']}/k")["p"][int(A[1]) - 1]); sys.exit()
++    if sys.argv[1] == "bos": bos_sayfa(V, V.item(A[0]), int(A[1]) if len(A) > 1 else 0); sys.exit()
++    if sys.argv[1] == "kapat":                           # {sayfa: [söz, …]} ya da {deste-id: {sayfa: [söz, …]}}
++        J = json.load(open(A[-1], encoding="utf-8")); J = J if len(A) == 1 else {A[0]: J}; A = list(J)
++        for d_, L in J.items():
++            it = V.item(d_); K = V.get_json(f"d/{it['x']}/k")["p"]; E = {**elle_oku(V, it), **{str(p): s for p, s in L.items()}}
++            for p, s in L.items():
++                yok = elle_yer(K[int(p) - 1], s)[1]
++                if yok: print("  bulunamadı:", d_, p, yok, "→", " ".join(w for l in K[int(p) - 1] for w in l[3][2::3])[:300])
++            V.put_json(f"d/{it['x']}/e", E)
 +    if sys.argv[1] == "yeni":
 +        ob = os.environ.get("KATMAN_HAM"); L = [i for i in V.cat["items"] if i.get("x") and (i["id"] in A if A else i["k"] == "slayt" and not os.path.exists(os.path.join(V.repo, "d", i["x"], "k")))]
 +        with Pool(os.cpu_count() or 2, _bas, (V.repo,)) as P:
@@ -4133,7 +4297,7 @@ index 676cfdc..901f958 100644
  
  
 diff --git a/tools/medlock.py b/tools/medlock.py
-index 045536f..1cee873 100644
+index 045536f..0c645d6 100644
 --- a/tools/medlock.py
 +++ b/tools/medlock.py
 @@ -383,6 +383,19 @@ def add_doc(V, pdf=None, rendered=None, **meta):
@@ -4156,7 +4320,7 @@ index 045536f..1cee873 100644
      V.upsert(it)
      if leg:
          set_legend(V, ident, pages=leg)
-@@ -393,6 +406,55 @@ def add_doc(V, pdf=None, rendered=None, **meta):
+@@ -393,6 +406,61 @@ def add_doc(V, pdf=None, rendered=None, **meta):
      return it
  
  
@@ -4179,6 +4343,12 @@ index 045536f..1cee873 100644
 +        import katman
 +    except ImportError as e:
 +        return print("uyarı: canlı slayt katmanı yenilenmedi:", e)
++    for it in V.cat["items"]:                               # başka görsellerden çıkmış katman (deste sonradan yenilenmiş) atılır
++        if it.get("x") and os.path.exists(os.path.join(V.repo, "d", it["x"], "k")) and it["k"] not in ("test", "kart"):
++            g = V.get_json(f"d/{it['x']}/k").get("g")
++            if g and g != it.get("v"):
++                print("canlı slayt katmanı eskimiş, yeniden çıkarılacak:", it["id"])
++                katman_sil(V, it)
 +    eksik = [it for it in V.cat["items"] if it["k"] == "slayt" and it.get("x") and not os.path.exists(os.path.join(V.repo, "d", it["x"], "k"))]
 +    if eksik and not shutil.which("tesseract"):
 +        print("uyarı: tesseract yok; canlı katmanı çıkarılamayan deste:", ", ".join(i["id"] for i in eksik))
@@ -4212,7 +4382,7 @@ index 045536f..1cee873 100644
  def replace_pages(V, ident, imgs, texts=None, quality=None):
      """Kaynak dosyası kalmamış not/özette yalnız bazı sayfaları değiştirir: imgs {sayfa: PIL görsel}, texts {sayfa: metin}.
      Sürüm (v) değiştiği için cihazlar dosyanın sayfalarını yeniden indirir."""
-@@ -413,6 +475,7 @@ def replace_pages(V, ident, imgs, texts=None, quality=None):
+@@ -413,6 +481,7 @@ def replace_pages(V, ident, imgs, texts=None, quality=None):
      if texts:
          V.put_json(f"d/{it['x']}/t", t)
      it["v"], it["sz"] = hv.hexdigest()[:8], size
@@ -4220,7 +4390,7 @@ index 045536f..1cee873 100644
      return it
  
  
-@@ -801,6 +864,7 @@ def build_index(V):
+@@ -801,6 +870,7 @@ def build_index(V):
      V.put_json("d/s", {"d": D, "q": Q})
      build_lexicon(V)
      build_latin(V)
@@ -4228,7 +4398,7 @@ index 045536f..1cee873 100644
      return len(D), len(Q)
  
  
-@@ -961,11 +1025,18 @@ def check(V):
+@@ -961,11 +1031,18 @@ def check(V):
              for i in range(1, it["n"] + 1):
                  V.get(f"d/{it['x']}/{i}")
                  n += 1
@@ -4247,7 +4417,7 @@ index 045536f..1cee873 100644
      # d/ altındaki her dosya bu anahtarla çözülebilmeli (yanlışlıkla konmuş şifresiz ya da yabancı dosya kalmasın)
      bad = []
      for root, _, files in os.walk(os.path.join(V.repo, "d")):
-@@ -1227,6 +1298,7 @@ def fix_rot(V, ident, dry=False, min_conf=2.0, pages=None, angle=None):
+@@ -1227,6 +1304,7 @@ def fix_rot(V, ident, dry=False, min_conf=2.0, pages=None, angle=None):
      if changed and not dry:
          V.put_json(f"d/{it['x']}/t", texts)
          it["v"] = hv.hexdigest()[:8]
@@ -4255,7 +4425,7 @@ index 045536f..1cee873 100644
      return changed
  
  
-@@ -1431,6 +1503,10 @@ def main():
+@@ -1431,6 +1509,10 @@ def main():
      fn.add_argument("start")
      fn.add_argument("end")
      fn.add_argument("--dn", default="d1")
@@ -4266,7 +4436,7 @@ index 045536f..1cee873 100644
      uy = sp.add_parser("uyut", help="dersin soru ve kartları tekrara yalnız sınavına 14 gün kala gelir (son sınav geçince hiç); argümansız liste")
      uy.add_argument("course", nargs="?"); uy.add_argument("--rm", action="store_true")
      sn = sp.add_parser("sinav", help="yaklaşan sınav uyarısı: tarih ve ders (ana sayfada --gun kadar önceden çıkar, varsayılan 21)")
-@@ -1640,6 +1716,7 @@ def main():
+@@ -1640,6 +1722,7 @@ def main():
                         hoca=d.get("h"), date=d.get("d"))
          it["kn"] = [d["id"]]
          print("kart destesi", it["id"], it["n"], "kart")
@@ -4274,7 +4444,7 @@ index 045536f..1cee873 100644
      elif a.cmd == "known":
          print("\n".join(known_sources(V)))
          return
-@@ -1673,6 +1750,7 @@ def main():
+@@ -1673,6 +1756,7 @@ def main():
              it.pop("hv", None)
          for h in L:
              print(f'{it["id"]} s.{h["p"]} · {h["s"]} {h["t"]}{" · soru" if h.get("q") else ""} · {h["n"]}')
@@ -4282,7 +4452,7 @@ index 045536f..1cee873 100644
      elif a.cmd == "konu-ad":
          # katalogda ta = {ders: {eski ad: yeni ad}}; uygulama eski adla kaydedilmiş geçmişi de yeni adla gösterir
          TA = V.cat.setdefault("ta", {})
-@@ -1731,6 +1809,29 @@ def main():
+@@ -1731,6 +1815,29 @@ def main():
          d = next((x for x in V.cat["donemler"] if x["id"] == a.dn), None) or sys.exit("dönem yok: " + a.dn)
          d["final"] = {"start": a.start, "end": a.end}
          print(d["name"], "final dönemi:", a.start, "–", a.end)
