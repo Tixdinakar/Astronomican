@@ -1,7 +1,7 @@
 # MedLock 3.0 yaması · 2026-12-23 · taban: MedLock 0597704 2.7.1: bilgisayarda kart tuşları (sağ/sol ok, Boşluk)
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 7440b53..a38e1dd 100644
+index 7440b53..aa5eaa2 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,13 +3,14 @@
@@ -20,6 +20,15 @@ index 7440b53..a38e1dd 100644
  
  ## Yapı
  - `k.json`: veri anahtarı (DEK), şifreden türetilen anahtarla sarılı (PBKDF2-SHA256 600k + AES-GCM). Şifre değişince sadece bu dosya değişir (`passwd`).
+@@ -27,7 +28,7 @@ Site: https://tixdinakar.github.io/MedLock/ (GitHub Pages, `main` dalının kök
+ ## Kurulum (yeni oturumda)
+ ```
+ git clone --depth 1 https://github.com/Tixdinakar/MedLock.git   # geçmiş gerekmez; hızlı
+-pip install --break-system-packages cryptography pillow   # poppler-utils de gerekli (pdftoppm, pdftotext, pdfinfo)
++pip install --break-system-packages cryptography pillow numpy opencv-python-headless   # poppler-utils (pdftoppm, pdftotext, pdfinfo) ve tesseract (tur, eng) de gerekli
+ git config core.hooksPath tools/hooks                      # commit öncesi şifresiz içerik denetimi
+ export MEDLOCK_PASS='...'                                  # sahibinden ya da onun izin verdiği kayıttan
+ python3 tools/medlock.py cat | head                        # şifre doğru mu
 @@ -176,25 +177,39 @@ Bir dersin akışı:
  6. `lede`'deki soru sayılarını düzelt, `test-load`, çıkmış değiştiyse `build_cx.py <kod> --src`, `check`, commit, push. Şifresiz scratchpad dosyalarını sil.
  7. Buğra'ya kısa sonuç: test başına önce/sonra soru sayısı, kaç çevrildi/düzeltildi, bilerek bırakılanlar. Ayrıntılı rapor belgesi istemiyor.
@@ -4330,7 +4339,7 @@ index 676cfdc..901f958 100644
  
  
 diff --git a/tools/medlock.py b/tools/medlock.py
-index 045536f..0c645d6 100644
+index 045536f..fdad476 100644
 --- a/tools/medlock.py
 +++ b/tools/medlock.py
 @@ -383,6 +383,19 @@ def add_doc(V, pdf=None, rendered=None, **meta):
@@ -4373,9 +4382,9 @@ index 045536f..0c645d6 100644
 +def katman_yenile(V):
 +    """Canlı slayt (3.0, tools/katman.py): yeni destelerin kelime yerleri; bütün destelerde önemli sayfalar, kapatılacak kelimeler, soruların satırları."""
 +    try:
-+        import katman
++        import cv2, numpy, katman      # noqa: ilk ikisi yeni destede kelime yerlerini çıkarırken gerekir
 +    except ImportError as e:
-+        return print("uyarı: canlı slayt katmanı yenilenmedi:", e)
++        return print("uyarı: canlı slayt katmanı yenilenmedi (pip install --break-system-packages numpy opencv-python-headless):", e)
 +    for it in V.cat["items"]:                               # başka görsellerden çıkmış katman (deste sonradan yenilenmiş) atılır
 +        if it.get("x") and os.path.exists(os.path.join(V.repo, "d", it["x"], "k")) and it["k"] not in ("test", "kart"):
 +            g = V.get_json(f"d/{it['x']}/k").get("g")
