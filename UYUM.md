@@ -9,7 +9,7 @@ Buğra 23 Ara 2026'da üçünü tek elden yürütmemi istedi. O gün üçü yere
 |---|---|---|---|
 | **MedLock** | `Tixdinakar/MedLock` | tixdinakar.github.io/MedLock | slayt, soru, kart, not, profil, senkron, tekrar, geri tuşu, çalışma süresi |
 | **3D atlas** | `Tixdinakar/Astronomican` | tixdinakar.github.io/Astronomican (GitHub Pages açılınca) ve özel artifact | model, yapı ve nokta adları, konu görünümleri, model üstünde soru |
-| **Yardımcı** | `Tixdinakar/Astronomican-` | MedLock'un içinde; deneme sayfası özel artifact | hazır anlatımlar (şifreli), anlatımı kuran çekirdek, ileride konuşan model |
+| **Yardımcı** | `Tixdinakar/Astronomican-` | MedLock'un içinde; deneme sayfası özel artifact | hazır anlatımlar (şifreli), anlatımı kuran çekirdek (`cekirdek.js`), konuşan katman (`konus.js`) |
 
 - MedLock evdir. Kayıt, takip ve karar MedLock'ta; atlas ve yardımcı ona parça verir. İkisi de MedLock olmadan kendi başına açılabilir.
 - **Lisans:** atlasın modeli CC BY-SA 4.0. Şifrelenemez, MedLock'un şifreli deposuna konmaz; ayrı ve açık durur. Ders içeriği (slayt, soru, anlatım) tersine hiçbir açık depoya şifresiz girmez.
@@ -34,7 +34,8 @@ Yeni anatomi slaytı gelince: sözlüğü slayta uydur → `python3 kaynak/uyum.
 
 ## Köprü
 
-**Atlas ↔ MedLock.** Atlas çerçevede açılınca `parent.MLAtlas(window)` çağırır (`kopru.js`). MedLock şunları verir: `oku`/`yaz` (yarım test, sonuçlar), `sonuc(yer, doğru mu, sahne)`, `tekrar()`, `cevap()` (günlük sayı), `yigin(n)` (açık pencere sayısı: geri tuşu), `secim(bağlam)`, `hazir(AN, bulundu mu)`. MedLock da `window.AN`'ı kullanır: `adres(q)`, `bul(ad)`, `geri()`, `baglam()`, `indir()`.
+**Atlas ↔ MedLock.** Atlas çerçevede açılınca `parent.MLAtlas(window)` çağırır (`kopru.js`). MedLock şunları verir: `oku`/`yaz` (yarım test, sonuçlar), `sonuc(yer, doğru mu, sahne)`, `tekrar()`, `cevap()` (günlük sayı), `yigin(n)` (açık pencere sayısı: geri tuşu), `secim(bağlam)`, `hazir(AN, bulundu mu)`. MedLock da `window.AN`'ı kullanır: `adres(q)`, `bul(ad)`, `geri()`, `baglam()`, `indir()`, `yanda(açık mı)` (telefonda yardımcı açılınca atlas kendi panelini gizler, alan modele kalır).
+- Model zaten açıksa ikinci çerçeve kurulmaz, `AN.adres()` ile oraya gidilir; ders açıksa ders bırakılmaz, panelde "Derse dön" çıkar.
 - Açık atlasta yer değiştirmek için adresin sonu (`#`) değiştirilmez, `AN.adres()` çağrılır: `#` değişikliği tarayıcı geçmişine kayıt ekler ve geri tuşunu bozar.
 - Çerçeve açılmazsa (internet yok, site kapalı) MedLock bunu söyler, donmaz.
 
@@ -42,7 +43,9 @@ Yeni anatomi slaytı gelince: sözlüğü slayta uydur → `python3 kaynak/uyum.
 - Anlatım metninde slayt `[s. 43]`, atlas `[atlas: Fossa infraspinata]` diye yazılır; şık harfi ya da sırası yazılmaz.
 - Her anlatım, yazıldığı metnin **imzasını** taşır. Soru ya da slayt sonradan değişirse anlatım kendiliğinden gizlenir; `hazir.py denetle` listeler, gözden geçirilip `imzala` ile yenilenir. MedLock'ta soru ya da slayt değiştirince bunu çalıştır.
 
-**Yardımcı ↔ atlas.** İleride konuşan model atlasta nereye bakıldığını `AN.baglam()` ile öğrenir (`{adres, kip, yapi, nokta, katman}`), göstermek istediği yeri `[atlas: …]` ile yazar. Birbirlerinin koduna dokunmazlar.
+**Yardımcı ↔ atlas.** Konuşan yardımcı atlasta nereye bakıldığını `AN.baglam()` ile öğrenir (`{adres, kip, yapi, nokta, katman, bilgi, tutunma}`), hocanın anatomi slaytında aynı ad geçiyorsa o sayfaları da okur, göstermek istediği yeri `[atlas: …]` ile yazar. Birbirlerinin koduna dokunmazlar.
+
+**Konuşan model (3.0).** `konus.js` (`YRK`): talimatlar, hangi sayfaların gönderileceği, Google (Gemini) ve Groq bağlantısı. Herkes kendi ücretsiz anahtarını kendi cihazına girer (`ml.ai`); sunucu yok, Claude hakkı kullanılmaz. **Anahtar hiçbir depoya, kataloğa ve senkrona yazılmaz.** Google'a giden: sorulan sayfaların metni (gerekirse görseli), sorunun şıkları ve kişinin işaretleri; ücretsiz katmanda Google bunları ürünlerini geliştirmede kullanabilir, kurulum ekranı bunu söyler.
 
 ## Kayıtlar
 
@@ -50,12 +53,12 @@ Hepsi MedLock profilinde, senkronda kayıt bazında en yeni kazanır:
 
 | Alan | Ne |
 |---|---|
-| `an` | atlas: `y\|yapı\|nokta` tekrar kaydı (aralıklar soruyla aynı: 1, 3, 7, 14, 30), `t1` yarım test, `g\|zaman` sonuçlar |
+| `an` | atlas: `y\|yapı\|nokta` tekrar kaydı (aralıklar soruyla aynı: 1, 3, 7, 14, 30), `t1` yarım test, `d1` gezilen ders bölümleri, `g\|zaman` sonuçlar |
 | `yr` | yardımcı: `q\|soru` ve `s\|deste\|sayfa` → kaç kez açıldı, oturdu mu |
 | `rep` | "oturmadı" notları hata bildirimleriyle aynı listede (`k: "yr"`), aynı Kopyala düğmesiyle gelir |
 | `qh[].hh` | son 6 deneme: `[gün, doğru mu, süre sn, seçilen yanlış şık]` (son ikisi yeni) |
 
-Yalnız cihazda kalanlar: atlasın görünümü ve test ayarı (`an3d.v1`, `an3d.ta1`). Atlas tek başına açılınca bütün kayıtları cihazda (`an3d.*`). Aynı adresteki siteler tarayıcı deposunu (yaklaşık 5 MB) paylaşır: yeni kayıt eklerken küçük tut.
+Yalnız cihazda kalanlar: atlasın görünümü ve test ayarı (`an3d.v1`, `an3d.ta1`); yardımcının anahtarı ve son konuşmaları (`ml.ai`, `ml.sor`); günün Çalış adımları (`ml.ak`). Atlas tek başına açılınca bütün kayıtları cihazda (`an3d.*`). Aynı adresteki siteler tarayıcı deposunu (yaklaşık 5 MB) paylaşır: yeni kayıt eklerken küçük tut.
 
 ## Önbellek
 
@@ -89,12 +92,15 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 
 ## Yayına alma (Buğra onaylayınca)
 
-1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak.
-2. MedLock'ta `git apply --3way <atlas>/medlock/uyum.patch` (gerekirse çakışan satırları elle birleştir; `d/` yamada yok). Yama MedLock 2.6.5 (`ccc4dae`) üstüne kurulu. MedLock başka sohbetlerde de değişiyor (23 Ara'da bir günde beş kez): yayından önce `git log ccc4dae..origin/main`'e bak, yeni sürümün panel, tam ekran ve geri tuşu değişikliklerinde yandaki atlası da düşün (`#spane .atp iframe`, `fsDocs`).
-3. `python3 tools/medlock.py index`, `python3 tools/medlock.py atlas on`; VERSION ve CHANGES notu; `stamp`.
-4. `bash tools/check_site.sh` ve `bash tools/uyum.sh <atlas klasörü> [ekran görüntüsü klasörü]`; `check`, commit, push.
-5. Yardımcı ayrı onay ister: `python3 tools/yardimci.py ekle <yardımcı klasörü>`. Bu yapılmadan düğmeleri görünmez.
-6. Kurul 3 anatomi desteleri gelince: `medlock.py atlas <deste-id> <konu-id>` (ders sayfasında "3D" düğmesi).
+MedLock tarafı 3.0'dır: atlas ve yardımcı bağları, canlı slaytlar, hazırlık haritası, Çalış, konuşma. Kod `medlock/uyum.patch`'te; şifreli katmanlar (`d/<x>/k`, `d/<x>/o`) yamada **yok**, yayın sırasında yeniden kurulur.
+
+1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak. (Açmazsa 3.0 yine yayımlanabilir: 5. adımda `atlas on` yazılmaz, atlas düğmeleri görünmez.)
+2. MedLock'ta temiz bir çalışma kopyasında `git fetch`, sonra `git apply --3way <atlas>/medlock/uyum.patch`. Yamanın üstüne kurulduğu commit yamanın ilk satırlarında yazar. MedLock başka sohbetlerde de değişiyor (23 Ara'da bir günde sekiz kez): araya giren sürümlerde sürüm satırı, `CHANGES`, `APPV` ve `CLAUDE.md` sürüm listesi hep çakışır, ikisini birleştir; panel, tam ekran, geri tuşu ve klavye değişikliklerinde yandaki atlası (`#spane .atp iframe`, `fsDocs`) ve konuşma panelini (`#sorp`) de düşün.
+3. Kelime yerleri: `python3 tools/katman.py yeni` (slaytlar; tesseract `tur`+`eng`, iki çekirdekte yaklaşık 40 dk), istenirse not ve özetler için `yeni <id …>` (seçim ve arama işareti). 23 Ara'da kurulan şifreli `k` dosyaları geliştirme ortamında `/home/claude/katman-k`'de duruyorsa `yenile.sh` aynı işi 20 saniyede yapar.
+4. `python3 tools/medlock.py yildiz tara` (elle yıldızlı slaytlar), `python3 tools/yardimci.py ekle <yardımcı klasörü>` (hazır anlatımlar; önce `hazir.py ac`), `python3 tools/medlock.py index`.
+5. `python3 tools/medlock.py atlas on`; `CHANGES`'teki 3.0 notunun tarihi; `stamp`.
+6. `bash tools/check_site.sh` (içinde `yeni3.js`: canlı slayt, Çalış, konuşma) ve `bash tools/uyum.sh <atlas klasörü> [ekran görüntüsü klasörü]`; `check`, commit, push.
+7. Kurul 3 anatomi desteleri gelince: `medlock.py atlas <deste-id> <konu-id>` (ders sayfasında "3D" düğmesi); ders metinlerini (`kaynak/bilgi.py`) hocanın slaytıyla karşılaştır.
 
 Atlasın kendisi değişince: `kaynak/uyum.py damga`, commit, push; artifact da istenirse `kaynak/uyum.py artifact <klasör>` çıktısı yayımlanır.
 
@@ -103,15 +109,15 @@ Atlasın kendisi değişince: `kaynak/uyum.py damga`, commit, push; artifact da 
 | Ne zaman | Ne |
 |---|---|
 | 25 Aralık'a kadar | MedLock'ta değişiklik yok (Kurul 2 sınavı) |
-| Sınavdan sonra, Buğra "aç" deyince | MedLock tarafı yayına alınır: önbellek ve depo düzeltmeleri, sözlük, soru başına süre ve yanlış şık kaydı; Pages açıksa atlas |
-| 28 Ara – 15 Mar, Kurul 3 | **Kemikler bu kurulun konusu, atlas bu yüzden önce.** Anatomi destesi geldikçe ad ve nokta denetimi (slayt esas), destenin "3D" düğmesi |
+| Sınavdan sonra, Buğra "aç" deyince | MedLock 3.0 yayına alınır: canlı slaytlar, hazırlık haritası, Çalış, konuşma (kendi anahtarıyla), önbellek ve depo düzeltmeleri, soru başına süre ve yanlış şık kaydı; Pages açıksa atlas |
+| 28 Ara – 15 Mar, Kurul 3 | **Kemikler bu kurulun konusu, atlas bu yüzden önce.** Dersler ("Adım adım") hazır. Anatomi destesi geldikçe ad, nokta ve ders metni denetimi (slayt esas), destenin "3D" düğmesi |
 | 1–10 Ocak | Kurul 1 gözden geçirmesi; modüllerden önce gelir |
-| 11–31 Ocak | Yardımcı: Kurul 3'ün ilk destelerine hazır anlatım, Buğra onaylarsa MedLock'ta tek derste. Hesap açılırsa model denemesi (20 soru, 10 slayt) |
-| Şubat | Yardımcı öteki derslere; koç (Aralık'tan beri biriken süre ve yanlış şıklarla); Claude'a rapor |
+| 11–31 Ocak | Yardımcı: Buğra'nın gerçek anahtarla kullanımına ve "oturmadı" notlarına göre talimat düzeltmesi; Kurul 3'ün ilk destelerine hazır anlatım |
+| Şubat | Koç: Aralık'tan beri biriken süre ve yanlış şıklarla; Claude'a rapor |
 | 1–15 Mart | Yeni özellik yok |
 | 16 Mar – 14 May, Kurul 4 | Atlasın kas, eklem, sinir ve damar konuları slaytlarla eşlenir |
 | 15–31 Mayıs | Final; yeni özellik yok |
 
 ## Buğra'nın vereceği kararlar
 
-Sınavdan önce sorulmaz. 1) MedLock tarafı yayına girsin mi, 2) `Astronomican` için Pages'i açmak, 3) yardımcının konuşan modeli için hesap ve slayt metninin oraya gitmesi, 4) yardımcıyı Efe de kullanacak mı, 5) tabletin modeli ve belleği.
+Sınavdan önce sorulmaz. 1) MedLock 3.0 yayına girsin mi, 2) `Astronomican` için Pages'i açmak, 3) konuşan yardımcı için kendi ücretsiz Google anahtarını almak (sorulan slaytın metni Google'a gider), 4) yardımcıyı Efe de kullanacak mı (kullanırsa kendi anahtarıyla), 5) tabletin modeli ve belleği.
