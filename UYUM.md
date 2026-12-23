@@ -82,12 +82,15 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 | Yardımcı anlatımları şıkları harfle anıyordu, Tekrar'da yanlış şıkkı gösterirdi | asıl sıra + ekran harfi; metinde harf yasak |
 | Yardımcı öncüllü ve şekilli soruları atlıyor, adımlı çözümü tanımıyordu | çekirdek hepsini tanır |
 | Soru ya da slayt değişince eski anlatım gösterilirdi | imza |
+| MedLock 2.6.3'ün gri şerit düzeltmesi yalnız ana çerçeveyi arıyordu, yandaki atlasa ulaşmıyordu | `fsDocs` bütün çerçeveleri verir |
+| Yardımcının denetimi kısaltmalı adları (M. deltoideus) atlasta yok sanıyordu | ad kuralı tek işlev, üç yerde aynı |
+| Yardımcının hesap anlatımları paragraf içindeydi; MedLock'ta adımlı çözüme geçilmişti | satır satır; kural yardımcının `CLAUDE.md`sinde |
 | Takvim: atlas Şubat'taydı ama kemikler Kurul 3'ün konusu | atlas öne alındı (aşağıda) |
 
 ## Yayına alma (Buğra onaylayınca)
 
 1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak.
-2. MedLock'ta `git apply --3way <atlas>/medlock/uyum.patch` (gerekirse çakışan satırları elle birleştir; `d/` yamada yok). Yama MedLock 2.6.4 (`2692b63`) üstüne kurulu; MedLock başka sohbetlerde de değişiyor, sonradan gelen sürümlerin panel, tam ekran ve geri tuşu değişikliklerinde atlas panelini de düşün (`#spane .atp iframe`, `fsDocs`).
+2. MedLock'ta `git apply --3way <atlas>/medlock/uyum.patch` (gerekirse çakışan satırları elle birleştir; `d/` yamada yok). Yama MedLock 2.6.5 (`ccc4dae`) üstüne kurulu. MedLock başka sohbetlerde de değişiyor (23 Ara'da bir günde beş kez): yayından önce `git log ccc4dae..origin/main`'e bak, yeni sürümün panel, tam ekran ve geri tuşu değişikliklerinde yandaki atlası da düşün (`#spane .atp iframe`, `fsDocs`).
 3. `python3 tools/medlock.py index`, `python3 tools/medlock.py atlas on`; VERSION ve CHANGES notu; `stamp`.
 4. `bash tools/check_site.sh` ve `bash tools/uyum.sh <atlas klasörü> [ekran görüntüsü klasörü]`; `check`, commit, push.
 5. Yardımcı ayrı onay ister: `python3 tools/yardimci.py ekle <yardımcı klasörü>`. Bu yapılmadan düğmeleri görünmez.
