@@ -20,7 +20,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:48px;display:flex
 small{display:block;color:var(--dim);font-size:14px;margin-top:20px}small a{color:inherit}
 /* test */
 #lab i.no{width:28px;height:28px;margin:-14px;background:var(--hot);border-color:#fff;color:var(--hoti);font:800 16px/23px var(--yazi);text-align:center}#lab i.no.ar{opacity:.35}#lab i.tk{background:var(--o);border-color:#240703}
-body.sinav #kat{display:none}body.sinav #bolge{pointer-events:none;opacity:.55}
+body.sinav #kat,body.ders #kat,body.ders #yan{display:none}body.sinav #bolge{pointer-events:none;opacity:.55}
 .tb{display:flex;align-items:center;gap:8px;margin-bottom:12px}.tb b{flex:1;font-variant-numeric:tabular-nums;font-size:18px}.tb span{font-variant-numeric:tabular-nums;color:var(--dim)}
 .op{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-bottom:14px}.op button{min-height:46px;border-radius:9px;border:1.5px solid var(--line);font-weight:700}.op .c{background:var(--line)}.op .i{outline:3px solid var(--ink)}.op .d{background:var(--ok);color:var(--oki)}.op .y{background:var(--o);color:var(--oi)}
 .nav{display:flex;gap:8px;margin-top:12px}.nav button{flex:1;min-height:48px;border-radius:11px;border:1.5px solid var(--line);font-weight:700}.nav .son{background:var(--ink);color:var(--ters)}.nav [disabled]{opacity:.35}
@@ -28,6 +28,9 @@ body.sinav #kat{display:none}body.sinav #bolge{pointer-events:none;opacity:.55}
 .es{display:grid;grid-template-columns:30px 1fr;gap:8px 10px;align-items:center;margin-top:12px}.es i{width:28px;height:28px;border-radius:50%;background:var(--hot);color:var(--hoti);font:800 16px/28px var(--yazi);text-align:center}.es select{width:100%;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--kut);color:inherit;font:inherit;padding:0 10px}.es .t{color:var(--ok)}.es .f{color:var(--o)}.es p{margin:0!important}
 .say{font-size:44px;font-weight:800;line-height:1}.bar{height:8px;border-radius:4px;background:var(--kut);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--ok)}.bar.z i{background:var(--o)}.sat{padding:9px 0;border-bottom:1px solid var(--line)}.sat div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:700}
 #dk{width:84px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--kut);padding:0 10px}
+/* ders */
+#p .bil{color:var(--ink);margin-top:10px;font-size:1.02em;line-height:1.5}.yb{display:inline;font:inherit;color:var(--sec);text-align:left;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;padding:3px 0}
+.dw{min-height:100%;display:flex;flex-direction:column}.dw .sr{margin:14px 0}.dw .nav{margin-top:auto;position:sticky;bottom:-24px;padding:10px 0 6px;background:var(--pan)}#p:has(.dw){padding-bottom:18px}#p:has(.dw) .nav{bottom:-18px}.db{flex:none;margin:-2px 0 14px}#p .db+h2{font-size:28px}.drs{position:relative;padding-right:34px}.drs::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid var(--line)}.drs.ok::after{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--pan)}.drs.su::after{border-color:var(--hot)}.drs.yn_::after{display:none}
 /* düzen */
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}h1{display:none;font-size:23px;line-height:1.05;margin:0 8px 0 4px;font-weight:800;white-space:nowrap}
 #bolge{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 10px 0 16px;border-radius:12px;background:var(--pan);font-weight:800;font-size:19px;text-align:left}#bolge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bolge svg{flex:none;transition:transform .2s}#bolge[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -57,3 +60,5 @@ html.ml{--yazi:"IBM Plex Sans",system-ui,sans-serif;--bg:#0c1122;--pan:#141b33;-
 .mlfs header{padding-right:64px}
 /* MedLock'un kendi üst ve alt çubuğu da var: dar ekranda başlık tek satır, model alanı büyük kalsın */
 @media(max-width:759px){.ml header{flex-wrap:nowrap;gap:6px;padding:6px 8px}.ml #bolge{flex:1 1 0;font-size:14.5px;padding:0 6px 0 12px;min-height:44px}.ml .seg{flex:0 0 auto;padding:2px}.ml .seg button{padding:0 9px;font-size:14px;min-height:40px}.ml.mlfs header{padding-right:58px}}
+/* yanında MedLock'un yardımcısı açıkken telefonda kalan alan modele kalır */
+@media(max-width:759px){html.konus body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}html.konus aside,html.konus #kat,html.konus #yan{display:none}}

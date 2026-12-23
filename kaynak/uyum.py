@@ -156,7 +156,7 @@ def damga():
 def artifact(klasor):
     import shutil
     os.makedirs(os.path.join(klasor, "veri"), exist_ok=True)
-    for f in ("stil.css", "kopru.js", "sahne.js", "test.js", "uygulama.js", "three.min.js"): shutil.copy(yol(f), klasor)
+    for f in ("stil.css", "kopru.js", "sahne.js", "ders.js", "test.js", "uygulama.js", "three.min.js"): shutil.copy(yol(f), klasor)
     for f in os.listdir(yol("veri")):
         if f != "adlar.json": shutil.copy(yol("veri", f), os.path.join(klasor, "veri"))
     s = open(yol("index.html"), encoding="utf-8").read()
