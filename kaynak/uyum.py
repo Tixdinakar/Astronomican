@@ -1,6 +1,7 @@
 """Atlası MedLock'la uyumlu tutar. Tekrar tekrar çalıştırılabilir; Blender gerekmez.
   python3 kaynak/uyum.py adlar <medlock klasörü>   # adlar, bütün yapılar, adres listesi (veri/dizin.json, veri/adlar.json)
   python3 kaynak/uyum.py medlock <medlock klasörü> # adres listesini MedLock'a kopyalar (tools/atlas_adlar.py; sonra orada: medlock.py index)
+  python3 kaynak/uyum.py artifact <boş klasör>     # claude.ai'deki kopya için dosyalar (adreslerde ?s= yok, çevrimdışı parçası yok)
   python3 kaynak/uyum.py damga                     # sürüm damgaları (veri/ozet.js, index.html); her değişiklikten sonra
 Ad kuralı: önce hocanın slaytı, sonra MedLock sözlüğü (tools/anatomi.py › EX), sonra atlas. Aynı yapının Türkçesi her yerde aynı başlar;
 atlas parantez içinde ek bilgi verebilir. Bir Latince ad değişirse eskisi ESKI'ye yazılır (kayıtlar ve bağlantılar kopmasın)."""
@@ -151,8 +152,20 @@ def damga():
     print("damga:", len(P), "paket,", len(re.findall(r"\?s=", s2)), "kabuk dosyası")
 
 
+def artifact(klasor):
+    import shutil
+    os.makedirs(os.path.join(klasor, "veri"), exist_ok=True)
+    for f in ("stil.css", "kopru.js", "sahne.js", "test.js", "uygulama.js", "three.min.js"): shutil.copy(yol(f), klasor)
+    for f in os.listdir(yol("veri")):
+        if f != "adlar.json": shutil.copy(yol("veri", f), os.path.join(klasor, "veri"))
+    s = open(yol("index.html"), encoding="utf-8").read()
+    open(os.path.join(klasor, "index.html"), "w", encoding="utf-8").write(re.sub(r"\?s=\w+", "", s))
+    print("artifact dosyaları:", klasor)
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["adlar"] and len(sys.argv) == 3: adlar(sys.argv[2])
     elif sys.argv[1:2] == ["medlock"] and len(sys.argv) == 3: medlock(sys.argv[2])
+    elif sys.argv[1:2] == ["artifact"] and len(sys.argv) == 3: artifact(sys.argv[2])
     elif sys.argv[1:2] == ["damga"]: damga()
     else: sys.exit(__doc__)
