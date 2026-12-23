@@ -297,7 +297,7 @@ index 6bcbc1b..370ffb2 100644
  .zmp{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(440px,calc(100vw - 24px))}
  .zmp input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
 diff --git a/app.js b/app.js
-index f37a494..431025d 100644
+index f37a494..6b94787 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,15 @@
@@ -322,7 +322,7 @@ index f37a494..431025d 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "254b84102f";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "274746b3fe";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "9d177b1caa";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -1471,7 +1471,7 @@ index f37a494..431025d 100644
 +- Hesap ya da oran varsa işlemi paragrafın içine yazma: her adım ayrı satırda, "- " ile; kolay sayılar seç, sonucu **kalın** yaz.
 +- Örnek kaynaktan değilse "benim örneğim" de. Öğrencinin aklından geçeni bilemezsin; işaretlerinden çıkardığını "büyük ihtimalle" diye söyle.
 +- En çok 150 sözcük; kısa soruya kısa yanıt. Kısa paragraflar; gerekirse en çok 4 madde ("- " ile). Önemli terimi **kalın** yaz. Başlık, tablo, LaTeX, emoji yok. Kimyasal ve matematik gösterimi düz yaz: Km, Vmax, ΔG°', NAD⁺, 10⁻³.`, KURAL = GIRIS + KAYNAK + ANLATIM;
-+  const yer = K => "DERS: " + K.ders + "\nBELGE: " + K.deste + (K.anatomi ? '\nLatince bir yapı adı geçince, ilk geçtiği yerde [atlas: Fossa infraspinata] biçiminde de yazabilirsin; 3D modelde o yer açılır.' : "");
++  const yer = K => "DERS: " + K.ders + "\nBELGE: " + K.deste + (K.birim === "slayt" ? "" : '\nBu belge bir not ya da özet. Metnin içindeki yuvarlak ayraçlı (s. 19) gibi numaralar slayt destesinin numarasıdır, bu belgenin değil. Köşeli ayraçla yalnız bu belgenin sayfasını göster: [s. 3]. Slaydı anman gerekirse düz yaz: slayt 19.') + (K.anatomi ? '\nLatince bir yapı adı geçince, ilk geçtiği yerde [atlas: Fossa infraspinata] biçiminde de yazabilirsin; 3D modelde o yer açılır.' : "");
 +
 +  /* slayt ya da not sayfası. o: { p, secim, D: dayanak satırları } */
 +  function sayfaMetni(K, o) {
@@ -1776,7 +1776,7 @@ index f37a494..431025d 100644
 +  sat.push("Hazırlık tahmini: " + (H.cozulen >= HZ_EN ? Math.round(H.puan) + "/100 (±" + Math.round(H.sd) + ")" : "henüz yok, " + H.cozulen + " soru çözmüş"));
 +  Array.from(H.C.entries()).forEach(([c, x]) => sat.push("Ders " + c + ": sınavda yaklaşık " + Math.round(x.w) + " soru, bilme olasılığı %" + Math.round(100 * x.p / x.w)));
 +  L.slice(0, 10).forEach(o => sat.push("Konu " + o.d.t + " (" + o.d.c + "): payı " + trs(o.w) + " soru, bilme %" + Math.round(100 * o.p) + ", iyi öğrenirse +" + trs(o.kaz) + ", çözdüğü " + o.n + "/" + deckQn(o.d.id) + " soru, " + (o.okundu ? "slaytı okudu" : "slaytı bitirmedi") + (o.d.on ? ", önemli sayfa " + o.d.on : "")));
-+  sat.push("Bekleyen tekrar: " + srsDue().length + " soru"); for (let i = 6; i >= 0; i--) { const d = addDays(today(), -i); sat.push(fdate(d) + " çalışma: " + Math.round(tmTot(P, d) / 60) + " dk"); }
++  sat.push("Bekleyen tekrar: " + srsDue().length + " soru"); { const G = []; for (let i = 6; i >= 0; i--) { const d = addDays(today(), -i); G.push([fdate(d), Math.round(tmTot(P, d) / 60)]); } if (G.some(g => g[1])) G.forEach(g => sat.push(g[0] + " çalışma: " + g[1] + " dk")); }
 +  const T = sorYeni("koc|" + H.g, { dk: "", ders: "Koç", alt: "Kurul " + H.k.no + " hazırlığın", ad: () => "Koç", bos: "Sayılarına bakıp ne yapman gerektiğini konuşalım.", oner: [["Bugün ne yapayım?", "Bugün neye çalışmalıyım?"], ["Neyi bırakabilirim?", "Vaktim az; neyi bırakabilirim, neyi bırakmamalıyım?"], ["Gidişim nasıl?", "Son günlerdeki gidişimi değerlendir."]], sonra: [["Daha kısa", "Daha kısa söyle."], ["Neden o konu?", "Neden önce o konuyu önerdin?"], ["Yarına ne kalsın?", "Bugün yetişmezse yarına ne kalsın?"]],
 +    kur: async () => YRK.kocMetni({ satir: sat, bugun: fdate(today(), true), sinav: left >= 0 ? "Kurul sınavına " + left + " gün var." : "Kurul sınavı geçti." }) });
 +  sorAc(T);
