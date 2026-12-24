@@ -5,6 +5,8 @@
   python3 arac/kur.py denetle    yalnız denetim
   python3 arac/kur.py damga      yalnız kabuk damgası (js/css/html değişince)
   python3 arac/kur.py sayfa <boş klasör>   claude.ai kopyası için yayımlanacak dosyalar
+
+Latincesi dogrula.py'den geçmemiş ya da geçtikten sonra değişmiş içerik "denetlenmedi" diye bildirilir ve sayfa hazırlanmaz.
 """
 import hashlib
 import html
@@ -62,6 +64,15 @@ def ozet(b):
     return hashlib.sha1(b if isinstance(b, bytes) else b.encode()).hexdigest()[:8]
 
 
+def ozet_kelime(w):
+    """Denetimden geçen kelimenin parmak izi: biri değişirse yeniden denetlenmesi gerekir (denetim/la.json)."""
+    return ozet(json.dumps([w["l"], w.get("k"), w["a"], w.get("c"), w.get("f")], ensure_ascii=False))
+
+
+def ozet_cumle(c):
+    return ozet(json.dumps([c["y"], c["tr"], [p[1:3] for p in c["p"]]], ensure_ascii=False))
+
+
 # ---------- kelime ----------
 
 def kelime(d, no, zamanlar):
@@ -72,7 +83,7 @@ def kelime(d, no, zamanlar):
     w = {"id": d.get("id") or slug(p[0]), "t": tur, "l": p[0], "a": d["a"], "u": no}
     if len(p) > 1:
         w["k"] = ", ".join(p)
-    for a in ("iz", "not", "c", "y"):
+    for a in ("iz", "not", "c", "y", "yh"):      # yh: Latincedeki -i hâli Türkçede hangi hâl (timeō: abl, -den korkmak)
         if d.get(a):
             w[a] = d[a]
     if d.get("ozel"):
@@ -85,9 +96,16 @@ def kelime(d, no, zamanlar):
         if L.duz(tam["praes"][0]) != p[0] or (p[0] != "sum" and L.duz(tam["inf"]) != p[1]):
             raise ValueError(f"temel biçimler tutmuyor: {d['k']}")
         w["f"] = {z: tam[z] for z in zamanlar if z in tam}
-        w["tr"] = {z: [T.fiil(taban, z, s) for s in T.SAHIS] for z in w["f"]}
+        w["tr"] = {z: [T.olmak(z, s) if p[0] == "sum" else T.fiil(taban, z, s) for s in T.SAHIS] for z in w["f"]}
+    elif tur == "i" and p[0] in L.ZAMIR:
+        tam = L.zamir(p[0])
+        w["s"] = tam["sinif"]
+        w["f"] = {k: [b or "" for b in tam[k]] for k in "sp" if k in tam}         # sē'nin yalın hâli yok: ""
+        w["tr"] = {k: [b or "" for b in T.zamir(p[0])] for k in w["f"]}
     elif tur == "i":
         tam = L.isim(p[0], p[1], d["c"], d.get("i", False), d.get("cogul", True))
+        if L.duz(tam["s" if "s" in tam else "p"][0]) != p[0]:
+            raise ValueError(f"yalın hâl tutmuyor: {d['k']}")
         w["s"] = tam["sinif"]
         w["f"] = {k: tam[k] for k in "sp" if k in tam}
         w["tr"] = {k: [T.isim(taban, h, k, d.get("tyg")) for h in L.HAL] for k in w["f"]}
@@ -166,17 +184,22 @@ def coz(yer, la, ipucu, dizin, bilinen):
 
 def kurallar(par):
     """Latincede sıra serbest; bozulmaması gerekenler: cümlecik sırası, edat+isim, nōn+sonraki, X et Y, tamlayan.
-    c: her kelimenin cümleciği. k: ['b',i] i'den hemen sonra i+1 gelir | ['y',i,j] yan yana | ['e',i,j,k] j ortada."""
+    c: her kelimenin cümleciği (-1: seslenme, her yerde durabilir). k: ['b',i] i'den hemen sonra i+1 gelir | ['y',i,j] yan yana | ['e',i,j,k] j ortada."""
     fiil = [p[1] and W[p[1]]["t"] == "f" for p in par]
     c, no, n = [], 0, len(par)
     for i, p in enumerate(par):
-        if i and re.search(r"[,;:]", par[i - 1][3]):
+        if i and re.search(r"[,;:.?!]", par[i - 1][3]):
             no += 1
         elif i and p[1] and W[p[1]]["t"] == "b":
             bas = next((j for j in range(i) if c[j] == no), 0)
             if any(fiil[bas:i]) and any(fiil[i + 1:]):
                 no += 1
         c.append(no)
+    for n_ in set(c):                                       # "Amīce, semper rogās" = "Semper rogās, amīce"
+        ix = [i for i in range(n) if c[i] == n_]
+        if n > len(ix) and all(par[i][2].startswith("voc") for i in ix):
+            for i in ix:
+                c[i] = -1
     k = []
     for i, p in enumerate(par):
         if not p[1]:
@@ -184,6 +207,8 @@ def kurallar(par):
         w = W[p[1]]
         if (w["t"] == "e" or p[1] == "non") and i + 1 < n:
             k.append(["b", i])
+        if w["t"] == "z" and w.get("y") == "sonra" and i:   # quoque, vurguladığı kelimenin hemen arkasında durur
+            k.append(["b", i - 1])
         if w["t"] == "b" and i and i + 1 < n and c[i] == c[i - 1]:
             k.append(["e", i - 1, i, i + 1])
         elif w["t"] == "b" and i and c[i] != c[i - 1]:
@@ -191,6 +216,42 @@ def kurallar(par):
         if p[2].startswith("gen") and i:
             k.append(["y", i - 1, i])
     return c, k
+
+
+VAR = {"praes": "var", "impf": "vardı", "fut": "olacak", "perf": "vardı", "plup": "vardı", "futp": "olacak"}
+
+
+def yerinde(par, c, tr):
+    """Kelimeye dokununca görünen karşılık cümledeki göreviyle ayrılıyorsa beşinci göze yazılır (silvam timet: ormandan)."""
+    for i, p in enumerate(par):
+        w, (a, _, b) = W[p[1]], p[2].partition(".")
+        f = next((W[q[1]] for j, q in enumerate(par) if c[j] == c[i] and j > i and W[q[1]]["t"] == "f"), None) \
+            or next((W[q[1]] for j, q in reversed(list(enumerate(par))) if c[j] == c[i] and W[q[1]]["t"] == "f"), None)
+        if w["t"] == "i" and a == "acc" and f and f.get("yh") and not (i and W[par[i - 1][1]]["t"] == "e"):
+            p.append(w["tr"][b][L.HAL.index(f["yh"])].split(" / ")[-1])
+        elif w["t"] == "i" and i and (e := T.HAL_EDAT.get(par[i - 1][1])) in ("dat", "den", "siz"):      # ad oppidum: şehre, sine tē: sensiz
+            x = w["tr"][b]
+            p.append(x[L.HAL.index("dat")] if e == "dat" else x[L.HAL.index("abl")].split(" / ")[1] if e == "den" else T.siz(w["tr"].get("s", x)[0]))
+        elif w["t"] == "f" and (w["id"] == "habeo" or w.get("s") == "sum") and re.search(r"\b(var|yok|vardı|yoktu)\b", tr[0]):
+            p.append(VAR[a])
+        elif w.get("s") == "sum" and a in ("perf", "plup", "futp") and any(c[j] == c[i] and q[2].startswith("nom") and W[q[1]]["t"] == "i" for j, q in enumerate(par)) and "bulun" not in tr[0]:
+            p.append(T.fiil("olmak", a, b))                        # servus fuistī: köle oldun; in īnsulā fuī: bulundum
+
+
+def degisik(par, tr):
+    """Türkçesi ayırt etmeyen biçimler: “şehirdeydim” eram da olur fuī de. [kelimenin sırası, öbür biçim, etiketi]"""
+    o = []
+    for i, p in enumerate(par):
+        w, (z, _, s) = W[p[1]], p[2].partition(".")
+        if w["t"] == "f" and (w["id"] == "habeo" or w.get("s") == "sum") and z in ("impf", "perf") and "bulun" not in tr[0]:
+            z2 = "perf" if z == "impf" else "impf"
+            b = L.duz(w["f"][z2][T.SAHIS.index(s)])
+            o.append([i, b[0].upper() + b[1:] if p[0][0].isupper() else b, f"{z2}.{s}"])
+        # “kılıçsız” sine gladiō da olur sine gladiīs de
+        elif w["t"] == "i" and i and par[i - 1][1] == "sine" and w["s"] != "zamir" and len(w["f"]) == 2 and re.search(r"s[ıiuü]z\b", tr[0]):
+            s2 = "p" if p[2].endswith("s") else "s"
+            o.append([i, L.duz(w["f"][s2][L.HAL.index("abl")]), f"abl.{s2}"])
+    return o
 
 
 def cumle(yer, s, dizin, bilinen):
@@ -202,13 +263,16 @@ def cumle(yer, s, dizin, bilinen):
     if any(not p[1] for p in par):
         return None
     for t in tr:
-        if t[-1] not in ".!?…":
+        if t.rstrip("”")[-1] not in ".!?…":
             hata(yer, f"Türkçe cümle noktasız: {t}")
     if len(set(tr)) != len(tr):
         hata(yer, f"aynı çeviri iki kez: {s}")
     c, k = kurallar(par)
+    yerinde(par, c, tr)
     o = {"id": "c" + ozet(L.kisalt(la).lower())[:6], "y": la, "tr": tr, "p": par}
-    if max(c, default=0):
+    if y := degisik(par, tr):
+        o["ya"] = y
+    if any(c):
         o["c"] = c
     if k:
         o["k"] = k
@@ -246,12 +310,23 @@ def tablo(yer, komut):
         r = "".join(f'<tr><th>{T.ZAMIR[s]}</th><td lang="{KOD}">{ekli(b)}</td><td>{tr_ekli(t, w["tr"][z][2])}</td></tr>'
                     for s, b, t in zip(T.SAHIS, w["f"][z], w["tr"][z]))
         return f'<div class="kay"><table class="cek">{r}</table></div>'
+    if tur == "zamir":                     # {{zamir ego nōs}}: iki zamir yan yana
+        iki = [w, *(next(x for x in W.values() if x["l"] == a) for a in ek)]
+        r = ""
+        for h in ("nom", "acc", "gen", "dat", "abl"):
+            i, hc = L.HAL.index(h), ""
+            for x in iki:
+                k = next(iter(x["f"]))
+                hc += f'<td><span lang="{KOD}">{ekli(x["f"][k][i])}</span><small>{html.escape(x["tr"][k][i])}</small></td>' if x["f"][k][i] else "<td></td>"
+            r += f"<tr><th>{HAL_AD[h][0]}<small>{HAL_AD[h][1]}</small></th>{hc}</tr>"
+        return f'<div class="kay"><table class="cek hal">{r}</table></div>'
     r = ""
     for h in ("nom", "acc", "gen", "dat", "abl", "voc"):
         i = L.HAL.index(h)
         hc = "".join(f'<td><span lang="{KOD}">{ekli(w["f"][s][i])}</span><small>{html.escape(w["tr"][s][i])}</small></td>' for s in "sp" if s in w["f"])
         r += f"<tr><th>{HAL_AD[h][0]}<small>{HAL_AD[h][1]}</small></th>{hc}</tr>"
-    return f'<div class="kay"><table class="cek hal"><tr><td></td><th>tekil</th><th>çoğul</th></tr>{r}</table></div>'
+    bas = "".join(f"<th>{a}</th>" for s, a in (("s", "tekil"), ("p", "çoğul")) if s in w["f"])
+    return f'<div class="kay"><table class="cek hal"><tr><td></td>{bas}</tr>{r}</table></div>'
 
 
 def not_html(yer, s):
@@ -418,6 +493,18 @@ def kurs(kod):
     return dosyalar, say
 
 
+def denetlenmemis():
+    """Denetimden (denetim/<kod>.json) geçmemiş ya da geçtikten sonra değişmiş kelime ve cümleler."""
+    o = []
+    for p in sorted(VERI.glob("*/[a-z][a-z][0-9]*.json")):
+        d = KOK / "denetim" / f"{p.parent.name}.json"
+        d = json.loads(d.read_text()) if d.exists() else {"kelime": {}, "cumle": {}}
+        u = json.loads(p.read_text())
+        o += [f"{u['no']}. ünite · {w['l']}" for w in u["kelime"] if d["kelime"].get(w["id"], {}).get("z") != ozet_kelime(w)]
+        o += [f"{u['no']}. ünite · {c['y']}" for c in [*u["cumle"], *u.get("metin", {}).get("cumle", [])] if ozet_cumle(c) not in d["cumle"]]
+    return o
+
+
 def icerik(yaz=True):
     diller = oku(ICERIK / "diller.yaml")
     tum = {}
@@ -445,6 +532,8 @@ def icerik(yaz=True):
             if str(p.relative_to(VERI)) not in tum:
                 p.unlink()
         print(f"veri/: {len(tum)} dosya, {sum(len(j.encode()) for j in tum.values()) // 1024} KB")
+        if x := denetlenmemis():
+            print(f"DENETLENMEDİ: {len(x)} kelime ya da cümle ({'; '.join(x[:4])}{' …' if len(x) > 4 else ''}). Sırada: arac/dogrula.py")
 
 
 # ---------- kabuk damgası ----------
@@ -466,6 +555,8 @@ def damga():
 
 def sayfa(klasor):
     """claude.ai'deki kopya: aynı dosyalar, yalnız manifest ve çevrimdışı işçisi yok (orada ikisi de çalışmaz)."""
+    if x := denetlenmemis():
+        sys.exit(f"Latincesi denetlenmemiş {len(x)} kelime ya da cümle var, sayfa hazırlanmadı: {'; '.join(x[:6])}. Önce arac/dogrula.py")
     h = Path(klasor)
     if h.exists() and any(h.iterdir()):
         sys.exit(f"{h} boş değil")

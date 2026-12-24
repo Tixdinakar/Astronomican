@@ -12,7 +12,7 @@ import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
 import { oturumPuan, gunToplam } from "../cekirdek/puan.js";
 import { rasgele } from "../cekirdek/rasgele.js";
-import { bicimAcik, anlamC, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
+import { bicimAcik, yerindeAcik, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
 import { sesVar, kendiliginden, soyle, sus } from "../ses.js";
 import { basa, degistir, geri } from "../yon.js";
 import { taslariOturt, adimHedef } from "./yol.js";
@@ -30,9 +30,9 @@ export async function dersEkrani(kap, v) {
   const uh = (K.unite.find(u => u.no === v.no) || {}).h, sakli = v.id && !v.sorular && YARIM && YARIM.id === v.id && YARIM.h === uh ? JSON.parse(JSON.stringify(YARIM.O)) : null;
   const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.en || 15 }) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
   if (!sorular.length) return bosEkran(kap, v);
-  const bilinen = new Set(Object.values(K.k).flatMap(w => w.f ? Object.values(w.f).flat().map(b => sade(duz(b), K.kod)) : [sade(w.l, K.kod)]));
+  const bilinen = new Set(Object.values(K.k).flatMap(w => w.f ? Object.values(w.f).flat().filter(Boolean).map(b => sade(duz(b), K.kod)) : [sade(w.l, K.kod)]));
   // hangi biçim hangi kelimenin? (ek hatasını kelime hatasından ayırmak için)
-  const sahip = {}; for (const w of Object.values(K.k)) if (w.f) for (const b of Object.values(w.f).flat()) (sahip[sade(duz(b), K.kod)] ||= new Set()).add(w.id);
+  const sahip = {}; for (const w of Object.values(K.k)) if (w.f) for (const b of Object.values(w.f).flat()) if (b) (sahip[sade(duz(b), K.kod)] ||= new Set()).add(w.id);
 
   // yS, yD, yY: günlük sayıma çoktan yazılmış süre, doğru ve yanlış
   const O = { ...(sakli || { kuyruk: sorular.map(s => ({ s, ilk: true })), i: 0, toplam: sorular.filter(s => s.t !== "tanit").length, tamam: 0, dogru: 0, yanlis: [], sure: 0, cevap: 0, yS: 0, yD: 0, yY: 0 }), son: Date.now(), bitti: false };
@@ -123,21 +123,24 @@ function bosEkran(kap, v) {
   $("button", kap).onclick = geri;
 }
 function hataBildir(K, s, r) {
-  const N = ["Cevabım da doğru sayılmalıydı", `${K.ad} cümlede hata var`, "Türkçesi garip", "Açıklama yanlış ya da eksik", "Ses yanlış okuyor"];
-  const w = pencere(`<h2>Ne yanlış?</h2><p>Bildirimin Ayarlar'da birikir, oradan Claude'a kopyalarsın.</p><ul class="liste" style="margin-top:10px">${N.map((n, i) => `<li><button type="button" data-n="${i}"><span class="g">${esc(n)}</span>${ikon("ileri")}</button></li>`).join("")}</ul>`, { ad: "Hata bildir" });
+  // dili bilmeyen birine "cümlede hata var mı" diye sorulmaz; yalnız kendi görebileceği şeyler (denetim: arac/dogrula.py)
+  const N = ["Cevabım neden yanlış, anlamadım", "Açıklamayı anlamadım", "Türkçesi garip", "Ses yanlış okuyor"];
+  const w = pencere(`<h2>Nesine bakılsın?</h2><p>Bildirimin Ayarlar'da birikir, oradan Claude'a kopyalarsın.</p><ul class="liste" style="margin-top:10px">${N.map((n, i) => `<li><button type="button" data-n="${i}"><span class="g">${esc(n)}</span>${ikon("ileri")}</button></li>`).join("")}</ul>`, { ad: "Hata bildir" });
   $$("[data-n]", w.el).forEach(b => b.onclick = async () => { raporla({ k: "hata", dil: K.kod, neden: N[+b.dataset.n], c: s.c, s: s.s, w: s.k, e: s.e, t: s.t, m: r.yazilan }); await w.kapat(); bildir("Bildirildi"); });
 }
 
 // ---------- soru türleri ----------
 // Her biri C alır, gövdeyi çizer ve {kontrol?, isaretle?, odak?} döndürür. kontrol() yoksa soru kendi kendine C.cevapla(sonuç) der.
-// sonuç: {dogru, baslik?, acik?, notlar: {öğe: 1–3}, oku?: okunacak metin, serbest?: "benimki de doğru" denebilir, yazilan?}
+// sonuç: {dogru, baslik?, acik?, notlar: {öğe: 1–3}, oku?: okunacak metin, serbest?: "benimki de doğru" denebilir (yalnız Türkçe çeviride), yazilan?}
+/** Ekinden belli olmayan cins: nauta eril, dōnum nötr. Beklenen (1. çekim dişil, 2. çekim eril) söylenmez. */
+const cinsAd = w => w.t !== "i" || w.s === "zamir" ? "" : w.s === "1" && w.c === "m" || w.s === "2" && w.c === "f" ? { m: "eril", f: "dişil" }[w.c] : w.c === "n" ? "nötr" : "";
 const hop = (K, m, sinif = "") => sesVar(K.kod) ? `<button type="button" class="hop ${sinif}" data-oku="${esc(m)}" aria-label="Dinle">${ikon("ses")}</button>` : "";
 const hopBagla = (C, kok = C.govde) => $$("[data-oku]", kok).forEach(b => b.onclick = () => soyle(b.dataset.oku, C.K.kod));
 const kendiOku = (C, m) => { if (C.sesli() && !C.sinav && kendiliginden(C.K.kod)) setTimeout(() => C.govde.isConnected && soyle(m, C.K.kod), 250); };
 const hepsi = (s, n) => Object.fromEntries(s.og.map(a => [a, n]));
 /** Dokununca anlamı çıkan cümle. Bakılan kelime "bilinmiyordu" sayılır. */
 function ipucluCumle(C, c, bos = -1) {
-  return c.p.map((p, i) => (i === bos ? `<span class="ipl" data-bos>&emsp;&emsp;&emsp;</span>` : C.sinav || C.K.k[p[1]].oz ? esc(p[0]) : `<button type="button" class="ipl" data-ip="${i}">${esc(p[0])}</button>`) + esc(p[3])).join(" ");
+  return c.p.map((p, i) => `<span class="nw">${i === bos ? `<span class="ipl" data-bos>&emsp;&emsp;&emsp;</span>` : C.sinav || C.K.k[p[1]].oz ? esc(p[0]) : `<button type="button" class="ipl" data-ip="${i}">${esc(p[0])}</button>`}${esc(p[3])}</span>`).join(" ");      // nw: nokta tek başına alt satıra düşmesin
 }
 function ipucuBagla(C, c) {
   const y = $("[data-altn]", C.govde);
@@ -156,7 +159,7 @@ const TUR = {
   tanit(C) {
     const { K, s, govde } = C, w = K.k[s.k], c = s.c && K.c[s.c], ilk = w.k ? w.k.split(", ") : [w.l];
     govde.innerHTML = `<p class="yon">Yeni kelime</p><div class="kart"><div class="sesli"><div class="met">${yb(ilk[0], K.kod, "kel")}${ilk.length > 1 ? `<span class="dig" lang="${K.kod}">${esc(ilk.slice(1).join(", "))}</span>` : ""}<p class="oku">Okunuşu: ${okunusSatir(K, w.l)}</p></div>${hop(K, w.l)}</div>
-      <p class="anl">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${w.c === "m" && w.s === "1" ? `<p class="soluk">eril isim</p>` : ""}
+      <p class="anl">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${cinsAd(w) ? `<p class="soluk">${cinsAd(w)} isim</p>` : ""}${w.s === "zamir" ? `<p class="soluk">${["dat", "acc"].map(h => { const i = DILLER[K.kod].haller.indexOf(h), s = Object.keys(w.f)[0]; return `${esc(w.tr[s][i])} <span lang="${K.kod}" style="color:var(--yazi);font-size:18px">${esc(w.f[s][i])}</span>`; }).join(", ")}</p>` : ""}
       ${c ? `<div class="orn"><div class="sesli"><div class="met">${cumleY(K, c)}<p class="soluk">${esc(c.tr[0])}</p></div>${hop(K, c.y, "sade")}</div></div>` : ""}${w.iz ? `<p class="iz">Tanıdık: ${esc(w.iz)}</p>` : ""}</div>`;
     hopBagla(C); kendiOku(C, w.l); return {};
   },
@@ -171,7 +174,7 @@ const TUR = {
       const c = K.c[s.c];
       govde.innerHTML = `<p class="yon">Boşluğa hangisi gelir?</p><div class="metin yb" lang="${K.kod}">${ipucluCumle(C, c, s.i)}</div><p class="altn">${esc(c.tr[0])}</p><p class="altn" data-altn hidden></p>`;
       ipucuBagla(C, c);
-      return siklar(C, s.x, s.d, true, i => ({ dogru: i === s.d, acik: `<p>${bicimAcik(K, w, s.e, anlamC(K, c, s.i))}</p>`, notlar: bakinca(C, hepsi(s, i === s.d ? 3 : 1)), oku: c.y, yazilan: s.x[i], bek: s.x[s.d] }));
+      return siklar(C, s.x, s.d, true, i => ({ dogru: i === s.d, acik: `<p>${yerindeAcik(K, c, s.i)}</p>`, notlar: bakinca(C, hepsi(s, i === s.d ? 3 : 1)), oku: c.y, yazilan: s.x[i], bek: s.x[s.d] }));
     }
     const yt = s.yon === "yt", oku = yt ? s.soru : s.x[s.d];
     govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : `${dilDe(K.ad)} nasıl denir?`}</p><div class="sesli"><div class="met">${yt ? `<div class="metin yb" lang="${K.kod}">${esc(s.soru)}</div>` : `<div class="metin">${esc(s.soru)}</div>`}${s.tur === "bicim" ? `<p class="altn">${yt ? "" : yb(gorunen(w), K.kod)}</p>` : ""}</div>${yt ? hop(K, s.soru) : ""}</div>`;
@@ -264,17 +267,18 @@ function hedefSonuc(C, c, m, yazili) {
   const { K, s } = C, r = denetleHedef(m, c, K.kod, { serbest: DILLER[K.kod].serbest, bilinen: C.bilinen, yazili });
   const n = hepsi(s, 3), yazilan = Array.isArray(m) ? m.join(" ") : m;
   if (r.dogru) {
+    if (r.baska) return { dogru: true, baslik: "", acik: `<p>Bu da olur. Cümlenin kendisi: ${cumleY(K, c)}</p>`, notlar: n, oku: c.y, yazilan, bek: c.y };
     const ek = r.kaymalar.length ? `<p>Yazımı: ${r.kaymalar.map(x => yb(x, K.kod)).join(", ")}</p>` : r.baskaSira ? `<p>Sıra serbest, bu da olur. Alışılmışı: ${cumleY(K, c)}</p>` : "";
     return { dogru: true, baslik: r.kaymalar.length ? "Doğru, yazımına bak" : "", acik: ek || (s.yon === "dinle" ? `<p>${esc(c.tr[0])}</p>` : ""), notlar: n, oku: s.yon === "dinle" ? "" : c.y, yazilan, bek: c.y };
   }
-  if (r.sira) return { dogru: false, fazla: [], baslik: "Kelimeler doğru, sıra değil", acik: `<p>${cumleY(K, c)}</p>`, notlar: {}, oku: c.y, serbest: true, yazilan, bek: c.y };
+  if (r.sira) return { dogru: false, fazla: [], baslik: "Kelimeler doğru, sıra değil", acik: `<p>${cumleY(K, c)}</p>`, notlar: {}, oku: c.y, yazilan, bek: c.y };
   // eksik kelimenin başka bir biçimi yazıldıysa kelimeyi biliyor, eki karıştırıyor
   const ekH = new Set();
   for (const i of r.eksik) {
     const [, id, e] = c.p[i], nk = noktaBul(K, K.k[id], e);
     if (r.fazla.some(f => C.sahip[f] && C.sahip[f].has(id))) { ekH.add(i); if (nk) n["g:" + nk] = 1; } else if ("w:" + id in n) n["w:" + id] = 1;
   }
-  return { dogru: false, fazla: r.fazla, acik: `<p>${cumleY(K, c, r.eksik)}</p>${s.yon === "dinle" ? `<p>${esc(c.tr[0])}</p>` : ""}${nedenler(K, c, r.eksik, ekH)}`, notlar: n, oku: c.y, serbest: s.yon !== "dinle", yazilan, bek: c.y };
+  return { dogru: false, fazla: r.fazla, acik: `<p>${cumleY(K, c, r.eksik)}</p>${s.yon === "dinle" ? `<p>${esc(c.tr[0])}</p>` : ""}${nedenler(K, c, r.eksik, ekH)}`, notlar: n, oku: c.y, yazilan, bek: c.y };
 }
 
 // ---------- sonuç ----------

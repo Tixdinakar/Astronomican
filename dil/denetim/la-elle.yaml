@@ -1,0 +1,15 @@
+# Denetimin tutmadığı ama doğru olduğu kaynağıyla bilinen noktalar. Gerekçesiz satır yazılmaz.
+# kelime: {kimlik: gerekçe} · cumle: {cümlenin aynısı: gerekçe} · not: {notta geçen biçim: gerekçe}
+kelime:
+  vergilius: "Lewis & Short: Vergĭlĭus. Collatinus'ta yalnız sonraki yazımı Virgilius var; çekimi Marius ve Horātius gibi düzenli -ius."
+  varius: "Lewis & Short: Vărĭus, şair L. Varius, erkek adı. Collatinus yalnız varius sıfatını tanıyor; ad olarak seslenmesi -ī (Horātī, Marī gibi)."
+  ego: "Lewis & Short: ĕgō^, sondaki o altın çağ şairlerinde hep kısa; Familia Romana'da da ego. Collatinus uzun veriyor."
+  se: "sibi: Lewis & Short sĭbī^ (iki türlü de olur), Familia Romana'da sibi. Collatinus yalnız uzununu veriyor."
+  nobiscum: "nōbīs + cum. Familia Romana 29.40; Lewis & Short yalnız gönderme yapar (nōbiscum, v. ego)."
+  vobiscum: "vōbīs + cum. Familia Romana 29.57; Lewis & Short'ta ayrı madde yok."
+  secum: "sē + cum. Familia Romana 14.87; Lewis & Short yalnız gönderme yapar. Anlamı mēcum “with me” gibi."
+cumle: {}
+not:
+  el: "Kelime değil, puella'nın hecesi (pu·el·la)."
+  vidēsne: "vidēs + soru eki -ne (Lewis & Short, -nĕ: “interrog. and enclit. part.”)."
+  cantāō: "Notta yanlış biçim diye gösteriliyor: cantāō değil cantō."

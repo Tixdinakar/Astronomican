@@ -1,6 +1,7 @@
 no: 3
 kaynak:
   perek: "Birinci Çekim Fiiller: Imperfectum ve Futurum Simplex"
+  familia: "19. bölüm (imperfectum), 20 (futurum)"
   cevik: [{no: 2, ad: Birinci Çekim Fiiller 1}, {no: 3, ad: Birinci Çekim Fiiller 2}]
 
 noktalar:
@@ -30,11 +31,11 @@ not: |
 
   ## Zaman zarfları
 
-  *heri* dün, *hodiē* bugün, *crās* yarın. Cümlenin zamanını ekten önce ele verirler, önce onlara bak.
+  *herī* dün, *hodiē* bugün, *crās* yarın. Cümlenin zamanını ekten önce ele verirler, önce onlara bak.
 
 kelimeler:
   - {k: "laudō, laudāre, laudāvī, laudātum", a: [övmek], iz: "cum laude (övgüyle mezun olmak)"}
-  - {k: heri, t: z, a: [dün], iz: "İt. ieri"}
+  - {k: herī, t: z, a: [dün], iz: "İt. ieri"}
   - {k: saepe, t: z, a: [sık sık]}
   - {k: "rogō, rogāre, rogāvī, rogātum", a: [sormak], iz: "İng. interrogate"}
   - {k: crās, t: z, a: [yarın], iz: "İng. procrastinate (yarına bırakmak)"}
@@ -49,9 +50,9 @@ dersler:
     noktalar: [f1-impf]
     cumleler:
       - "Cantābam. = Şarkı söylüyordum. | Şarkı söylerdim."
-      - "Heri labōrābās. = Dün çalışıyordun."
+      - "Herī labōrābās. = Dün çalışıyordun."
       - "Saepe cantābant. = Sık sık şarkı söylüyorlardı. | Sık sık şarkı söylerlerdi."
-      - "Heri nōn labōrābāmus. = Dün çalışmıyorduk."
+      - "Herī nōn labōrābāmus. = Dün çalışmıyorduk."
       - "Nōn pugnābat, sed saltābat. = Savaşmıyordu ama dans ediyordu. | Savaşmıyordu, dans ediyordu."
       - "Semper laudābātis. = Her zaman övüyordunuz. | Her zaman överdiniz. | Hep övüyordunuz."
       - "Saepe ambulābam et cantābam. = Sık sık yürüyordum ve şarkı söylüyordum. | Sık sık yürüyor ve şarkı söylüyordum."
@@ -75,9 +76,9 @@ dersler:
     noktalar: [f1-praes, f1-impf, f1-fut]
     cumleler:
       - "Hodiē portō. = Bugün taşıyorum."
-      - "Heri portābam, hodiē nōn portō. = Dün taşıyordum, bugün taşımıyorum."
-      - "Heri labōrābat, crās ambulābit. = Dün çalışıyordu, yarın yürüyecek."
+      - "Herī portābam, hodiē nōn portō. = Dün taşıyordum, bugün taşımıyorum."
+      - "Herī labōrābat, crās ambulābit. = Dün çalışıyordu, yarın yürüyecek."
       - "Hodiē rogās, crās laudābis. = Bugün soruyorsun, yarın öveceksin."
       - "Nunc nōn cantant, sed crās cantābunt. = Şimdi şarkı söylemiyorlar ama yarın şarkı söyleyecekler. | Şimdi şarkı söylemiyorlar ama yarın söyleyecekler."
       - "Saepe rogābātis, nunc nōn rogātis. = Sık sık soruyordunuz, şimdi sormuyorsunuz."
-      - "Heri pugnābāmus, hodiē saltāmus. = Dün savaşıyorduk, bugün dans ediyoruz."
+      - "Herī pugnābāmus, hodiē saltāmus. = Dün savaşıyorduk, bugün dans ediyoruz."

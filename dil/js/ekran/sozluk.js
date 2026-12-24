@@ -47,7 +47,10 @@ export async function kelimeAc(id) {
   if (w.t === "f") {
     const Z = Object.keys(w.f);
     tablo = `<div class="hap" data-zam>${Z.map((z, i) => `<button type="button" data-z="${z}" aria-pressed="${!i}">${zamanAd(K.kod, z)[0]}</button>`).join("")}</div><div data-tab></div>`;
-  } else if (w.t === "i") tablo = `<table><tr><td></td><th>tekil</th><th>çoğul</th></tr>${Dl.halSira.map(h => { const i = Dl.haller.indexOf(h); return `<tr><th>${halAd(K.kod, h)[0]}</th>${["s", "p"].map(s => w.f[s] ? `<td><span lang="${K.kod}">${ekli(w.f[s][i])}</span><small>${esc(w.tr[s][i])}</small></td>` : "<td></td>").join("")}</tr>`; }).join("")}</table>`;
+  } else if (w.t === "i") {                           // zamirin ve yalnız çoğulu olan ismin tek sütunu var; sē'nin yalın hâli yok
+    const Y = ["s", "p"].filter(s => w.f[s]), H = Dl.halSira.filter(h => Y.some(s => w.f[s][Dl.haller.indexOf(h)]));
+    tablo = `<table>${w.s === "zamir" ? "" : `<tr><td></td>${Y.map(s => `<th>${{ s: "tekil", p: "çoğul" }[s]}</th>`).join("")}</tr>`}${H.map(h => { const i = Dl.haller.indexOf(h); return `<tr><th>${halAd(K.kod, h)[0]}</th>${Y.map(s => `<td><span lang="${K.kod}">${ekli(w.f[s][i])}</span><small>${esc(w.tr[s][i])}</small></td>`).join("")}</tr>`; }).join("")}</table>`;
+  }
   const p = pencere(`<div class="sesli"><div class="met"><span class="kel" lang="${K.kod}">${esc(w.l)}</span>${w.k ? `<p class="soluk"><span lang="${K.kod}" style="font-size:18px">${esc(w.k)}</span></p>` : ""}<p class="soluk">${okunusSatir(K, w.l)}</p></div>${sesVar(K.kod) ? `<button type="button" class="hop" data-oku aria-label="Dinle">${ikon("ses")}</button>` : ""}</div>
     <p style="font-size:21px;font-weight:650;margin-top:10px">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${w.iz ? `<p class="soluk" style="margin-top:4px">Tanıdık: ${esc(w.iz)}</p>` : ""}
     <p class="soluk" style="display:flex;align-items:center;gap:9px;margin-top:12px">${gucHTML(k)}${k ? (k.v <= bugun() ? "Tekrar sırası geldi" : `Sıradaki tekrar ${tarihYaz(gunTarih(k.v))}`) : `${roma(w.u)}. ünitede`}</p>

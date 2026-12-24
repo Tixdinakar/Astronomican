@@ -104,9 +104,29 @@ def sum_():
     return f
 
 
+# Şahıs zamirleri: nom gen dat acc abl. Yalnız bir sayısı olur; sē'nin yalın hâli yoktur, tekili çoğulu birdir.
+ZAMIR = {
+    "ego": ("s", ["ego", "meī", "mihi", "mē", "mē"]),
+    "tū": ("s", ["tū", "tuī", "tibi", "tē", "tē"]),
+    "nōs": ("p", ["nōs", "nostrum", "nōbīs", "nōs", "nōbīs"]),
+    "vōs": ("p", ["vōs", "vestrum", "vōbīs", "vōs", "vōbīs"]),
+    "sē": ("s", [None, "suī", "sibi", "sē", "sē"]),
+}
+
+
+def zamir(l):
+    sayi, b = ZAMIR[l]
+    return {"sinif": "zamir", sayi: b}
+
+
 def isim(nom, gen, cins, i_govde=False, cogul=True):
     """Döner: {sinif, s:[nom gen dat acc abl voc], p:[...]}"""
     f = {}
+    if gen.endswith(("ārum", "ōrum")):       # yalnız çoğulu olanlar: arma, armōrum · Formiae, Formiārum
+        g = gen[:-4]
+        f = isim(g + ("um" if cins == "n" else "us" if gen.endswith("ōrum") else "a"), g + ("ī" if gen.endswith("ōrum") else "ae"), cins)
+        f.pop("s")
+        return f
     if gen.endswith("ae"):
         g, f["sinif"] = gen[:-2], "1"
         f["s"] = [g + "|a", g + "|ae", g + "|ae", g + "|am", g + "|ā", g + "|a"]
@@ -196,7 +216,8 @@ def dizin(tur, f):
     elif tur == "i":
         for sy in "sp":
             for h, b in zip(HAL, f.get(sy, [])):
-                ekle(b, f"{h}.{sy}")
+                if b:
+                    ekle(b, f"{h}.{sy}")
     elif tur == "s":
         for c in "mfn":
             for sy in "sp":
@@ -245,6 +266,9 @@ def _sina():
     assert D(sifat("fortis", "forte")["m"]["s"]) == "fortis fortis fortī fortem fortī fortis"
     assert D(sifat("pulcher", "pulchra", "pulchrum")["f"]["s"]) == "pulchra pulchrae pulchrae pulchram pulchrā pulchra"
     assert dizin("i", p)["puellae"] == ["gen.s", "dat.s", "nom.p", "voc.p"]
+    ar = isim("arma", "armōrum", "n")
+    assert "s" not in ar and D(ar["p"]) == "arma armōrum armīs arma armīs arma" and D(isim("Fundī", "Fundōrum", "m")["p"]) == "Fundī Fundōrum Fundīs Fundōs Fundīs Fundī"
+    assert dizin("i", zamir("ego"))["mē"] == ["acc.s", "abl.s"] and None not in dizin("i", zamir("sē"))
 
 
 if __name__ == "__main__":

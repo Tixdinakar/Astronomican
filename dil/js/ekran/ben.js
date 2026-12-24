@@ -8,6 +8,7 @@ import { sesVar, kendiliginden } from "../ses.js";
 import { SY, esitle, gistKur, gistBirak, gistBilgi } from "../senkron.js";
 import { git, geri } from "../yon.js";
 import { kelimeAc } from "./sozluk.js";
+import { denetimAnlat } from "./denetim.js";
 
 const GUC = ["Yeni", "Taze", "Oturuyor", "Sağlam", "Kalıcı"];
 export function benEkrani(kap) {
@@ -43,7 +44,7 @@ export function ayarlarEkrani(kap) {
     <h2>Sınav modu</h2><p class="soluk">Seçtiğin güne kadar seri sayılmaz ve bozulmaz; istersen kısa tekrar yaparsın.</p>
     <div class="alan" style="grid-template-columns:minmax(0,1fr) auto"><input type="date" id="sinav-son" min="${gunTarih(b).toISOString().slice(0, 10)}" value="${sm ? gunTarih(sm[1]).toISOString().slice(0, 10) : ""}" aria-label="Sınav modunun son günü"><button type="button" class="d" data-sinav>${sm ? "Değiştir" : "Aç"}</button></div>${sm ? `<button type="button" class="d" data-sinavkapat style="margin-top:10px">Sınav modunu bitir</button>` : ""}
     <h2>Senkron</h2><div data-sy></div>
-    <h2>Bildirimlerin</h2><p class="soluk">${rap.length ? `${rap.length} bildirim birikti. Kopyalayıp Claude'a yapıştır, içerik ona göre düzelsin.` : "Soruda bayrağa dokunup hata bildirirsen burada birikir."}</p>${rap.length ? `<div class="sira" style="margin-top:12px"><button type="button" class="d" data-kopya>Kopyala</button><button type="button" class="d" data-raptemiz>Temizle</button></div>` : ""}
+    <h2>Bildirimlerin</h2><p class="soluk">${rap.length ? `${rap.length} bildirim birikti. Kopyalayıp Claude'a yapıştır, içerik ona göre düzelsin.` : "Türkçesi garip gelen ya da anlamadığın bir yer olursa soruda bayrağa dokun, burada birikir."} <button type="button" class="ln" data-den>${esc(G.K.ad)} nasıl denetleniyor?</button></p>${rap.length ? `<div class="sira" style="margin-top:12px"><button type="button" class="d" data-kopya>Kopyala</button><button type="button" class="d" data-raptemiz>Temizle</button></div>` : ""}
     <h2>Yedek</h2><p class="soluk">İlerlemenin tamamı tek dosyada. Geri yüklerken bu cihazdakiyle birleşir, bir şey silinmez.</p><div class="sira" style="margin-top:12px"><button type="button" class="d" data-yedek>Dosyaya kaydet</button><label class="d" style="cursor:pointer">Geri yükle<input type="file" id="yedek-dosya" accept=".json,application/json" hidden></label><button type="button" class="d" data-sifir>${esc(G.K.ad)} ilerlemesini sıfırla</button></div>
     <p class="soluk kucuk" style="margin-top:34px">Yol taşları ve miller Itinerarium Antonini'ye göre. Yazı yüzleri Commissioner ve Piazzolla (SIL OFL). Tekrar zamanlaması FSRS-6.</p></div>`;
   const yine = () => ayarlarEkrani(kap);
@@ -57,6 +58,7 @@ export function ayarlarEkrani(kap) {
   };
   const sk = $("[data-sinavkapat]", kap); if (sk) sk.onclick = () => { ayarla("sinavlar", ayar("sinavlar").map(([a, z]) => z >= b ? [a, b - 1] : [a, z]).filter(([a, z]) => z >= a)); yine(); };
   senkronCiz($("[data-sy]", kap));
+  $("[data-den]", kap).onclick = () => denetimAnlat(G.K);
   const kp = $("[data-kopya]", kap); if (kp) kp.onclick = async () => { try { await navigator.clipboard.writeText(raporMetni(rap)); bildir("Kopyalandı"); } catch (e) { pencere(`<h2>Bildirimler</h2><textarea class="giris" rows="10" readonly style="font-size:14px">${esc(raporMetni(rap))}</textarea>`, { ad: "Bildirimler" }); } };
   const rt = $("[data-raptemiz]", kap); if (rt) rt.onclick = () => { for (const [k, r] of rap) P.rap[k] = { sil: 1, at: Date.now(), k: r.k }; kaydet(); yine(); };
   $("[data-yedek]", kap).onclick = async () => {

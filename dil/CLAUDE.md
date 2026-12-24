@@ -7,10 +7,11 @@ Cihazlar: Android telefon ve tablet, PC (Chrome tabanlı). Arayüz dili Türkçe
 
 ## Kesin kurallar
 - Depo herkese açık. Anahtar, şifre, kişisel kayıt, başkasının metni **girmez**. Senkron anahtarı yalnız kullanıcının cihazında durur.
+- **Latincenin doğruluğu Claude'un işidir, Buğra'nın değil** (24 Ara, Buğra: "ben dili bilmeden yanlışı nasıl bilicem"). Her kelime ve cümle `dogrula.py`den temiz çıkmadan yayımlanmaz; ondan Latince hatası bulması istenmez, uygulama da istemez ("Benimki de doğru" yalnız Türkçe çeviride çıkar). Ayrıntı: "Doğruluk denetimi".
 - **İçerik özgündür.** Perek'in grameri ve Çevik'in videoları yalnız **konu sırası** için örnek alınır; cümle, örnek, açıklama ve tablo onlardan (Familia Romana, Duolingo vb. dahil) kopyalanmaz. Antik metinler serbest, modern baskıların notları ve çevirileri değil.
 - **Kimlikler kalıcıdır**, ilerleme onlara bağlı: ders `la02-3` (ünite no + dersin `id`'si), kelime (`slug` ya da `id:`), gramer noktası (`f1-praes`), metin `la05-m`. Araya ders girerse `id: 2b` gibi yeni kimlik; var olan yeniden numaralanmaz. Silinen kimlik başka şeye verilmez.
 - Aynı adreste (tixdinakar.github.io) MedLock ve atlas da var: yalnız `dil-` önbelleklerine, IndexedDB `dil`'e ve `dil.` anahtarlarına yazılır. (Tek okuma: Ayarlar'da anahtar kutusu boş bırakılıp "Senkronu aç"a basılırsa MedLock'un senkron anahtarı `ml.st` okunur.) MedLock'a ve atlasa dokunma; ortak kurallar bir üst klasörde `UYUM.md`.
-- Her değişiklikten sonra üç denetim (aşağıda), sonra commit.
+- Her değişiklikten sonra denetimler (aşağıda), sonra commit.
 
 ## Yapı
 ```
@@ -19,23 +20,30 @@ icerik/            elle yazılan kaynak (YAML)
   la/kurs.yaml       iskelet: bölümler, üniteler, duraklar; dosyası olmayan ünite yolda "Sırada bekleyenler"de görünür
   la/NN-ad.yaml      ünite: kaynak, noktalar, not, kelimeler, dersler, metin
 veri/              derlenmiş JSON (elle düzenlenmez)
-arac/              kur.py (derleyici + denetim), latince.py (çekim), turkce.py (Türkçe karşılıkların çekimi),
+denetim/           doğruluk denetimi: la.json (temiz çıkanlar, betik yazar), la-elle.yaml (gerekçeli istisnalar),
+                   anlam.tsv (Türkçe anlam = sözlükteki İngilizcesi), familia-romana.tsv (kitabın dizinindeki yazım ve yer)
+arac/              kur.py (derleyici), latince.py (çekim), turkce.py (Türkçe karşılıkların çekimi),
+                   dogrula.py (doğruluk denetimi), kaynak.py (onun kaynaklarını indirir),
                    birim.mjs, dene.mjs (denemeler), simge.mjs (uygulama simgeleri)
 js/cekirdek/       saf işlevler (ekran, ağ, kayıt bilmez; node'da denenir): tekrar (FSRS-6), metin (cevap denetimi),
                    latince (hece, vurgu, okunuş), alistirma (soru üreteci), oturum (ders, tekrar, sınav kurucu),
                    profil (birleştirme), puan (seri, puan), turkce (ekler), diller (dile özel ayarlar)
 js/                ana (açılış, sekmeler), yon (gezinme, geri tuşu), depo (kayıt), senkron, ses, kurs (içerik yükleme),
                    durum (yoldaki adımlar), aciklama ("neden" metinleri), tas (yol döşemesi), yardim (arayüz araçları)
-js/ekran/          yol, ders (soru ekranı + sonuç), not, okuma, tekrar, sozluk, ben (ilerleme + ayarlar), dil (dil seçimi)
+js/ekran/          yol, ders (soru ekranı + sonuç), not, okuma, tekrar, sozluk, ben (ilerleme + ayarlar), dil (dil seçimi),
+                   denetim ("nasıl denetleniyor?" penceresi; dogrula.py değişirse oradaki sözler de)
 ```
 Çatı ya da paket yok; ES modülleri olduğu gibi çalışır.
 
 ## Komutlar
 ```
 python3 arac/kur.py            # içerik + kabuk damgası (sw.js › SURUM ve dosya listesi). Hata varsa hiçbir şey yazmaz
+python3 arac/kaynak.py /home/claude/kaynak                        # denetimin kaynakları (oturum başına bir kez, ~1 dk)
+KAYNAK=/home/claude/kaynak python3 arac/dogrula.py [-v]           # doğruluk denetimi (~20 sn); içerik değişince kur.py'den sonra
+KAYNAK=/home/claude/kaynak python3 arac/dogrula.py sina           # denetimi dener: bilerek hata koyup kaçını yakaladığını sayar
 python3 arac/kur.py denetle    # yalnız içerik denetimi
 python3 arac/kur.py damga      # yalnız js/css/html değiştiyse
-python3 arac/kur.py sayfa <boş klasör>     # claude.ai kopyasının dosyaları
+python3 arac/kur.py sayfa <boş klasör>     # claude.ai kopyasının dosyaları (denetlenmemiş içerik varsa hazırlamaz)
 node arac/birim.mjs            # ~15 deneme; npm i ts-fsrs varsa (TSFSRS=<yol>) zamanlayıcıyı onunla karşılaştırır
 PW=<playwright/index.js> CHROME=/usr/bin/google-chrome node arac/dene.mjs [foto klasörü] [senaryo]
 ```
@@ -46,16 +54,19 @@ Bir ünite = bir gramer konusu; Perek'in sırası, `kurs.yaml`'da. Önce o konud
 
 ```yaml
 no: 6
-kaynak: {perek: "konu adı", cevik: [{no: 6, ad: ..., url: ...}]}
+kaynak: {perek: "konu adı", cevik: [{no: 6, ad: ..., url: ...}], familia: "15. bölüm (şahıs ekleri)"}
 noktalar:                         # tekrar listesinde kelimelerden ayrı izlenen gramer konuları
   - {id: f2-praes, ad: "İkinci çekim, praesens", tur: fiil, sinif: "2", zaman: praes}
-  - {id: i2-nom, ad: "...", tur: isim, sinif: "2", hal: [nom]}
+  - {id: i2-nom, ad: "...", tur: isim, sinif: "2", cins: mf, hal: [nom]}      # cins isteğe bağlı: m, f, n harfleri
 not: |                            # ünite notu, küçük markdown: ## başlık · - liste · | tablo | · > LA = TR · ! uyarı
-  *latince [vurgulu ek]* · **kalın** · {{fiil moneō praes}} · {{isim dominus}}
+  *latince [vurgulu ek]* · **kalın** · {{fiil moneō praes}} · {{isim dominus}} · {{zamir ego tū}}
 kelimeler:
   - {k: "moneō, monēre, monuī, monitum", a: [uyarmak], iz: "tanıdık kelime"}
   - {k: "dominus, dominī", c: m, a: [efendi]}     # c: m|f|n; ty: çekilecek Türkçe taban; ozel: true (öğretilmeyen özel ad)
   - {k: in, t: e, a: [...], y: abl}               # t: z zarf, b bağlaç, e edat (y: istediği hâl), s sıfat
+  - {k: "timeō, ...", a: [korkmak], yh: abl}      # yh: Latincedeki -i hâli Türkçede hangisi (abl: ormandan korkuyor, dat: kızlara ders veriyor)
+  - {k: hīc, t: z, y: yer, a: [burada]}           # y: yer "burada·yım" gibi ek alabilen zarf (mēcum da) · y: sonra önceki kelimeden ayrılmaz (quoque)
+  - {k: ego, t: i, a: [ben]}                      # zamirler latince.ZAMIR tablosundan; yalnız çoğulu olan: "arma, armōrum"
 dersler:
   - id: 1
     ad: "Kısa ad"
@@ -70,18 +81,42 @@ metin: {ad, alt, giris, cumleler, sorular: [{s, d, y: [4 yanlış]}], son}
 ```
 Hazır soru (okunuş gibi, cümleden üretilemeyen): `sorular: [{n: nokta, s: soru, d: doğru, y: [4 yanlış], a: neden}]`; vurgu dersi: `vurgular: [{k: puella, a: kız}]`.
 
+Seslenme virgülle ayrılır (*Amīce, semper rogās*); cevapta yeri serbesttir. sum ve habeō'nun imperfectum'u ile perfectum'u Türkçede aynı yazılıyorsa (“şehirdeydim”) öbür biçim de kendiliğinden doğru sayılır (`ya`); “bulundum” diye çevrilmişse sayılmaz. Bir kelimenin cümledeki karşılığı tablodakinden ayrılıyorsa (silvam timet: ormandan) derleyici beşinci göze yazar.
+
 Derleyicinin tuttukları: sözlükte olmayan ya da o derste henüz öğretilmemiş kelime, yanlış uzunluk işareti, belirsiz biçim, iki kez yazılmış cümle, hiçbir derste öğretilmeyen kelime, 5 şık olmaması. Uyarı: ikiden az cümlede geçen kelime, öbürlerinden belirgin uzun doğru şık.
 
 Yazarken:
-- Çekim tabloları, boşluk doldurma, şıklar ve Türkçe karşılıklar kendiliğinden üretilir; ünitede yalnız kelime ve cümle yazılır. Yeni kelimenin uzunluklarını ve temel biçimlerini sözlükten doğrula (Collatinus/Lewis & Short verisi; `pip`'teki pycollatinus işe yarar). `latince.py` dört çekimi, -iō'luları, sum'u, edilgeni, beş isim çekimini ve sıfatları üretir; kip ve sıfat-fiil yok (Perek'in II. bölümü).
+- Çekim tabloları, boşluk doldurma, şıklar ve Türkçe karşılıklar kendiliğinden üretilir; ünitede yalnız kelime ve cümle yazılır. Yeni kelimeyle birlikte `denetim/anlam.tsv`ye Türkçe = İngilizce anlamı, kitabın dizininde varsa `familia-romana.tsv`ye yazımı eklenir. `latince.py` dört çekimi, -iō'luları, sum'u, edilgeni, beş isim çekimini ve sıfatları üretir; kip ve sıfat-fiil yok (Perek'in II. bölümü).
 - Türkçesi doğal olsun; geçerli öteki çevirileri `|` ile ekle (geniş zaman, "hep/her zaman", -ler'li yüklem). İlki ekranda gösterilen.
+- Ekranda gösterilen (ilk) çeviriden Latinceye tek yolla dönülebilsin: Latincedeki çoğul Türkçede de çoğul (*cultrōs* bıçaklar).
 - Cümle bir şey söylesin; saçma örnek yok. Konular Roma'dan, mitolojiden, günlük hayattan. Yeni kelime sonraki derslerde de geçsin.
 - Not ne yüzeysel ne boğucu: kural, tek tablo, Türkçeyle karşılaştırma, bir uyarı. Birkaç ekranı geçmesin. Tıpta geçen kelimelerde `iz` ile tıp bağlantısı ver (Buğra tıp öğrencisi).
 - Şıklarda doğru cevap uzunluğuyla ya da ayrıntısıyla belli olmasın.
 - Durak bilgisi (`bilgi`) sınav geçilince okunur: tek cümle, kaynağı belli olsun (Horatius, Sermōnēs 1.5; Cicero, mektuplar). Miller Itinerarium Antonini 107–108.
 
+## Doğruluk denetimi
+Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` derlenmiş veriyi okur, temiz çıkanı parmak iziyle `denetim/la.json`a yazar; `kur.py` parmak izi tutmayanı "DENETLENMEDİ" diye bildirir ve `sayfa`yı hazırlamaz. Sıra: `kur.py` → `dogrula.py` → denemeler → commit.
+
+| Ne | Neyle |
+|---|---|
+| Uzunluk çizgisi | Collatinus, Lewis & Short, Familia Romana'nın dizini (en az ikisi) |
+| Çekim tabloları | Collatinus'un kendi çekim motoru, biçim biçim |
+| Cins, çekim numarası, anlam | Lewis & Short (`anlam.tsv` köprüsüyle) |
+| Fiil + hâl kalıbı | altı elle çözümlenmiş metin (UD: Caesar, Cicero, Vergilius, Seneca, Tacitus…; en az 3 örnek) |
+| Özne–yüklem, edat, seslenme, iki özne/nesne | `uyum()` kuralları |
+| Türkçe çeviri | `turkce_denet()`: her Latince kelimenin karşılığı var mı, fazladan kelime var mı, ek doğru mu |
+| Notlar, sorular, durak adları | içlerindeki her Latince kelime |
+| Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
+
+- Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok.
+- `sina`: 24 Ara'da bilerek konan 2395 hatadan 2384'ü yakalandı; kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
+- `-v` üç çözümleyicinin tanımadığı biçimleri ve antik metinlerde yan yana hiç geçmeyen fiil–tümleçleri de yazar; ikisi hata değil, gözle bakılacak yerdir.
+- Ölçemediği: cümlenin doğallığı, notlardaki kural anlatımı, hikâyelerin olguları. Bunları yazarken antik metinden (kaynak klasöründe `metin.json`) ve sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).
+- 24 Ara'da bulunanlar: herī (heri yazılmıştı), seyrediyor (seyretiyor üretiliyordu), Familia Romana'yla aynı çıkan bir cümle.
+- Buğra'nın Familia Romana PDF'i (Ørberg) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
+
 ## Yeni dil
-1. `icerik/diller.yaml`: `durum: acik`. 2. `js/cekirdek/diller.js`: hâller, zamanlar, tuş satırı, ses, söz dizimi serbest mi (`serbest`). 3. `icerik/<kod>/kurs.yaml` ve üniteler; yolun kendi hikâyesi olsun (Latince Via Appia; ör. Rusça Trans-Sibirya). 4. `arac/<dil>.py` çekim üreteci; `kur.py` şu an yalnız `latince.py` çağırır (`L.`), dile göre seçtir; `KEL` ve `kisalt` Kiril'e uymalı. 5. `kurallar()` Latinceye göredir (edat+isim, nōn, et, tamlayan), dile göre ayır. 6. Okunuş satırı `aciklama.js` › `okunusSatir`. Yazı yüzleri Kiril'i içeriyor. Kayıtta her dil ayrıdır (`P.dil[kod]`), başka bir şey gerekmez.
+1. `icerik/diller.yaml`: `durum: acik`. 2. `js/cekirdek/diller.js`: hâller, zamanlar, tuş satırı, ses, söz dizimi serbest mi (`serbest`). 3. `icerik/<kod>/kurs.yaml` ve üniteler; yolun kendi hikâyesi olsun (Latince Via Appia; ör. Rusça Trans-Sibirya). 4. `arac/<dil>.py` çekim üreteci; `kur.py` şu an yalnız `latince.py` çağırır (`L.`), dile göre seçtir; `KEL` ve `kisalt` Kiril'e uymalı. 5. `kurallar()` Latinceye göredir (edat+isim, nōn, et, tamlayan), dile göre ayır. 6. Doğruluk denetimi o dil için de kurulmadan içerik yayımlanmaz (`dogrula.py` Latinceye göre). 7. Okunuş satırı `aciklama.js` › `okunusSatir`. Yazı yüzleri Kiril'i içeriyor. Kayıtta her dil ayrıdır (`P.dil[kod]`), başka bir şey gerekmez.
 
 ## Öğrenme mantığı
 - **Öğe** = kelime (`w:amo`) ya da gramer noktası (`g:i1-acc`). Her soru hangi öğeleri ölçtüğünü taşır (`og`). Not: 3 doğru, 2 zorlandı (küçük yazım, ipucuna bakma), 1 yanlış. Cümlede yalnız yanlış kelimenin notu düşer; kelimenin başka biçimi yazıldıysa kelime değil **ek** (nokta) yanlış sayılır.
@@ -101,7 +136,7 @@ Senkron (`senkron.js`): claude.ai'de sayfanın kendi veritabanı (`data/users/<k
 - Metinler Buğra'ya konuşur; kod terimi ve övgü şişirme yok.
 
 ## Bildirimler
-Soruda bayrak → "Ne yanlış?"; yanlış sayılan çeviride "Benimki de doğru". İkisi Ayarlar › Bildirimlerin'de birikir, Buğra kopyalayıp yapıştırır ("Dil uygulaması bildirimleri"). Satırda cümle, kimliği ve onun cevabı yazar. Çevirisi gerçekten doğruysa o cümleye `|` ile ekle; değilse nedenini kısaca söyle. Sonra `kur.py`, denemeler, yayın; "Temizle"ye basabileceğini söyle.
+Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı anlamadım, Türkçesi garip, ses yanlış); yanlış sayılan **Türkçe** çeviride "Benimki de doğru". İkisi Ayarlar › Bildirimlerin'de birikir, Buğra kopyalayıp yapıştırır ("Dil uygulaması bildirimleri"). Satırda cümle, kimliği ve onun cevabı yazar. Çevirisi gerçekten doğruysa o cümleye `|` ile ekle; değilse nedenini kısaca söyle. "Cevabım neden yanlış" gelirse önce Latince cevabının gerçekten yanlış olup olmadığını denetle: doğruysa kural (`kurallar`, `degisik`) eksiktir. Sonra `kur.py`, denemeler, yayın; "Temizle"ye basabileceğini söyle.
 
 ## Yayın
 - **claude.ai kopyası** (özel): `kur.py sayfa` çıktısı Artifact'in çoklu dosya yayımıyla gider; yetenekler `db`, `user`, `downloads`, `tts`, `ui`. Sayfanın kimliği (slug) en altta. İlerleme orada durur: **yeni sayfa açma, aynısını güncelle.**
@@ -111,8 +146,8 @@ Soruda bayrak → "Ne yanlış?"; yanlış sayılan çeviride "Benimki de doğru
 1. Bu klasörün içindekiler yeni deponun köküne; `python3 arac/kur.py`, denemeler. Adresler görelidir, kodda değişiklik gerekmez. 2. Yeni depoda Pages'i açtır. Adres aynı (tixdinakar.github.io) kaldığı için cihazdaki ilerleme durur. 3. Burada `dil/` silinir, yerine yeni adrese yönlendiren tek `index.html` ile `sw.js`'in kendini kaldıran hâli kalır. 4. Bir üst klasörde `sw.js`'teki `dil/` istisnası, `UYUM.md` ve `README.md` satırları güncellenir.
 
 ## Yol haritası
-- [x] 24 Ara 2026: altyapı; Latince I–V (42 kelime, 101 cümle, 1 metin)
-- [ ] Ünite VI–IX (ikinci çekim fiil ve isim, sum, zamirler): I. bölümün sonu, Capua. Her ünitede bir okuma. IX'un sonunda Horatius'un yolculuğundan (Sermōnēs 1.5) kısaltılmış satırlar
+- [x] 24 Ara 2026: altyapı; Latince I–V
+- [x] 24 Ara 2026: doğruluk denetimi; I–V düzeltildi; VI–IX (ikinci çekim fiil ve isim, sum, zamirler) her biri bir okumayla: Laestrygon'lar, Marius, Horatius ile Vergilius, Spartacus. I. bölüm bitti: 106 kelime, 260 cümle, 5 metin
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
 - [ ] II. bölüm (X–XX, Brundisium'a kadar)
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef

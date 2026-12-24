@@ -1,6 +1,7 @@
 no: 4
 kaynak:
   perek: "Birinci Çekim Fiiller: Perfectum, Plusquamperfectum ve Futurum Perfectum"
+  familia: "21. bölüm (perfectum), 24 (plusquamperfectum), 30 (futurum perfectum)"
   cevik: [{no: 3, ad: Birinci Çekim Fiiller 2}]
 
 noktalar:
@@ -19,7 +20,7 @@ not: |
 
   {{fiil vocō perf}}
 
-  *vocābam* ile farkı Türkçedeki gibi: *heri labōrābam* “dün çalışıyordum” (sürüyordu), *heri labōrāvī* “dün çalıştım” (oldu bitti).
+  *vocābam* ile farkı Türkçedeki gibi: *herī labōrābam* “dün çalışıyordum” (sürüyordu), *herī labōrāvī* “dün çalıştım” (oldu bitti).
 
   ## Plusquamperfectum: ondan önce bitmişti
 
@@ -52,12 +53,12 @@ dersler:
     noktalar: [f1-perf]
     cumleler:
       - "Cantāvī. = Şarkı söyledim."
-      - "Heri pugnāvimus. = Dün savaştık."
+      - "Herī pugnāvimus. = Dün savaştık."
       - "Nōn vulnerāvistī. = Yaralamadın."
       - "Pugnāvit, sed nōn vulnerāvit. = Savaştı ama yaralamadı."
       - "Iam volāvit. = Çoktan uçtu. | Artık uçtu."
       - "Saltāvērunt et cantāvērunt. = Dans ettiler ve şarkı söylediler."
-      - "Heri rogāvit, hodiē laudat. = Dün sordu, bugün övüyor."
+      - "Herī rogāvit, hodiē laudat. = Dün sordu, bugün övüyor."
       - "Nōn vocāvistis, sed rogāvistis. = Çağırmadınız ama sordunuz. | Çağırmadınız, sordunuz."
   - id: 2
     ad: "Çağırmıştım"
@@ -89,8 +90,8 @@ dersler:
     noktalar: [f1-praes, f1-impf, f1-fut, f1-perf, f1-plup, f1-futp]
     cumleler:
       - "Vocāvī, vocō, vocābō. = Çağırdım, çağırıyorum, çağıracağım."
-      - "Heri nōn superāvit, crās superābit. = Dün yenmedi, yarın yenecek."
+      - "Herī nōn superāvit, crās superābit. = Dün yenmedi, yarın yenecek."
       - "Anteā pugnābant, nunc saltant. = Daha önce savaşıyorlardı, şimdi dans ediyorlar."
-      - "Heri spectāvistis, hodiē saltābitis. = Dün seyrettiniz, bugün dans edeceksiniz."
+      - "Herī spectāvistis, hodiē saltābitis. = Dün seyrettiniz, bugün dans edeceksiniz."
       - "Saepe labōrābās, sed nōn superābās. = Sık sık çalışıyordun ama yenmiyordun."
       - "Iam labōrāverāmus et nunc ambulāmus. = Çoktan çalışmıştık ve şimdi yürüyoruz."

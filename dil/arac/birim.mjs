@@ -112,6 +112,14 @@ dene("Latince cümle: ek hatası hatadır, gövdede bir harf kaymadır", () => {
   assert.ok(!H("cantamur", "Cantāmus.").dogru); assert.ok(!H("cantatis", "Cantāmus.").dogru);
   const y = H("regina feminnas laudavit", "Rēgīna fēminās laudāvit."); assert.ok(y.dogru && y.kaymalar.length === 1);
 });
+dene("Latince cümle: seslenme yer değiştirir, eram ile fuī birbirinin yerine geçer, quoque ayrılmaz", () => {
+  assert.ok(H("semper rogas, amice", "Amīce, semper rogās.").dogru); assert.ok(H("semper, amice, rogas", "Amīce, semper rogās.").dogru);
+  assert.ok(!H("nautae in patria sunt", "In īnsulā numquam fuī.").dogru);
+  const x = H("heri in oppido fuimus", "Herī in oppidō erāmus."); assert.ok(x.dogru); assert.equal(x.baska, "fuimus");
+  assert.ok(!H("in insula numquam eram", "In īnsulā numquam fuī.").dogru);        // "bulunmadım" yalnız fuī
+  assert.ok(H("poeta quoque magister erat", "Magister quoque poēta erat.").dogru === false); assert.ok(H("poeta magister quoque erat", "Magister quoque poēta erat.").dogru);
+  assert.ok(H("regina sagittas habebat, sed non pugnavit", "Rēgīna sagittās habuit, sed nōn pugnāvit.").dogru);
+});
 dene("Türkçe karşılık: çeviri listesi, büyük İ/I, kesme", () => {
   const t = c("Semper labōrās.").tr;
   assert.equal(M.denetleTurkce("hep çalışıyorsun", t).dogru, true);
@@ -170,6 +178,10 @@ dene("bütün dersler, sınavlar ve tekrarlar kurulur; her soru çözülebilir",
 dene("şıklı sorularda ikinci bir doğru cevap yok", () => {
   for (const [s, yer] of sorular) {
     if (s.t !== "sec" || s.tur === "hazir") continue;
+    if (s.tur === "bosluk") { const ya = (K.c[s.c].ya || []).filter(x => x[0] === s.i).map(x => x[1].toLowerCase()); assert.ok(!s.x.some(x => ya.includes(x.toLowerCase())), `${yer}: ${K.c[s.c].y} ${s.x}`); }
+    if (s.tur === "bicim" && A.esdeger(K.k[s.k], s.e)) {       // “idik” sorulurken fuimus, fuimus sorulurken “idik” şık olamaz
+      const w = K.k[s.k], x = A.esdeger(w, s.e), yanlis = s.yon === "ty" ? A.duz(A.bicim(K, w, x)) : A.anlam(K, w, x); assert.ok(!s.x.includes(yanlis), `${yer}: ${s.soru} → ${s.x}`);
+    }
     if (s.tur === "bicim" && s.yon === "ty") {               // "şarkı söylüyorduk" -> yalnız bir şık bu anlamı taşır
       const w = K.k[s.k], tum = Object.keys(w.f).flatMap(z => w.f[z].map((b, i) => [A.duz(b), w.tr[z][i]]));
       const uyan = s.x.filter(x => tum.some(([b, a]) => b === x && a === s.soru)); assert.equal(uyan.length, 1, `${yer}: ${s.soru} → ${uyan}`);

@@ -1,0 +1,179 @@
+no: 7
+kaynak:
+  perek: "İkinci Çekim İsimler"
+  familia: "9. bölümün sonundaki tablo; seslenme 4, nötrler 2. bölümde"
+  cevik: [{no: 7, ad: İkinci Çekim İsimler, url: "https://www.youtube.com/watch?v=m_-wrt65lBk"}]
+
+noktalar:
+  - {id: i2-nom, ad: "İkinci çekim isim, nominativus", tur: isim, sinif: "2", cins: mf, hal: [nom]}
+  - {id: i2-acc, ad: "İkinci çekim isim, accusativus", tur: isim, sinif: "2", cins: mf, hal: [acc]}
+  - {id: i2-gendat, ad: "İkinci çekim isim, genetivus ve dativus", tur: isim, sinif: "2", hal: [gen, dat]}
+  - {id: i2-abl, ad: "İkinci çekim isim, ablativus", tur: isim, sinif: "2", hal: [abl]}
+  - {id: i2-n, ad: "İkinci çekim, nötr isimler", tur: isim, sinif: "2", cins: n, hal: [nom, acc]}
+  - {id: i2-voc, ad: "Vocativus: seslenme", tur: isim, sinif: "2", cins: mf, hal: [voc]}
+
+not: |
+  Genetivus tekili **-ī** olan isimler ikinci çekimdir. Birinci çekim çoğunlukla dişildi; buradakilerin hemen hepsi **eril** ya da **nötr**. Yalın hâl üç türlü biter: -us, -er, -um.
+
+  ## -us: eriller
+
+  {{isim dominus}}
+
+  Üç yere dikkat et:
+
+  - *dominī* iki şey olabilir: “efendinin” ya da “efendiler”. Fiile bak: *dominī rīdent* ise efendiler.
+  - Dativus ile ablativus hep aynı yazılır: *amīcō* “arkadaşa” ya da “arkadaşla”; çoğulda ikisi de *amīcīs*.
+  - Nesne eki tekilde **-um**, çoğulda **-ōs**: *serv[um] vocō*, *serv[ōs] vocō*.
+
+  ## -er ile bitenler
+
+  *puer, puerī* bütün hâllerde e'yi korur. *ager, agrī* ve *magister, magistrī* yalın hâlden sonra e'yi düşürür: *agr[um]*, *magistr[ōs]*. Hangisi olduğunu sözlükteki ikinci biçim söyler. *vir, virī* de bu gruptandır.
+
+  ## -um: nötrler
+
+  {{isim oppidum}}
+
+  Latincedeki bütün nötrlerde iki kural değişmez: özne ve nesne biçimi aynıdır, çoğulları **-a** ile biter. Öteki hâller *dominus* gibi.
+
+  ! *oppida* “şehirler” demek, çoğuldur. Birinci çekimin tekil -a'sıyla (*rēgīna*) karıştırma.
+
+  ## Seslenme
+
+  Vocativus yalnız burada yalın hâlden ayrılır: -us olanlar **-e** alır, -ius olanlar **-ī**. Ötekilerde yalın hâl neyse o.
+
+  > Serve, dominus vocat. = Köle, efendi çağırıyor.
+  > Fīlī, semper rogās. = Oğlum, hep soruyorsun.
+
+  ## ad
+
+  *ad* accusativus ister, “-e, -e doğru” demek: *ad oppidum ambulant*, şehre yürüyorlar.
+
+kelimeler:
+  - {k: "servus, servī", c: m, a: [köle], iz: "İng. servant, servis"}
+  - {k: "dominus, dominī", c: m, a: [efendi], iz: "dominant; Dominik (Tanrı'nın)"}
+  - {k: "amīcus, amīcī", c: m, a: [arkadaş, dost], iz: "İt. amico; amō ile aynı kökten"}
+  - {k: "equus, equī", c: m, a: [at], iz: "tıpta cauda equina (at kuyruğu)"}
+  - {k: "fīlius, fīliī", c: m, a: [oğul], iz: "İt. figlio"}
+  - {k: "gladius, gladiī", c: m, a: [kılıç], iz: "gladyatör"}
+  - {k: "hortus, hortī", c: m, a: [bahçe], iz: "İng. horticulture (bahçecilik)"}
+  - {k: "puer, puerī", c: m, a: [çocuk, oğlan], iz: "tıpta puerperium (lohusalık)"}
+  - {k: "vir, virī", c: m, a: [adam, erkek], iz: "tıpta virilizasyon (erkekleşme)"}
+  - {k: "ager, agrī", c: m, a: [tarla], iz: "agricola (tarla süren), İng. agriculture"}
+  - {k: "magister, magistrī", c: m, a: [öğretmen, usta], iz: "maestro, İng. master"}
+  - {k: "oppidum, oppidī", c: n, a: [şehir, kasaba]}
+  - {k: "dōnum, dōnī", c: n, a: [hediye], iz: "donör, İng. donate"}
+  - {k: "verbum, verbī", c: n, a: [söz, kelime], iz: "İng. verb, verbal"}
+  - {k: "perīculum, perīculī", c: n, a: [tehlike], iz: "İng. peril"}
+  - {k: ad, t: e, a: ["-e, -e doğru"], y: acc, not: "accusativus ile"}
+  - {k: "lupus, lupī", c: m, a: [kurt], iz: "tıpta lupus (deride ısırık gibi yara)"}
+  - {k: "oculus, oculī", c: m, a: [göz], iz: "tıpta nervus oculomotorius, İng. ocular"}
+  - {k: "necō, necāre, necāvī, necātum", a: [öldürmek], iz: "İt. annegare (boğmak)", not: "silahla öldürmeye daha çok occīdere denir; o fiil üçüncü çekimde gelecek"}
+  - {k: "Marius, Mariī", c: m, a: [Marius], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Efendi ve köle"
+    alt: "özne ve nesne, -us ve -um"
+    yeni: [servus, dominus, amicus, equus]
+    noktalar: [i2-nom, i2-acc]
+    cumleler:
+      - "Servus labōrat. = Köle çalışıyor. | Köle çalışır."
+      - "Dominus servum vocat. = Efendi köleyi çağırıyor. | Efendi kölesini çağırıyor."
+      - "Amīcōs videō. = Arkadaşları görüyorum. | Dostları görüyorum."
+      - "Equus in silvā manet. = At ormanda kalıyor."
+      - "Servī dominum timent. = Köleler efendiden korkuyor. | Köleler efendiden korkuyorlar. {servī=nom.p}"
+      - "Dominus equōs habet. = Efendinin atları var."
+      - "Amīcī equōs spectant. = Arkadaşlar atları seyrediyor. | Arkadaşlar atları seyrediyorlar. {amīcī=nom.p}"
+      - "Nauta amīcōs nōn habet. = Denizcinin arkadaşları yok."
+  - id: 2
+    ad: "Efendinin oğlu"
+    alt: "kimin, kime, neyle"
+    yeni: [filius, gladius, hortus]
+    noktalar: [i2-gendat, i2-abl]
+    cumleler:
+      - "Fīlius dominī in hortō sedet. = Efendinin oğlu bahçede oturuyor. {dominī=gen.s}"
+      - "Servus amīcō gladium mōnstrat. = Köle arkadaşına bir kılıç gösteriyor. | Köle arkadaşına kılıcı gösteriyor. | Köle arkadaşa kılıcı gösteriyor. {amīcō=dat.s}"
+      - "Cum amīcīs ambulāmus. = Arkadaşlarla yürüyoruz."
+      - "Nautae gladiīs pugnābant. = Denizciler kılıçlarla savaşıyordu. | Denizciler kılıçlarla savaşıyorlardı. {nautae=nom.p; gladiīs=abl.p}"
+      - "Dominus servīs nōn respondet. = Efendi kölelere cevap vermiyor. {servīs=dat.p}"
+      - "Equum amīcī laudās. = Arkadaşın atını övüyorsun. {amīcī=gen.s}"
+      - "Hortōs dominōrum spectābāmus. = Efendilerin bahçelerini seyrediyorduk."
+      - "Fīliō equum parat. = Oğluna bir at hazırlıyor. | Oğluna at hazırlıyor. {fīliō=dat.s}"
+  - id: 3
+    ad: "Çocuk, adam, öğretmen"
+    alt: "-er ile bitenler ve vir"
+    yeni: [puer, vir, ager, magister]
+    noktalar: [i2-nom, i2-acc, i2-gendat]
+    cumleler:
+      - "Puer virum spectat. = Çocuk adamı seyrediyor. {puer=nom.s}"
+      - "Virī in agrō labōrant. = Adamlar tarlada çalışıyor. | Adamlar tarlada çalışıyorlar. {virī=nom.p}"
+      - "Magister puerōs docet. = Öğretmen çocuklara ders veriyor. {magister=nom.s}"
+      - "Puerī magistrō respondent. = Çocuklar öğretmene cevap veriyor. | Çocuklar öğretmene cevap veriyorlar. {puerī=nom.p; magistrō=dat.s}"
+      - "Agricola agrōs habet. = Çiftçinin tarlaları var."
+      - "Vir puerum monuit, sed puer rīsit. = Adam çocuğu uyardı ama çocuk güldü. {vir=nom.s; puer=nom.s}"
+      - "Equus virī in agrō mānsit. = Adamın atı tarlada kaldı. {virī=gen.s}"
+      - "Magistrōs puerōrum laudābimus. = Çocukların öğretmenlerini öveceğiz."
+  - id: 4
+    ad: "Nötr isimler"
+    alt: "-um, çoğulu -a"
+    yeni: [oppidum, donum, verbum, periculum]
+    noktalar: [i2-n]
+    cumleler:
+      - "Oppidum videō. = Bir şehir görüyorum. | Şehri görüyorum. {oppidum=acc.s}"
+      - "In oppidō nōn habitāmus. = Şehirde yaşamıyoruz."
+      - "Vir perīculum nōn timet. = Adam tehlikeden korkmuyor. | Adam tehlikeden korkmaz. {vir=nom.s; perīculum=acc.s}"
+      - "Rēgīna puellīs dōna parat. = Kraliçe kızlara hediyeler hazırlıyor. | Kraliçe kızlara hediye hazırlıyor. {puellīs=dat.p; dōna=acc.p}"
+      - "Verba magistrī amāmus. = Öğretmenin sözlerini seviyoruz. {verba=acc.p; magistrī=gen.s}"
+      - "Verba dominī servum vulnerant. = Efendinin sözleri köleyi yaralıyor. {verba=nom.p; dominī=gen.s}"
+      - "Perīcula nōn vidēbātis. = Tehlikeleri görmüyordunuz. {perīcula=acc.p}"
+      - "Dōnum amīcī in hortō mānsit. = Arkadaşın hediyesi bahçede kaldı. {dōnum=nom.s; amīcī=gen.s}"
+  - id: 5
+    ad: "Seslenme"
+    alt: "vocativus, -e ve -ī; ad"
+    yeni: [ad, lupus]
+    noktalar: [i2-voc, i2-acc]
+    cumleler:
+      - "Amīce, semper rogās. = Arkadaşım, hep soruyorsun. | Arkadaşım, her zaman soruyorsun. | Dostum, hep soruyorsun."
+      - "Domine, servī labōrant. = Efendim, köleler çalışıyor. | Efendim, köleler çalışıyorlar. {servī=nom.p}"
+      - "Fīlī, magistrō nōn respondistī. = Oğlum, öğretmene cevap vermedin. {magistrō=dat.s}"
+      - "Puer, lupum videō! = Çocuğum, bir kurt görüyorum! | Çocuk, bir kurt görüyorum! {puer=voc.s}"
+      - "Serve, gladium nōn habēs. = Köle, kılıcın yok."
+      - "Puerī, ad agrum ambulābimus. = Çocuklar, tarlaya yürüyeceğiz. {puerī=voc.p}"
+      - "Amīcī, ad oppidum nāvigāmus. = Arkadaşlar, şehre gemiyle gidiyoruz. | Dostlar, şehre gemiyle gidiyoruz. {amīcī=voc.p}"
+  - id: 6
+    ad: "Bütün hâller"
+    alt: "okumadan önce son tekrar"
+    yeni: [oculus, neco]
+    noktalar: [i2-nom, i2-acc, i2-gendat, i2-abl, i2-n]
+    cumleler:
+      - "Lupus equum necāvit. = Kurt atı öldürdü. | Bir kurt atı öldürdü."
+      - "Oculī puellae rīdent. = Kızın gözleri gülüyor. {oculī=nom.p; puellae=gen.s}"
+      - "Servus dominum gladiō vulnerāvit. = Köle efendiyi kılıçla yaraladı. | Köle efendisini kılıçla yaraladı. {gladiō=abl.s}"
+      - "Oculōs virī timēbant. = Adamın gözlerinden korkuyorlardı. {virī=gen.s}"
+      - "Fīliī agricolae agrum amant. = Çiftçinin oğulları tarlayı seviyor. | Çiftçinin oğulları tarlayı seviyorlar. {fīliī=nom.p; agricolae=gen.s}"
+      - "Dominus ad oppidum ambulāvit et amīcō gladium mōnstrāvit. = Efendi şehre yürüdü ve arkadaşına kılıcı gösterdi. | Efendi şehre yürüdü ve arkadaşına bir kılıç gösterdi. {amīcō=dat.s}"
+      - "Vir perīcula nōn timuit: lupum gladiō superāvit. = Adam tehlikelerden korkmadı: kurdu kılıçla yendi. {vir=nom.s; perīcula=acc.p; gladiō=abl.s}"
+      - "Lupōs in silvā nōn necābimus. = Kurtları ormanda öldürmeyeceğiz. | Ormanda kurtları öldürmeyeceğiz."
+
+metin:
+  ad: Marius et servus
+  alt: "Bataklıkta saklanan komutan"
+  giris: >-
+    MÖ 88. Altı kez consul olmuş yaşlı komutan Marius, rakibi Sulla'dan kaçarken Minturnae yakınında bir bataklığa girip saklanır.
+    Şehirliler onu bulur; öldürmesi için şehrin bir kölesini gönderirler.
+  cumleler:
+    - "Marius in aquā sedet et tacet. = Marius suda oturuyor ve susuyor. {Marius=nom.s}"
+    - "Virī Marium vident et clāmant. = Adamlar Marius'u görüyor ve bağırıyor. {virī=nom.p}"
+    - "Nunc Marium in oppidō tenent. = Şimdi Marius'u şehirde tutuyorlar."
+    - "Servus gladium habet: Marium necābit. = Kölenin bir kılıcı var: Marius'u öldürecek."
+    - "Sed oculōs Mariī videt et timet. = Ama Marius'un gözlerini görüyor ve korkuyor. {Mariī=gen.s}"
+    - "Marius clāmat: Serve, Marium necābis? = Marius bağırıyor: “Köle, Marius'u mu öldüreceksin?” {Marius=nom.s}"
+    - "Servus respondet: Marium nōn necābō! = Köle cevap veriyor: “Marius'u öldürmeyeceğim!”"
+    - "Mox Marius ad amīcōs nāvigat. = Az sonra Marius gemiyle arkadaşlarına gidiyor. {Marius=nom.s}"
+  sorular:
+    - {s: "Marius önce nerede saklanıyor?", d: "Suda", y: ["Ormanda", "Bir bahçede", "Tarlada", "Şehirde"]}
+    - {s: "Köleyi ne korkutuyor?", d: "Marius'un gözleri", y: ["Marius'un kılıcı", "Efendisinin sözleri", "Şehirdeki adamlar", "Marius'un arkadaşları"]}
+    - {s: "Köle ne cevap veriyor?", d: "Marius'u öldürmeyeceğini", y: ["Kılıcı olmadığını", "Marius'u tanımadığını", "Efendisini beklediğini", "Şehre gideceğini"]}
+  son: >-
+    Livius'un özetine göre köle, karşısındaki adamın büyüklüğünden ürküp geri çekilir; şehir Marius'u bir gemiye bindirir, o da Afrika'ya gider
+    (Periochae 77).

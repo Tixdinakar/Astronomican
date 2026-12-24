@@ -152,8 +152,9 @@ const SENARYO = {
     const gor = {}; let say = 0, sayilan = false;
     const L = await oturum(p, { yanlis: (i, s) => { const t = tur(s); return (gor[t] = (gor[t] || 0) + 1) === 1; }, sonra: async (s, iyi) => {
       if (!iyi || s.t === "esle") { await p.waitForTimeout(230); await foto(p, "20-yanlis-" + tur(s)); await olc(p, "şerit " + tur(s)); }
-      const b = await p.$("[data-say]"); if (b && !sayilan) { await b.click(); sayilan = true; bekle(/Doğru sayıldı/.test(await metin(p)), "benimki de doğru çalışmadı"); }
-      if (!say++) { await p.click("[data-bildir]"); await p.waitForSelector(".ortu.ac"); await foto(p, "21-hata-bildir"); await p.click("[data-n='2']"); await p.waitForTimeout(350); }
+      const b = await p.$("[data-say]"); bekle(!b || s.yon === "yt", "Latince yazılan cevapta “Benimki de doğru” çıktı");      // dili bilmeyen bunu bilemez
+      if (b && !sayilan) { await b.click(); sayilan = true; bekle(/Doğru sayıldı/.test(await metin(p)), "benimki de doğru çalışmadı"); }
+      if (!say++) { await p.click("[data-bildir]"); await p.waitForSelector(".ortu.ac"); await foto(p, "21-hata-bildir"); bekle(!/Latince cümlede/.test(await p.innerText(".ortu")), "kullanıcıya Latince hatası soruluyor"); await p.click("[data-n='2']"); await p.waitForTimeout(350); }
     } });
     bekle(L.length > 18, "yanlışlar yeniden sorulmadı: " + L.length); bekle(/Bir daha bak/.test(await metin(p)), "yanlış listesi yok");
     await p.waitForTimeout(200); await foto(p, "22-yanlisli-sonuc"); await olc(p, "yanlışlı sonuç");
@@ -269,13 +270,32 @@ const SENARYO = {
     bekle(L.includes("diz-dinle"), "dinleme sorusu gelmedi: " + [...new Set(L)]); await p.click("[data-yol]"); await p.waitForTimeout(100);
     await gitEkran(p, "metin", { id: "la05-m", no: 5 }); await p.waitForTimeout(150); await p.click("[data-oku='0']"); await p.waitForTimeout(50); bekle(/cam.lla/i.test((await p.evaluate(() => window.__soy)).at(-1)[0]), "metin okunmadı"); await foto(p, "82-sesli-metin"); await c.close();
   },
+  async "yeni konular"() {
+    // zamir, sum, sahip olmak, nötr, yalnız çoğul, seslenme: ekranda doğru görünüyor mu, eşdeğer biçimler sayılıyor mu?
+    const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 60);
+    await p.click("#sekme [data-s=sozluk]");
+    for (const [w, bek] of [["ego", /mihi/], ["se", /kendine/], ["arma", /armōrum/], ["sum", /erāmus|sumus/], ["habeo", /sahibim/], ["oppidum", /oppida/], ["dominus", /domine/]]) {
+      await p.click(`[data-w="${w}"]`); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); const m = await p.innerText(".ortu"); bekle(bek.test(m), `${w} kartı: ${m.slice(0, 120)}`); bekle(!/undefined|null/.test(m), w + " kartında boş değer");
+      await foto(p, "90-kelime-" + w); await olc(p, "kelime " + w); await p.goBack(); await p.waitForTimeout(280);
+    }
+    await gitEkran(p, "not", { no: 9 }); await p.waitForTimeout(120); await p.click("[data-den]"); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); await foto(p, "91-denetim"); await olc(p, "denetim"); await p.goBack(); await p.waitForTimeout(300); await p.goBack(); await p.waitForTimeout(100);
+    // “Dün şehirdeydik”: fuimus da olur; “Arkadaşım, hep soruyorsun”: seslenme sona da gelir
+    await p.evaluate(async () => (await import("./js/depo.js")).ayarla("klavye", true));
+    for (const [y, yaz, sonuc] of [["Herī in oppidō erāmus.", "heri in oppido fuimus", /Bu da olur/], ["Amīce, semper rogās.", "semper rogas amice", /Sıra serbest/], ["In īnsulā numquam fuī.", "in insula numquam eram", /fu/]]) {
+      const id = await p.evaluate(y => Object.values(DIL.G.K.c).find(c => c.y === y).id, y), iyi = !/numquam/.test(yaz);
+      await gitEkran(p, "ders", { tur: "serbest", id: null, no: 9, sorular: [{ t: "yaz", tur: "cumle", yon: "ty", c: id, og: [] }] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi,.dalt.kotu");
+      bekle((await p.$(".dalt.iyi") !== null) === iyi, `${yaz}: ${iyi ? "doğru sayılmalıydı" : "yanlış sayılmalıydı"}`); bekle(sonuc.test(await p.innerText(".dalt")), `${yaz} açıklaması: ${await p.innerText(".dalt")}`); await p.waitForTimeout(220); await foto(p, "92-" + yaz.replace(/ /g, "-")); await p.goBack(); await p.waitForTimeout(150);
+    }
+    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
+    await c.close();
+  },
   async "görünüm"() {
     for (const [en, boy, tema] of [[360, 640, "light"], [412, 915, "dark"], [800, 1280, "light"], [1280, 800, "dark"], [740, 360, "light"]]) {
       ad = `görünüm ${en}×${boy} ${tema}`; const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); const e = `g-${en}-`;
       await olc(p, "ilk açılış"); await doldur(p, 13); await p.waitForTimeout(150); await foto(p, e + "yol"); await olc(p, "yol");
       for (const s of ["tekrar", "okuma", "sozluk", "ben"]) { await p.click(`#sekme [data-s=${s}]`); await p.waitForTimeout(120); await foto(p, e + s); await olc(p, s); }
       await gitEkran(p, "ayarlar"); await p.waitForTimeout(120); await foto(p, e + "ayarlar"); await olc(p, "ayarlar"); await p.goBack(); await p.waitForTimeout(100);
-      for (const no of [1, 2, 5]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
+      for (const no of [1, 2, 5, 6, 8, 9]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
       await gitEkran(p, "metin", { id: "la05-m", no: 5 }); await p.waitForTimeout(120); await foto(p, e + "metin"); await olc(p, "metin"); await p.goBack(); await p.waitForTimeout(100);
       const gor = new Set(); await gitEkran(p, "ders", { tur: "ders", id: "la05-4", no: 5, tohum: "g" });
       await oturum(p, { her: async s => { const t = tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(80); await foto(p, e + "soru-" + t); await olc(p, "soru " + t); }, sonra: async s => { const t = "s-" + tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(230); await olc(p, "şerit " + tur(s)); } });

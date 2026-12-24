@@ -12,7 +12,10 @@ const ogrenilen = (K, biten) => {
   const D = K.sira.filter(x => biten[x]).map(x => K.d[x]);
   return { kelime: D.flatMap(d => d.yeni).map(x => K.k[x]), cumle: D.flatMap(d => d.c).map(x => K.c[x]), nokta: [...new Set(D.flatMap(d => d.n))], vurgu: D.flatMap(d => d.vurgu || []), soru: D.flatMap(d => d.soru || []) };
 };
-const zamanKur = (K, dersler) => { K.zaman = new Set(dersler.flatMap(d => K.d[d].n).map(n => K.n[n]).filter(n => n && n.zaman).map(n => n.zaman)); };
+const zamanKur = (K, dersler) => {
+  K.zaman = new Set(dersler.flatMap(d => K.d[d].n).map(n => K.n[n]).filter(n => n && n.zaman).map(n => `${n.sinif}.${n.zaman}`));
+  K.ogretilen = new Set(dersler.flatMap(d => K.d[d].yeni));
+};
 const uniteKelime = (K, no) => Object.values(K.k).filter(w => w.u <= no && !w.oz);
 
 function cumleSoru(K, c, tur, r, L, o, noktalar) {
@@ -26,7 +29,8 @@ function cumleSoru(K, c, tur, r, L, o, noktalar) {
 function noktaSoru(K, nid, ws, r, tur, sahis) {
   const n = K.n[nid], uy = A.noktaKelime(K, n, ws);
   if (!uy.length) return null;
-  const w = r.sec(uy), e = r.sec(A.noktaEtiket(K, n, sahis));
+  const w = r.sec(uy), e = r.sec(A.noktaEtiket(K, n, w, sahis));
+  if (tur === "tablo" && n.sinif === "zamir") tur = "yt";
   if (tur === "tablo") return A.cekim(K, n, w, r, sahis);
   if (tur === "yaz") return A.bicimYaz(K, n, w, e);
   return A.bicimSec(K, n, w, e, tur, r);

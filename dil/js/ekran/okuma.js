@@ -14,7 +14,7 @@ export function okumaEkrani(kap) {
   const K = G.K, L = K.acik.filter(u => u.metin), s = siradaki(), simdi = s ? s.u.no : 99;
   kap.innerHTML = `<div class="sayfa"><h1>Okuma</h1><p class="soluk">Öğrendiğin kelimelerle yazılmış kısa metinler. Bilmediğin kelimeye dokun.</p>
     <ul class="liste" style="margin-top:18px">${L.map(u => `<li><button type="button" data-m="${u.metin.id}" data-no="${u.no}"><span class="g"><span class="yb" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(u.metin.ad)}</span><small>${esc(u.metin.alt)}. ${u.no > simdi ? `${u.no}. ünitenin kelimeleriyle; sırası gelmedi ama açabilirsin.` : bitti(u.metin.id) ? "Okudun." : "Hazır."}</small></span>${ikon(bitti(u.metin.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>
-    <p class="soluk" style="margin-top:22px">Yeni ünitelerle yeni metinler gelir. Hedef, birinci bölümün sonunda Horatius'un bu yolu anlattığı satırları okuyabilmen.</p></div>`;
+    <p class="soluk" style="margin-top:22px">Yeni ünitelerle yeni metinler gelir. Hedef, Horatius'un bu yolu anlattığı şiiri kendin okuyabilmen.</p></div>`;
   $$("[data-m]", kap).forEach(b => b.onclick = () => git("metin", { id: b.dataset.m, no: +b.dataset.no }));
 }
 
@@ -25,7 +25,7 @@ export async function metinEkrani(kap, v) {
   const m = K.m[v.id], ses = sesVar(K.kod), bakilan = new Set();
   kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>${esc(m.alt)}</h1></div>
     <article class="okm"><h1 lang="${K.kod}">${esc(m.ad)}</h1><p class="gir">${m.giris}</p>
-    ${m.cumle.map((c, i) => `<div class="okc"><div class="c" lang="${K.kod}">${c.p.map((p, j) => `<button type="button" data-c="${i}" data-p="${j}">${esc(p[0])}</button>${esc(p[3])}`).join(" ")}<div class="tr" lang="tr" hidden>${esc(c.tr[0])}</div></div>${ses ? `<button type="button" class="hop sade" data-oku="${i}" aria-label="Cümleyi dinle">${ikon("ses")}</button>` : ""}</div>`).join("")}
+    ${m.cumle.map((c, i) => `<div class="okc"><div class="c" lang="${K.kod}">${c.p.map((p, j) => `<span class="nw"><button type="button" data-c="${i}" data-p="${j}">${esc(p[0])}</button>${esc(p[3])}</span>`).join(" ")}<div class="tr" lang="tr" hidden>${esc(c.tr[0])}</div></div>${ses ? `<button type="button" class="hop sade" data-oku="${i}" aria-label="Cümleyi dinle">${ikon("ses")}</button>` : ""}</div>`).join("")}
     <div class="sira" style="margin:22px 0 0"><button type="button" class="d" data-tr aria-pressed="false">Türkçesini göster</button><button type="button" class="d ana" data-soru style="flex:1">${m.soru.length} soruya geç</button></div></article>
     <div class="dalt" data-serit hidden style="position:sticky;bottom:0"><div></div></div>`;
   $("[data-geri]", kap).onclick = geri;

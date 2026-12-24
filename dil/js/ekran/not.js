@@ -5,6 +5,7 @@ import { dersBitti } from "../depo.js";
 import { uniteYukle } from "../kurs.js";
 import { sesVar, soyle, sus } from "../ses.js";
 import { geri, degistir } from "../yon.js";
+import { denetimAnlat } from "./denetim.js";
 import { adimHedef, taslariOturt } from "./yol.js";
 
 export async function notEkrani(kap, v) {
@@ -15,7 +16,8 @@ export async function notEkrani(kap, v) {
   kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>${roma(u.no)}. ünitenin notu</h1></div>
     <article class="nots"><h1>${esc(u.ad)}</h1>${d.not}
     ${ilk && siradaki() && siradaki().u === u ? `<button type="button" class="d ana genis" data-son style="margin-top:30px">${esc(ilk.tur === "ders" ? `Derse geç: ${ilk.ad}` : ilk.cta)}</button>` : ""}
-    <footer class="kayn">${k.perek ? `<p class="soluk">Perek'te bu konu: ${esc(k.perek)}</p>` : ""}${(k.cevik || []).map(c => `<a href="${esc(c.url || K.liste)}" target="_blank" rel="noopener">${ikon("dis")}Çevik, ${c.no}. video: ${esc(c.ad)}</a>`).join("")}</footer></article>`;
+    <footer class="kayn">${k.perek ? `<p class="soluk">Perek'te bu konu: ${esc(k.perek)}</p>` : ""}${k.familia ? `<p class="soluk">Familia Romana'da: ${esc(k.familia)}</p>` : ""}${(k.cevik || []).map(c => `<a href="${esc(c.url || K.liste)}" target="_blank" rel="noopener">${ikon("dis")}Çevik, ${c.no}. video: ${esc(c.ad)}</a>`).join("")}<button type="button" class="ln" data-den>${esc(K.ad)} nasıl denetleniyor?</button></footer></article>`;
+  $("[data-den]", kap).onclick = () => denetimAnlat(K);
   $("[data-geri]", kap).onclick = geri;
   const oku = () => { if (!bitti(id)) { dersBitti(id, 100); taslariOturt(id); } };
   const s = $("[data-son]", kap); if (s) s.onclick = () => { oku(); degistir(...adimHedef(ilk)); };

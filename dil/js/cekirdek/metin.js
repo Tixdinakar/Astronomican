@@ -26,7 +26,7 @@ export const kayma = (yazilan, beklenen, bilinen) =>
 /** Serbest sırada kural denetimi. yer[i]: beklenen i. kelimenin cevaptaki yeri. */
 export function siraUygun(yer, c, k) {
   const n = yer.length;
-  if (c) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (c[i] < c[j] && yer[i] > yer[j]) return false;
+  if (c) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (c[i] >= 0 && c[i] < c[j] && yer[i] > yer[j]) return false;      // -1: seslenme, yeri serbest
   for (const [t, a, b, d] of k || []) {
     if (t === "b" && yer[a + 1] !== yer[a] + 1) return false;
     if (t === "y" && Math.abs(yer[a] - yer[b]) !== 1) return false;
@@ -46,8 +46,17 @@ function yerlestir(bek, cev, uyar) {
   return dene(0) ? yer : null;
 }
 
-/** Hedef dilde yazılan ya da dizilen cümle. serbest: Latince ve Rusça gibi sırası serbest dil. bilinen: gerçek biçimler (sade). */
-export function denetleHedef(cevap, cumle, dil, { serbest = false, bilinen = null, yazili = false } = {}) {
+/** Hedef dilde yazılan ya da dizilen cümle. Türkçesi ayırt etmeyen biçimler de (ya: eram / fuī) doğrudur; baska o biçimi söyler. */
+export function denetleHedef(cevap, cumle, dil, o = {}) {
+  const r = tekDenetim(cevap, cumle, dil, o);
+  if (!r.dogru) for (const [i, b, e] of cumle.ya || []) {
+    const q = tekDenetim(cevap, { ...cumle, p: cumle.p.map((x, j) => j === i ? [b, x[1], e, x[3]] : x) }, dil, o);
+    if (q.dogru) return { ...q, baska: b };
+  }
+  return r;
+}
+/** serbest: Latince ve Rusça gibi sırası serbest dil. bilinen: gerçek biçimler (sade). */
+function tekDenetim(cevap, cumle, dil, { serbest = false, bilinen = null, yazili = false } = {}) {
   const bek = cumle.p.map(p => sade(p[0], dil));
   let cev = Array.isArray(cevap) ? cevap.map(x => sade(x, dil)) : kelimeler(cevap, dil);
   const kaymalar = [];

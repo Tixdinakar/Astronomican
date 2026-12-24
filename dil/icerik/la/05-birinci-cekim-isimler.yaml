@@ -1,6 +1,7 @@
 no: 5
 kaynak:
   perek: "Birinci Çekim İsimler"
+  familia: "9. bölümün sonundaki tablo; hâller 2, 3, 5 ve 7. bölümlerde"
   cevik:
     - {no: 4, ad: Birinci Çekim İsimler, url: "https://www.youtube.com/watch?v=TQ90qnMZAPA"}
     - {no: 5, ad: Genel Tekrar, url: "https://www.youtube.com/watch?v=YsEgpUEezJ4"}
@@ -77,7 +78,7 @@ dersler:
       - "Rēgīna et puella ambulant. = Kraliçe ve kız yürüyor. | Kraliçe ve kız yürüyorlar. | Kraliçeyle kız yürüyor. {rēgīna=nom.s; puella=nom.s}"
       - "Fēminae nōn saltant, sed labōrant. = Kadınlar dans etmiyor ama çalışıyor. | Kadınlar dans etmiyor, çalışıyor. | Kadınlar dans etmiyorlar ama çalışıyorlar. {fēminae=nom.p}"
       - "Agricola semper labōrat. = Çiftçi her zaman çalışıyor. | Çiftçi her zaman çalışır. | Çiftçi hep çalışıyor."
-      - "Heri agricolae labōrāvērunt. = Dün çiftçiler çalıştı. | Dün çiftçiler çalıştılar. | Çiftçiler dün çalıştı. | Çiftçiler dün çalıştılar. {agricolae=nom.p}"
+      - "Herī agricolae labōrāvērunt. = Dün çiftçiler çalıştı. | Dün çiftçiler çalıştılar. | Çiftçiler dün çalıştı. | Çiftçiler dün çalıştılar. {agricolae=nom.p}"
   - id: 2
     ad: "Kimi? Nesne"
     alt: "accusativus, -am ve -ās"

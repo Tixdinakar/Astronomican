@@ -8,12 +8,18 @@ UNLU = INCE + KALIN
 SERT = "fstkçşhp"
 SAHIS = ["1s", "2s", "3s", "1p", "2p", "3p"]
 ZAMIR = {"1s": "ben", "2s": "sen", "3s": "o", "1p": "biz", "2p": "siz", "3p": "onlar"}
-YUMUSAR_FIIL = {"et", "git", "tat", "güt", "dit"}
+# t'si yumuşayan fiiller. "etmek"le birleşenler tek tek yazılır: seyrediyor, ama öğretiyor, iletiyor, üretiyor (-t eki yumuşamaz)
+YUMUSAR_FIIL = {"et", "git", "tat", "güt", "dit", "seyret", "affet", "hisset", "kaybet", "reddet", "zannet", "hallet", "emret", "sabret",
+                "keşfet", "bahset", "kastet", "zikret", "küfret", "devret", "terk et", "fethet", "mahvet", "farzet", "hükmet", "kahret", "vadet", "naklet"}
 # İki heceli ama son ünsüzü yumuşamayan ya da hece düşen isimler: {kök: ünlüyle başlayan ekten önceki gövde}
 GOVDE = {"su": "suy", "oğul": "oğl", "şehir": "şehr", "burun": "burn", "ağız": "ağz", "boyun": "boyn", "beyin": "beyn",
          "nehir": "nehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "devlet": "devlet", "hayat": "hayat",
          "cumhuriyet": "cumhuriyet", "adalet": "adalet", "hak": "hakk", "at": "at", "ok": "ok", "et": "et", "ot": "ot",
          "yurt": "yurd", "dert": "derd", "kurt": "kurd", "gök": "göğ", "çok": "çoğ", "renk": "reng"}
+
+
+# Latince edat -> Türkçede hangi ek: in silvā ormanda, cum fīliā kızıyla, ad oppidum şehre, ex oppidō şehirden
+HAL_EDAT = {"in": "loc", "cum": "ile", "ad": "dat", "ex": "den", "sine": "siz"}
 
 
 def son_unlu(s):
@@ -54,7 +60,9 @@ def _yor(g, olumsuz):
     return g + dort(g) + "yor"
 
 
-def fiil(mastar, zaman, sahis, olumsuz=False):
+def fiil(mastar, zaman, sahis, olumsuz=False, duz=False):
+    if mastar == "sahip olmak" and not duz:
+        return sahip(zaman, sahis, olumsuz)
     on, g = bol(mastar)
     i = SAHIS.index(sahis)
     if zaman == "praes":
@@ -89,6 +97,45 @@ def fiil(mastar, zaman, sahis, olumsuz=False):
     else:
         raise ValueError(zaman)
     return on + b
+
+
+# sum, esse: şimdiki zamanda Türkçesi yalnız ektir. fuī "bulundum"dur, "oldum" (değişip olmak) değil.
+def siz(ad):
+    """kılıç -> kılıçsız, sen -> sensiz, su -> susuz"""
+    return ad + "s" + dort(ad) + "z"
+
+
+def olmak(zaman, sahis):
+    i = SAHIS.index(sahis)
+    if zaman == "praes":
+        return ["-im", "-sin", "-dir", "-iz", "-siniz", "-dirler"][i]
+    if zaman == "impf":
+        return ["idim", "idin", "idi", "idik", "idiniz", "idiler"][i]
+    return fiil("olmak" if zaman == "fut" else "bulunmak", zaman, sahis)
+
+
+def sahip(zaman, sahis, olumsuz=False):
+    """habeō: 'sahibim, sahiptim, sahip olacağım'. Cümlede çoğu zaman 'var' diye çevrilir."""
+    i = SAHIS.index(sahis)
+    if zaman == "praes":
+        return "sahip değil" + ["im", "sin", "", "iz", "siniz", "ler"][i] if olumsuz else ["sahibim", "sahipsin", "sahip", "sahibiz", "sahipsiniz", "sahipler"][i]
+    if zaman == "impf":
+        return ("sahip değildi" if olumsuz else "sahipti") + ["m", "n", "", "k", "niz", "ler"][i]
+    return fiil("sahip olmak", zaman, sahis, olumsuz, True)
+
+
+# şahıs zamirleri: nom gen dat acc, ile, -den
+ZAMIRLER = {
+    # genetivus ayraç içinde: meī sahiplik bildirmez, “benim atım” için meus denir
+    "ego": ["ben", "(benim)", "bana", "beni", "benimle", "benden"], "tū": ["sen", "(senin)", "sana", "seni", "seninle", "senden"],
+    "nōs": ["biz", "(bizim)", "bize", "bizi", "bizimle", "bizden"], "vōs": ["siz", "(sizin)", "size", "sizi", "sizinle", "sizden"],
+    "sē": [None, "(kendinin)", "kendine", "kendini", "kendiyle", "kendinden"],
+}
+
+
+def zamir(l):
+    z = ZAMIRLER[l]
+    return [*z[:4], f"{z[4]} / {z[5]}"]
 
 
 def isim(ad, hal, sayi="s", govde=None):
@@ -137,12 +184,20 @@ def _sina():
     assert fiil("savaşmak", "fut", "1p", True) == "savaşmayacağız" and fiil("övmek", "perf", "3p", True) == "övmediler"
     assert fiil("demek", "praes", "3s") == "diyor" and fiil("yemek", "fut", "3s") == "yiyecek"
     assert fiil("okumak", "praes", "1s") == "okuyorum" and fiil("beklemek", "praes", "1s") == "bekliyorum" and fiil("yürümek", "perf", "3s") == "yürüdü"
+    assert F("seyretmek", "praes")[2] == "seyrediyor" and F("seyretmek", "fut")[0] == "seyredeceğim" and F("seyretmek", "perf")[0] == "seyrettim"
+    assert F("öğretmek", "praes")[2] == "öğretiyor" and F("öğretmek", "fut")[0] == "öğreteceğim"
+    assert F("sahip olmak", "praes") == ["sahibim", "sahipsin", "sahip", "sahibiz", "sahipsiniz", "sahipler"] and F("sahip olmak", "impf")[3] == "sahiptik"
+    assert F("sahip olmak", "fut")[0] == "sahip olacağım" and F("sahip olmak", "perf")[2] == "sahip oldu" and fiil("sahip olmak", "praes", "1p", True) == "sahip değiliz"
+    assert [olmak(z, "1p") for z in ("praes", "impf", "fut", "perf", "plup", "futp")] == ["-iz", "idik", "olacağız", "bulunduk", "bulunmuştuk", "bulunmuş olacağız"]
+    assert F("gülmek", "perf")[2] == "güldü" and F("susmak", "impf")[0] == "susuyordum" and F("korkmak", "perf")[2] == "korktu" and F("cevap vermek", "fut")[0] == "cevap vereceğim"
     I = lambda a, s="s": [isim(a, h, s) for h in ("nom", "gen", "dat", "acc", "abl")]
     assert I("kız") == ["kız", "kızın", "kıza", "kızı", "kızla / kızdan"]
     assert I("kraliçe") == ["kraliçe", "kraliçenin", "kraliçeye", "kraliçeyi", "kraliçeyle / kraliçeden"]
     assert I("mızrak") == ["mızrak", "mızrağın", "mızrağa", "mızrağı", "mızrakla / mızraktan"]
     assert I("ok") == ["ok", "okun", "oka", "oku", "okla / oktan"] and I("mektup")[3] == "mektubu"
     assert I("su") == ["su", "suyun", "suya", "suyu", "suyla / sudan"]
+    assert I("şehir") == ["şehir", "şehrin", "şehre", "şehri", "şehirle / şehirden"] and I("şehir", "p")[3] == "şehirleri"
+    assert I("oğul")[:4] == ["oğul", "oğlun", "oğla", "oğlu"] and I("oğul", "p")[2] == "oğullara" and I("kılıç")[3] == "kılıcı" and I("at")[1] == "atın" and I("bıçak")[2] == "bıçağa"
     assert I("orman", "p") == ["ormanlar", "ormanların", "ormanlara", "ormanları", "ormanlarla / ormanlardan"]
 
 
