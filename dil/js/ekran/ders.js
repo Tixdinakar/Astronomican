@@ -54,7 +54,7 @@ export async function dersEkrani(kap, v) {
     cubuk.style.width = Math.min(100, 100 * O.tamam / O.toplam) + "%";
     sus(); const q = O.kuyruk[O.i]; if (!q) return bitir();
     globalThis.DIL.soru = q.s;
-    const s = q.s, C = { K, s, govde, sinav, sesli, bilinen, sahip, bakilan: new Set(), hazir: a => { const b = $("[data-is]", ic); if (b) b.disabled = !a; }, cevapla: r => sonuclandir(q, r, C) };
+    const s = q.s, C = { K, s, govde, sinav, sesli, bilinen, sahip, bakilan: new Set(), hazir: a => { const b = $("[data-is]", ic); if (b) b.disabled = !a; }, bas: () => { const b = $("[data-is]", ic); if (b && !b.disabled && !O.cevaplandi) b.click(); }, cevapla: r => sonuclandir(q, r, C) };
     govde.innerHTML = ""; govde.parentElement.scrollTop = 0; O.cevaplandi = false;
     etkin = TUR[s.t](C);
     if (s.t === "tanit") kontrolDugmesi("Devam", true, () => { O.i++; goster(); });
@@ -205,8 +205,9 @@ const TUR = {
   yaz(C) {
     const { K, s, govde } = C, c = s.c && K.c[s.c], w = s.k && K.k[s.k], L = DILLER[K.kod].tuslar, cumle = s.tur === "cumle";
     govde.innerHTML = `<p class="yon">${K.ad} yaz</p><div class="metin">${esc(cumle ? c.tr[0] : s.soru)}</div>${s.tur === "bicim" ? `<p class="altn">${yb(gorunen(w), K.kod)}</p>` : ""}
-      <input class="giris yb" id="cevap" lang="${K.kod}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Cevabın">${L.length ? `<div class="tus">${L.map(t => `<button type="button" tabindex="-1">${t}</button>`).join("")}</div>` : ""}<div class="itici"></div>`;
+      <form><input class="giris yb" id="cevap" lang="${K.kod}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Cevabın"></form>${L.length ? `<div class="tus">${L.map(t => `<button type="button" tabindex="-1">${t}</button>`).join("")}</div>` : ""}<div class="itici"></div>`;
     const g = $("#cevap", govde); g.oninput = () => C.hazir(g.value.trim().length > 0);
+    $("form", govde).onsubmit = e => { e.preventDefault(); C.bas(); };                 // telefon klavyesinin "bitti" tuşu
     $$(".tus button", govde).forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { const [a, z] = [g.selectionStart, g.selectionEnd]; g.setRangeText(b.textContent, a, z, "end"); g.oninput(); }; });
     return {
       odak: () => setTimeout(() => g.isConnected && g.focus({ preventScroll: true }), 60),

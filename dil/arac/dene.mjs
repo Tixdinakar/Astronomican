@@ -65,11 +65,14 @@ async function cevapla(p, s, dogru, sinav, sonra) {
   } else if (s.t === "yaz") {
     const c = s.cevap || await p.evaluate(s => DIL.G.K.c[s.c].y, s);
     await p.fill("#cevap", dogru ? c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : "xyz");
+    if (!sinav) {                                     // klavyenin "bitti" tuşu yalnız cevabı denetler, sonuç şeridini atlamaz
+      await p.press("#cevap", "Enter"); await p.waitForTimeout(80); bekle(await p.$(".dalt.iyi,.dalt.kotu"), "bitti tuşu cevabı göndermedi ya da şeridi atladı");
+    }
   } else if (s.t === "cekim") {
     const D = await p.evaluate(async s => { const { bicim, duz } = await import("./js/cekirdek/alistirma.js"); return s.bos.map(e => duz(bicim(DIL.G.K, DIL.G.K.k[s.k], e))); }, s), kul = new Set();
     for (const [n, d] of (dogru ? D : [...D].reverse()).entries()) { const i = s.tas.findIndex((x, i) => !kul.has(i) && x === d); kul.add(i); await bas(`[data-e="${s.bos[n]}"]`); await bas(`.taslar .tk[data-i="${i}"]`); }
   }
-  if (sinav || ["diz", "yaz", "cekim"].includes(s.t)) await bas("[data-is]");
+  if (sinav || ["diz", "cekim"].includes(s.t)) await bas("[data-is]");
   if (sinav) return;
   await p.waitForSelector(".dalt.iyi,.dalt.kotu");
   const iyi = await p.$(".dalt.iyi") !== null;
