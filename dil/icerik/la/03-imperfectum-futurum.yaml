@@ -1,0 +1,83 @@
+no: 3
+kaynak:
+  perek: "Birinci Çekim Fiiller: Imperfectum ve Futurum Simplex"
+  cevik: [{no: 2, ad: Birinci Çekim Fiiller 1}, {no: 3, ad: Birinci Çekim Fiiller 2}]
+
+noktalar:
+  - {id: f1-impf, ad: "Birinci çekim, imperfectum", tur: fiil, sinif: "1", zaman: impf}
+  - {id: f1-fut, ad: "Birinci çekim, futurum", tur: fiil, sinif: "1", zaman: fut}
+
+not: |
+  Yeni bir çekim ezberlemiyorsun. Gövde aynı, şahıs ekleri aynı; araya yalnız bir **zaman eki** giriyor. Türkçedeki sıra da böyle: çağır·ıyor·**du**·k, *vocā[bā]mus*.
+
+  ## Imperfectum: -bā-
+
+  Geçmişte süren ya da tekrarlanan iş: “çağırıyordum”, “çağırırdım”.
+
+  {{fiil vocō impf}}
+
+  Burada “ben” eki *-ō* değil **-m**.
+
+  ## Futurum: -bi-
+
+  Gelecek zaman: “çağıracağım”.
+
+  {{fiil vocō fut}}
+
+  Ünlüye dikkat: ben **-bō**, onlar **-bunt**, ortadaki dördü **-bi-**.
+
+  ! Bir tek harf zamanı değiştirir: *vocā[ba]t* “çağırıyordu”, *vocā[bi]t* “çağıracak”.
+
+  ## Zaman zarfları
+
+  *heri* dün, *hodiē* bugün, *crās* yarın. Cümlenin zamanını ekten önce ele verirler, önce onlara bak.
+
+kelimeler:
+  - {k: "laudō, laudāre, laudāvī, laudātum", a: [övmek], iz: "cum laude (övgüyle mezun olmak)"}
+  - {k: heri, t: z, a: [dün], iz: "İt. ieri"}
+  - {k: saepe, t: z, a: [sık sık]}
+  - {k: "rogō, rogāre, rogāvī, rogātum", a: [sormak], iz: "İng. interrogate"}
+  - {k: crās, t: z, a: [yarın], iz: "İng. procrastinate (yarına bırakmak)"}
+  - {k: "portō, portāre, portāvī, portātum", a: [taşımak], iz: "portatif, İng. transport"}
+  - {k: hodiē, t: z, a: [bugün], iz: "İt. oggi"}
+
+dersler:
+  - id: 1
+    ad: "Çağırıyordum"
+    alt: "imperfectum, -bā-"
+    yeni: [laudo, heri, saepe]
+    noktalar: [f1-impf]
+    cumleler:
+      - "Cantābam. = Şarkı söylüyordum. | Şarkı söylerdim."
+      - "Heri labōrābās. = Dün çalışıyordun."
+      - "Saepe cantābant. = Sık sık şarkı söylüyorlardı. | Sık sık şarkı söylerlerdi."
+      - "Heri nōn labōrābāmus. = Dün çalışmıyorduk."
+      - "Nōn pugnābat, sed saltābat. = Savaşmıyordu ama dans ediyordu. | Savaşmıyordu, dans ediyordu."
+      - "Semper laudābātis. = Her zaman övüyordunuz. | Her zaman överdiniz. | Hep övüyordunuz."
+      - "Saepe ambulābam et cantābam. = Sık sık yürüyordum ve şarkı söylüyordum. | Sık sık yürüyor ve şarkı söylüyordum."
+  - id: 2
+    ad: "Çağıracağım"
+    alt: "futurum, -bi-"
+    yeni: [rogo, cras]
+    noktalar: [f1-fut]
+    cumleler:
+      - "Crās cantābō. = Yarın şarkı söyleyeceğim."
+      - "Rogābunt. = Soracaklar."
+      - "Crās nōn labōrābimus. = Yarın çalışmayacağız."
+      - "Crās pugnābitis. = Yarın savaşacaksınız."
+      - "Nōn vocābō, sed rogābō. = Çağırmayacağım ama soracağım. | Çağırmayacağım, soracağım."
+      - "Semper laudābis. = Her zaman öveceksin. | Hep öveceksin."
+      - "Crās saltābit. = Yarın dans edecek."
+  - id: 3
+    ad: "Dün, bugün, yarın"
+    alt: "üç zaman yan yana"
+    yeni: [porto, hodie]
+    noktalar: [f1-praes, f1-impf, f1-fut]
+    cumleler:
+      - "Hodiē portō. = Bugün taşıyorum."
+      - "Heri portābam, hodiē nōn portō. = Dün taşıyordum, bugün taşımıyorum."
+      - "Heri labōrābat, crās ambulābit. = Dün çalışıyordu, yarın yürüyecek."
+      - "Hodiē rogās, crās laudābis. = Bugün soruyorsun, yarın öveceksin."
+      - "Nunc nōn cantant, sed crās cantābunt. = Şimdi şarkı söylemiyorlar ama yarın şarkı söyleyecekler. | Şimdi şarkı söylemiyorlar ama yarın söyleyecekler."
+      - "Saepe rogābātis, nunc nōn rogātis. = Sık sık soruyordunuz, şimdi sormuyorsunuz."
+      - "Heri pugnābāmus, hodiē saltāmus. = Dün savaşıyorduk, bugün dans ediyoruz."

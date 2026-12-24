@@ -1,0 +1,152 @@
+no: 5
+kaynak:
+  perek: "Birinci Çekim İsimler"
+  cevik:
+    - {no: 4, ad: Birinci Çekim İsimler, url: "https://www.youtube.com/watch?v=TQ90qnMZAPA"}
+    - {no: 5, ad: Genel Tekrar, url: "https://www.youtube.com/watch?v=YsEgpUEezJ4"}
+
+noktalar:
+  - {id: i1-nom, ad: "Birinci çekim isim, nominativus", tur: isim, sinif: "1", hal: [nom]}
+  - {id: i1-acc, ad: "Birinci çekim isim, accusativus", tur: isim, sinif: "1", hal: [acc]}
+  - {id: i1-gendat, ad: "Birinci çekim isim, genetivus ve dativus", tur: isim, sinif: "1", hal: [gen, dat]}
+  - {id: i1-abl, ad: "Birinci çekim isim, ablativus", tur: isim, sinif: "1", hal: [abl]}
+
+not: |
+  Türkçede “kız kraliçeyi seviyor” ile “kızı kraliçe seviyor” farklı şeyler söyler; farkı kelimenin yeri değil **-i** eki yapar. Latince de tam böyle: ismin görevini sonundaki ek söyler, sıra serbesttir.
+
+  > Puella rēgīnam amat. = Kız kraliçeyi seviyor.
+  > Rēgīnam puella amat. = Kız kraliçeyi seviyor.
+  > Puellam rēgīna amat. = Kraliçe kızı seviyor.
+
+  ## Hâller
+
+  Genetivus tekili **-ae** olan isimler birinci çekimdir; yalın hâlleri -a ile biter.
+
+  {{isim puella}}
+
+  - **Nominativus** özne: *puella cantat*
+  - **Accusativus** nesne, Türkçedeki -i: *puellam vocat*
+  - **Genetivus** “kimin”, Türkçedeki -in: *fīlia rēgīnae*, kraliçenin kızı
+  - **Dativus** “kime”, Türkçedeki -e: *puellae nārrat*, kıza anlatıyor
+  - **Ablativus** “neyle, nereden, nerede”: *hastā pugnat*, mızrakla savaşıyor
+
+  ## Aynı yazılan ekler
+
+  *puellae* dört şey olabilir: kızın, kıza, kızlar, ey kızlar. Cümleden çıkarırsın: fiil *cantant* ise özne çoğuldur, yani “kızlar”.
+
+  ! *puella* ile *puellā* yalnız uzunlukla ayrılır: ilki “kız”, ikincisi “kızla”. Çizgisiz metinde bunu da cümle söyler.
+
+  ## in ve cum
+
+  Bu iki edat ablativus ister: *in silvā* ormanda, *cum fīliā* kızıyla.
+
+  ## Cinsiyet
+
+  Birinci çekim isimlerin çoğu dişildir. *agricola* (çiftçi) gibi erkek mesleği bildiren birkaçı erildir ama aynı çekilir.
+
+kelimeler:
+  - {k: "puella, puellae", c: f, a: [kız]}
+  - {k: "rēgīna, rēgīnae", c: f, a: [kraliçe], iz: "İt. regina"}
+  - {k: "fēmina, fēminae", c: f, a: [kadın], iz: "feminen, İt. femmina"}
+  - {k: "agricola, agricolae", c: m, a: [çiftçi], iz: "İng. agriculture"}
+  - {k: "amō, amāre, amāvī, amātum", a: [sevmek], iz: "amatör, İt. amare"}
+  - {k: "hasta, hastae", c: f, a: [mızrak], iz: "İt. asta"}
+  - {k: "sagitta, sagittae", c: f, a: [ok], iz: "anatomide sutura sagittalis ve sagittal düzlem"}
+  - {k: "fīlia, fīliae", c: f, a: ["kız (evlat)"], ty: kız, iz: "İt. figlia", not: "“kızlara, kızlarla” için fīliābus da kullanılır"}
+  - {k: "epistula, epistulae", c: f, a: [mektup], iz: "İng. epistle"}
+  - {k: "fābula, fābulae", c: f, a: [hikâye], iz: "fabl, İt. favola"}
+  - {k: "nārrō, nārrāre, nārrāvī, nārrātum", a: [anlatmak], iz: "İng. narrate"}
+  - {k: "silva, silvae", c: f, a: [orman], iz: "Transilvanya (ormanın ötesi)"}
+  - {k: "via, viae", c: f, a: [yol], iz: "Via Appia"}
+  - {k: in, t: e, a: ["-de, içinde"], y: abl, not: "ablativus ile"}
+  - {k: cum, t: e, a: [ile], y: abl, not: "ablativus ile"}
+  - {k: "habitō, habitāre, habitāvī, habitātum", a: [yaşamak], iz: "habitat, İt. abitare"}
+  - {k: "parō, parāre, parāvī, parātum", a: [hazırlamak], iz: "İng. prepare"}
+  - {k: "Camilla, Camillae", c: f, a: [Camilla], ozel: true}
+  - {k: "Diāna, Diānae", c: f, a: [Diana], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Kim? Özne"
+    alt: "nominativus, -a ve -ae"
+    yeni: [puella, regina, femina, agricola]
+    noktalar: [i1-nom]
+    cumleler:
+      - "Puella cantat. = Kız şarkı söylüyor."
+      - "Puellae cantant. = Kızlar şarkı söylüyor. | Kızlar şarkı söylüyorlar. {puellae=nom.p}"
+      - "Rēgīna et puella ambulant. = Kraliçe ve kız yürüyor. | Kraliçe ve kız yürüyorlar. | Kraliçeyle kız yürüyor. {rēgīna=nom.s; puella=nom.s}"
+      - "Fēminae nōn saltant, sed labōrant. = Kadınlar dans etmiyor ama çalışıyor. | Kadınlar dans etmiyor, çalışıyor. | Kadınlar dans etmiyorlar ama çalışıyorlar. {fēminae=nom.p}"
+      - "Agricola semper labōrat. = Çiftçi her zaman çalışıyor. | Çiftçi her zaman çalışır. | Çiftçi hep çalışıyor."
+      - "Heri agricolae labōrāvērunt. = Dün çiftçiler çalıştı. | Dün çiftçiler çalıştılar. | Çiftçiler dün çalıştı. | Çiftçiler dün çalıştılar. {agricolae=nom.p}"
+  - id: 2
+    ad: "Kimi? Nesne"
+    alt: "accusativus, -am ve -ās"
+    yeni: [amo, hasta, sagitta]
+    noktalar: [i1-acc]
+    cumleler:
+      - "Rēgīna puellam vocat. = Kraliçe kızı çağırıyor."
+      - "Puella rēgīnam amat. = Kız kraliçeyi seviyor."
+      - "Rēgīna fēminās laudāvit. = Kraliçe kadınları övdü."
+      - "Fēmina hastam portat. = Kadın mızrağı taşıyor. | Kadın mızrak taşıyor. | Kadın bir mızrak taşıyor."
+      - "Agricolam nōn vocāvistis. = Çiftçiyi çağırmadınız."
+      - "Puellae sagittās portābant. = Kızlar okları taşıyordu. | Kızlar okları taşıyorlardı. | Kızlar ok taşıyordu. {puellae=nom.p}"
+      - "Sagitta volat et puellam vulnerat. = Ok uçuyor ve kızı yaralıyor."
+  - id: 3
+    ad: "Kimin? Kime?"
+    alt: "genetivus ve dativus"
+    yeni: [filia, epistula, fabula, narro]
+    noktalar: [i1-gendat]
+    cumleler:
+      - "Fīlia rēgīnae cantat. = Kraliçenin kızı şarkı söylüyor. {rēgīnae=gen.s}"
+      - "Fēmina fīliam agricolae laudat. = Kadın çiftçinin kızını övüyor. {agricolae=gen.s}"
+      - "Epistulam fēminae laudāmus. = Kadının mektubunu övüyoruz. {fēminae=gen.s}"
+      - "Rēgīna puellae fābulam nārrat. = Kraliçe kıza hikâye anlatıyor. | Kraliçe kıza bir hikâye anlatıyor. | Kraliçe kıza hikâyeyi anlatıyor. {puellae=dat.s}"
+      - "Fābulās puellīs nārrābō. = Kızlara hikâyeler anlatacağım. | Hikâyeleri kızlara anlatacağım. {puellīs=dat.p}"
+      - "Fīliae agricolārum labōrant. = Çiftçilerin kızları çalışıyor. | Çiftçilerin kızları çalışıyorlar. {fīliae=nom.p}"
+  - id: 4
+    ad: "Neyle? Nerede?"
+    alt: "ablativus, in ve cum"
+    yeni: [silva, via, in, cum]
+    noktalar: [i1-abl]
+    cumleler:
+      - "Rēgīna hastā pugnat. = Kraliçe mızrakla savaşıyor."
+      - "Puella in silvā ambulat. = Kız ormanda yürüyor."
+      - "Fēmina cum fīliā cantat. = Kadın kızıyla şarkı söylüyor. | Kadın kızı ile şarkı söylüyor."
+      - "Agricolae in viā ambulant. = Çiftçiler yolda yürüyor. | Çiftçiler yolda yürüyorlar. {agricolae=nom.p}"
+      - "Puellae sagittīs pugnābunt. = Kızlar oklarla savaşacak. | Kızlar oklarla savaşacaklar. {puellae=nom.p; sagittīs=abl.p}"
+      - "Cum puellīs saltāmus. = Kızlarla dans ediyoruz."
+      - "Fēminae cum agricolā in viā cantābant. = Kadınlar çiftçiyle yolda şarkı söylüyordu. | Kadınlar çiftçiyle yolda şarkı söylüyorlardı. | Kadınlar yolda çiftçiyle şarkı söylüyordu. {fēminae=nom.p}"
+  - id: 5
+    ad: "Bütün hâller"
+    alt: "okumadan önce son tekrar"
+    yeni: [habito, paro]
+    noktalar: [i1-nom, i1-acc, i1-gendat, i1-abl]
+    cumleler:
+      - "Rēgīna in silvā nōn habitat. = Kraliçe ormanda yaşamıyor."
+      - "Agricola fīliae hastam parat. = Çiftçi kızına mızrak hazırlıyor. | Çiftçi kızına bir mızrak hazırlıyor. | Çiftçi kızına mızrağı hazırlıyor. {fīliae=dat.s}"
+      - "Fēmina sagittās parāvit. = Kadın okları hazırladı. | Kadın ok hazırladı."
+      - "Puellae in silvā habitant. = Kızlar ormanda yaşıyor. | Kızlar ormanda yaşıyorlar. {puellae=nom.p}"
+      - "Puella epistulam rēgīnae amat. = Kız kraliçenin mektubunu seviyor. {rēgīnae=gen.s}"
+      - "Agricola cum fīliā in silvā labōrat. = Çiftçi kızıyla ormanda çalışıyor."
+
+metin:
+  ad: Camilla
+  alt: "Ormanda büyüyen savaşçı kız"
+  giris: >-
+    Camilla, Vergilius'un Aeneis'inde Volsk savaşçılarının başındaki kızdır. Volsklar Via Appia'nın geçtiği topraklarda yaşardı.
+    Babası Metabus şehrinden sürülür, bebeğini bir mızrağa bağlayıp nehrin karşısına fırlatır ve tanrıça Diana'ya adar.
+  cumleler:
+    - "Camilla in silvā habitat. = Camilla ormanda yaşıyor. {Camilla=nom.s}"
+    - "Diāna Camillam amat. = Diana Camilla'yı seviyor. {Diāna=nom.s}"
+    - "Puella hastam et sagittās portat. = Kız mızrak ve oklar taşıyor."
+    - "Nōn saltat, nōn cantat: semper pugnat. = Dans etmiyor, şarkı söylemiyor: hep savaşıyor."
+    - "Fēminae Camillam spectant et laudant. = Kadınlar Camilla'yı seyrediyor ve övüyor. {fēminae=nom.p}"
+    - "Sagittae volant; Camilla superat. = Oklar uçuyor; Camilla yeniyor. {sagittae=nom.p; Camilla=nom.s}"
+    - "Mox hasta puellam vulnerat. = Az sonra bir mızrak kızı yaralıyor."
+    - "Nunc Diāna sagittam parat. = Şimdi Diana bir ok hazırlıyor. {Diāna=nom.s}"
+  sorular:
+    - {s: "Camilla nerede yaşıyor?", d: Ormanda, y: [Yolda, "Kraliçenin yanında", "Bir çiftlikte", "Şehirde"]}
+    - {s: "Kadınlar ne yapıyor?", d: "Camilla'yı seyredip övüyorlar", y: ["Camilla'yla dans ediyorlar", "Camilla'ya ok taşıyorlar", "Camilla'dan kaçıyorlar", "Camilla'yı ormana çağırıyorlar"]}
+    - {s: "Camilla'yı ne yaralıyor?", d: "Bir mızrak", y: ["Bir ok", "Diana", "Bir çiftçi", "Kendi okları"]}
+  son: >-
+    Aeneis'te hikâye şöyle biter: Camilla'yı uzaktan mızrakla vuran Arruns'u, Diana'nın gönderdiği peri Opis okla öldürür (Aeneis 11).

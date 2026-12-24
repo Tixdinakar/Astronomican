@@ -11,6 +11,7 @@ Buğra 23 Ara 2026'da üçünü tek elden yürütmemi istedi. O gün üçü yere
 | **3D atlas** | `Tixdinakar/Astronomican` | tixdinakar.github.io/Astronomican (GitHub Pages açılınca) ve özel artifact | model, yapı ve nokta adları, konu görünümleri, model üstünde soru |
 | **Yardımcı** | `Tixdinakar/Astronomican-` | MedLock'un içinde; deneme sayfası özel artifact | hazır anlatımlar (şifreli), anlatımı kuran çekirdek (`cekirdek.js`), konuşan katman (`konus.js`) |
 
+- **Misafir klasör: `dil/`** (24 Ara). Buğra'nın dil öğrenme uygulaması; üçünden bağımsızdır, buraya yalnız geçici konuldu, kendi deposu açılınca klasör olduğu gibi taşınır. Kuralları `dil/CLAUDE.md`'de. Kimse kimsenin koduna ve kaydına dokunmaz; tek ortak şey adres (önbellek ve tarayıcı deposu, aşağıda).
 - MedLock evdir. Kayıt, takip ve karar MedLock'ta; atlas ve yardımcı ona parça verir. İkisi de MedLock olmadan kendi başına açılabilir.
 - **Lisans:** atlasın modeli CC BY-SA 4.0. Şifrelenemez, MedLock'un şifreli deposuna konmaz; ayrı ve açık durur. Ders içeriği (slayt, soru, anlatım) tersine hiçbir açık depoya şifresiz girmez.
 - Yardımcı soru üretmez, cevap anahtarına, slayta ve nota dokunmaz. Sınav ve zamana karşı modunda test bitene kadar görünmez.
@@ -62,7 +63,7 @@ Yalnız cihazda kalanlar: atlasın görünümü ve test ayarı (`an3d.v1`, `an3d
 
 ## Önbellek
 
-Bir adresteki siteler önbelleği de paylaşır. MedLock yalnız `ml-`, atlas yalnız `atlas-` ile başlayanlara dokunur; kimse "hepsini sil" demez. Atlasın kabuk dosyaları `?s=<özet>`, paketleri `?h=<özet>` ile çağrılır (`kaynak/uyum.py damga` yazar); `?v=` MedLock'undur. Atlas dosyası MedLock sayfasından `fetch` ile alınmaz.
+Bir adresteki siteler önbelleği de paylaşır. MedLock yalnız `ml-`, atlas yalnız `atlas-`, dil uygulaması yalnız `dil-` ile başlayanlara dokunur (dilin kaydı IndexedDB `dil` ve `dil.` anahtarlarında); kimse "hepsini sil" demez. Atlasın kabuk dosyaları `?s=<özet>`, paketleri `?h=<özet>` ile çağrılır (`kaynak/uyum.py damga` yazar); `?v=` MedLock'undur. Atlas dosyası MedLock sayfasından `fetch` ile alınmaz. Atlasın işçisi `dil/` klasörüne karışmaz: karışsaydı dilin sayfası atlasın çevrimdışı ana sayfasının üstüne yazılırdı.
 
 ## Görünüm
 

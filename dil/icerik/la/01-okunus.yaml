@@ -1,0 +1,93 @@
+no: 1
+kaynak:
+  perek: "Lâtin alfabesi, uzun ve kısa sesliler, çiftsesliler"
+  cevik: [{no: 1, ad: Genel Dilbilgisi Kuralları, url: "https://www.youtube.com/watch?v=AbIjlHXzOcg"}]
+
+noktalar:
+  - {id: okunus-unsuz, ad: "C, G, V, I, QU, S okunuşu"}
+  - {id: okunus-unlu, ad: "Uzun ünlüler ve çift sesliler"}
+  - {id: vurgu, ad: "Vurgunun yeri", tur: vurgu}
+
+not: |
+  Latince yazıldığı gibi okunur. Aşağıdaki birkaç kural bütün kelimelerde geçerli, istisna aramana gerek yok.
+
+  Bu kurs **klasik okunuşu** kullanır: Cicero'nun, Caesar'ın konuştuğu Latince. Perek ünsüz V'yi Türkçedeki v gibi okutur; klasik okunuşta w'dir. Konuşmak istediğin için burada baştan w ile alışıyorsun.
+
+  ## Türkçeden farklı okunanlar
+
+  | Harf | Okunuşu | Örnek |
+  | C | her zaman k | *Cicerō*: kikeroo |
+  | G | her zaman gaz'daki g | *gēns*: geens |
+  | V | w (dudaklar yuvarlak) | *vīnum*: wiinum |
+  | I, ünlüden önce | y | *Iūlius*: yuulius |
+  | QU | kw | *aqua*: akwa |
+  | S | her zaman s, z değil | *rosa*: rosa |
+  | X | ks | *rēx*: reeks |
+
+  C'nin k olduğunu Türkçe de hatırlıyor: *Caesar* bize “kayser” diye geçti, Kayseri'nin eski adı da *Caesarēa*.
+
+  ## Uzun ünlüler
+
+  Üstü çizgili ünlü (ā ē ī ō ū) yaklaşık iki kat uzun okunur. Uzunluk anlamı değiştirebilir: *liber* “kitap”, *līber* “özgür”. İleride hâl eklerinde de iş görecek.
+
+  Uygulama çizgileri hep gösterir. Yazarken koymazsan cevabın yine doğru sayılır.
+
+  ## Çift sesliler
+
+  Yan yana iki ünlü tek hecede okunur: **ae** ay, **oe** oy, **au** aw.
+
+  > Caesar = kaysar
+  > poena = poyna
+  > aurum = awrum
+
+  ## Vurgu
+
+  Sondan ikinci heceye bak.
+
+  - Uzunsa vurgu ondadır: a·**mī**·cus. Ünsüzle kapanan hece de uzun sayılır: pu·**el**·la.
+  - Kısaysa vurgu bir hece geriye gider: **do**·mi·nus.
+  - İki heceli kelimede vurgu hep ilk hecededir: **has**·ta.
+
+dersler:
+  - id: 1
+    ad: "C, G, V, I"
+    alt: "Türkçeden farklı okunan ünsüzler"
+    sorular:
+      - {n: okunus-unsuz, s: "*vocō* klasik okunuşta nasıl okunur?", d: wokoo, y: [vokoo, woçoo, voçoo, wosoo], a: "V ünsüzü w, C her zaman k."}
+      - {n: okunus-unsuz, s: "*Cicerō* nasıl okunur?", d: kikeroo, y: [çiçeroo, siseroo, çikeroo, kiçeroo], a: "C, e ve i'den önce de k'dir."}
+      - {n: okunus-unsuz, s: "*Iūlius* hangi sesle başlar?", d: y, y: [c, j, i, g], a: "Kelime başında ünlüden önceki I bir ünsüzdür: yuulius. Eski yazıda J harfi yoktu."}
+      - {n: okunus-unsuz, s: "*aqua* nasıl okunur?", d: akwa, y: [akua, akva, aka, ağua], a: "QU tek ünsüz gibi, kw diye okunur; kelime iki hecelidir."}
+      - {n: okunus-unsuz, s: "*gēns* kelimesindeki G hangisine benzer?", d: "gaz'daki g", y: ["cam'daki c", "jant'taki j", "dağ'daki ğ", "kar'daki k"], a: "G, e ve i'den önce de yumuşamaz: geens."}
+      - {n: okunus-unsuz, s: "*rosa* kelimesindeki S nasıl okunur?", d: s, y: [z, ş, ç, ts], a: "S iki ünlü arasında da s kalır: rosa."}
+      - {n: okunus-unsuz, s: "*vīcī* (yendim) nasıl okunur?", d: wiikii, y: [viiçii, wiiçii, viikii, wiisii], a: "V w, C k: Caesar'ın sözü *vēnī, vīdī, vīcī* de “weenii, wiidii, wiikii”dir."}
+      - {n: okunus-unsuz, s: "Hangi kelimede y sesi vardır?", d: iam, y: [silva, ita, līber, dīcit], a: "*iam*: yam. Ünlüden önce ve kelime başında olan I ünsüzdür; ötekilerde I ünlü."}
+  - id: 2
+    ad: "Uzun ünlüler ve çift sesliler"
+    alt: "ā ile a, ae ile ay"
+    sorular:
+      - {n: okunus-unlu, s: "*rēgīna* kelimesinde kaç uzun ünlü var?", d: "2", y: ["0", "1", "3", "4"], a: "Çizgili olanlar uzundur: ē ve ī. Sondaki a kısa."}
+      - {n: okunus-unlu, s: "*Caesar* nasıl okunur?", d: kaysar, y: [sezar, çezar, kesar, saysar], a: "C k, AE ay: kaysar. Türkçedeki “kayser” de buradan gelir."}
+      - {n: okunus-unlu, s: "*poena* (ceza) nasıl okunur?", d: poyna, y: [pena, pöna, payna, piyena], a: "OE tek hecede oy diye okunur."}
+      - {n: okunus-unlu, s: "*aurum* (altın) kaç hecelidir?", d: "2", y: ["1", "3", "4", "5"], a: "AU tek hece sayılır: aw·rum."}
+      - {n: okunus-unlu, s: "*liber* “kitap”, *līber* “özgür” demek. İkisini ne ayırır?", d: "İlk ünlünün uzunluğu", y: ["Vurgunun yeri", "Son ünsüzün okunuşu", "Hece sayısı", "B'nin okunuşu"], a: "İkisinde de vurgu ilk hecede; fark i'nin süresinde."}
+      - {n: okunus-unlu, s: "Üstü çizgili ünlü nasıl okunur?", d: "Yaklaşık iki kat uzun", y: ["Daha yüksek sesle", "Burundan", "Vurgulu", "Çok kısa"], a: "Çizgi yalnız süreyi gösterir. Vurgu ayrı bir kuraldır."}
+      - {n: okunus-unlu, s: "Hangi kelimenin bütün ünlüleri kısadır?", d: hasta, y: [fēmina, rēgīna, cantō, fābula], a: "*hasta*da çizgili ünlü yok."}
+  - id: 3
+    ad: "Vurgu nerede?"
+    alt: "Sondan ikinci hece kuralı"
+    vurgular:
+      - {k: puella, a: kız}
+      - {k: dominus, a: efendi}
+      - {k: rēgīna, a: kraliçe}
+      - {k: hasta, a: mızrak}
+      - {k: fēmina, a: kadın}
+      - {k: amīcus, a: arkadaş}
+      - {k: sagitta, a: ok}
+      - {k: agricola, a: çiftçi}
+      - {k: cantāre, a: şarkı söylemek}
+      - {k: epistula, a: mektup}
+      - {k: imperātor, a: "başkomutan"}
+      - {k: fābula, a: hikâye}
+    sorular:
+      - {n: vurgu, s: "Sondan ikinci hece kısaysa vurgu nereye gider?", d: "Sondan üçüncü heceye", y: ["Son heceye", "Hep ilk heceye", "Sondan ikinci hecede kalır", "Vurgu düşer"], a: "Sondan ikinci hece uzunsa onda kalır, kısaysa bir geri gider: **do**·mi·nus."}
+      - {n: vurgu, s: "*puella* kelimesinde vurgu neden *el* hecesinde?", d: "Hece ünsüzle kapandığı için", y: ["Ünlüsü uzun olduğu için", "Kelime dişil olduğu için", "İlk hece olduğu için", "Çift sesli olduğu için"], a: "pu·el·la: *el* ünsüzle kapanıyor, bu yüzden uzun sayılır."}

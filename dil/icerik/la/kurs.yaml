@@ -1,0 +1,47 @@
+# Latince kursunun iskeleti. Sıra: Perek, Tercümeli Lâtince Grameri I ve C. Cengiz Çevik'in videoları.
+# Ünite dosyası (NN-*.yaml) olan üniteler açıktır; olmayanlar yolda "hazırlanacak" diye görünür.
+# Bir ünite bitince yolcu Via Appia'da bir sonraki durağa varır. Miller: Itinerarium Antonini 107–108.
+kod: la
+yol: Via Appia
+birim: mil
+liste: https://www.youtube.com/playlist?list=PLD3ftp7YLfG95IHdtP_sKjSTBixbI34TN
+bolumler:
+  - ad: Rōma'dan Capua'ya
+    baslangic: Rōma
+    aciklama: >-
+      Via Appia'nın ilk hâli bu kadardı: MÖ 312'de Appius Claudius Caecus yaptırdı, Capua'da bitiyordu.
+    uniteler:
+      - {no: 1, ad: "Harfler ve okunuş", durak: Arīcia, mil: 16,
+         bilgi: "Horatius, Brundisium yolculuğunun ilk gecesini Arīcia'da küçük bir handa geçirir (Sermōnēs 1.5)."}
+      - {no: 2, ad: "Birinci çekim fiiller: şimdiki zaman", durak: Trēs Tabernae, mil: 33,
+         bilgi: "Adı “üç dükkân” demek. Cicero bir mektubunda burada Curio'ya rastladığını anlatır."}
+      - {no: 3, ad: "Birinci çekim fiiller: geçmişte süren ve gelecek", durak: Forum Appiī, mil: 43,
+         bilgi: "Bataklığı geçen kanal burada başlıyordu; Horatius'a göre kayıkçı ve cimri hancı doluydu."}
+      - {no: 4, ad: "Birinci çekim fiiller: bitmiş zamanlar", durak: Tarracīna, mil: 61,
+         bilgi: "Denize inen beyaz kayaların üstündeki şehir. Eski Volsk adı Anxur'du."}
+      - {no: 5, ad: "Birinci çekim isimler", durak: Fundī, mil: 74,
+         bilgi: "Horatius burada makamını fazla ciddiye alan bir memurla alay eder."}
+      - {no: 6, ad: "İkinci çekim fiiller", durak: Formiae, mil: 87,
+         cevik: [6], bilgi: "Cicero'nun burada bir villası vardı; MÖ 43'te bu yakınlarda öldürüldü."}
+      - {no: 7, ad: "İkinci çekim isimler", durak: Minturnae, mil: 96,
+         cevik: [7], bilgi: "Marius, MÖ 88'de Sulla'dan kaçarken buradaki bataklığa saklandı."}
+      - {no: 8, ad: "Sum, esse: olmak", durak: Sinuessa, mil: 105,
+         cevik: [8], bilgi: "Horatius yolda Vergilius'la burada buluşur."}
+      - {no: 9, ad: "Şahıs zamirleri", durak: Capua, mil: 131,
+         cevik: [9, 10], bilgi: "Spartacus'un ayaklanması MÖ 73'te buradaki gladyatör okulunda başladı."}
+  - ad: Capua'dan Brundisium'a
+    baslangic: Capua
+    aciklama: >-
+      Yol sonradan Adriyatik kıyısındaki Brundisium limanına kadar uzatıldı.
+    uniteler:
+      - {no: 10, ad: "Sıfatlar", cevik: [11, 12]}
+      - {no: 11, ad: "Üçüncü çekim fiiller", cevik: [13]}
+      - {no: 12, ad: "Dördüncü çekim fiiller", cevik: [14]}
+      - {no: 13, ad: "Üçüncü çekim isimler", cevik: [15, 16]}
+      - {no: 14, ad: "Edilgen çatı: birinci çekim", cevik: [17]}
+      - {no: 15, ad: "Üçüncü çekim sıfatlar"}
+      - {no: 16, ad: "Edilgen çatı: ikinci çekim"}
+      - {no: 17, ad: "Dördüncü çekim isimler"}
+      - {no: 18, ad: "Edilgen çatı: üçüncü çekim"}
+      - {no: 19, ad: "Beşinci çekim isimler"}
+      - {no: 20, ad: "Edilgen çatı: dördüncü çekim"}

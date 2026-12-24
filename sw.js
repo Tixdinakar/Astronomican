@@ -26,7 +26,7 @@ async function sayfa(req) {
 self.addEventListener("fetch", e => {
   const q = e.request, u = new URL(q.url); if (q.method !== "GET") return;
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") return e.respondWith(once(q, YAZI));
-  if (u.origin !== self.location.origin || !u.pathname.startsWith(KAPSAM)) return;
+  if (u.origin !== self.location.origin || !u.pathname.startsWith(KAPSAM) || u.pathname.startsWith(KAPSAM + "dil/")) return;   // dil/ ayrı uygulama, işçisi kendinin
   if (q.mode === "navigate") return e.respondWith(sayfa(q));
   if (u.searchParams.has("h")) return e.respondWith(once(q, VERI));
   if (u.searchParams.has("s")) return e.respondWith(once(q, KABUK));

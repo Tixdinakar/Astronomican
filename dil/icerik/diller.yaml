@@ -1,0 +1,21 @@
+# Uygulamadaki diller. durum: acik (içeriği var) | plan (ne zaman başlayacağı yazılır) | bekler
+# renk: o dilin ana rengi (açık tema, koyu tema). yol: ders yolunun adı ve birimi.
+- kod: la
+  ad: Latince
+  yerli: Lingua Latīna
+  durum: acik
+- kod: ru
+  ad: Rusça
+  yerli: Русский язык
+  durum: plan
+  ne: 2027 yazında başlayacak
+- kod: it
+  ad: İtalyanca
+  yerli: Italiano
+  durum: plan
+  ne: 2028 yazında başlayacak
+- kod: en
+  ad: İngilizce
+  yerli: English
+  durum: bekler
+  ne: Şimdilik ders yok

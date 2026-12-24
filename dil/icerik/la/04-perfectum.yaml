@@ -1,0 +1,96 @@
+no: 4
+kaynak:
+  perek: "Birinci Çekim Fiiller: Perfectum, Plusquamperfectum ve Futurum Perfectum"
+  cevik: [{no: 3, ad: Birinci Çekim Fiiller 2}]
+
+noktalar:
+  - {id: f1-perf, ad: "Birinci çekim, perfectum", tur: fiil, sinif: "1", zaman: perf}
+  - {id: f1-plup, ad: "Birinci çekim, plusquamperfectum", tur: fiil, sinif: "1", zaman: plup}
+  - {id: f1-futp, ad: "Birinci çekim, futurum perfectum", tur: fiil, sinif: "1", zaman: futp}
+
+not: |
+  Önceki üç zaman süren işleri anlatıyordu. Bu üçü **bitmiş** işleri anlatır ve gövdeleri de ayrıdır: *vocā-* yerine *vocāv-*.
+
+  Sözlükte fiilin üçüncü biçimi bunun için yazılır: *vocō, vocāre, [vocāvī], vocātum*. Sondaki -ī'yi at, gövde kalır.
+
+  ## Perfectum: bitti
+
+  “Çağırdım.” Tek yeni ek takımı bu; geri kalan her şey tanıdık.
+
+  {{fiil vocō perf}}
+
+  *vocābam* ile farkı Türkçedeki gibi: *heri labōrābam* “dün çalışıyordum” (sürüyordu), *heri labōrāvī* “dün çalıştım” (oldu bitti).
+
+  ## Plusquamperfectum: ondan önce bitmişti
+
+  “Çağırmıştım.” Araya **-era-** girer, sonu imperfectum gibi biter.
+
+  {{fiil vocō plup}}
+
+  ## Futurum perfectum: gelecekte bitmiş olacak
+
+  “Çağırmış olacağım.” Araya **-eri-** girer; yalnız “ben” **-erō**.
+
+  {{fiil vocō futp}}
+
+  ! *vocāvēr[unt]* “çağırdılar”, *vocāver[ant]* “çağırmışlardı”, *vocāver[int]* “çağırmış olacaklar”. Üçü de “onlar”; farkı sondaki ünlü söyler.
+
+kelimeler:
+  - {k: "vulnerō, vulnerāre, vulnerāvī, vulnerātum", a: [yaralamak], iz: "tıpta vulnus (yara), İng. vulnerable"}
+  - {k: "volō, volāre, volāvī, volātum", a: [uçmak], iz: "İt. volare"}
+  - {k: iam, t: z, a: [çoktan, artık], iz: "İt. già"}
+  - {k: anteā, t: z, a: [daha önce], iz: "tıpta anterior (ön)"}
+  - {k: "superō, superāre, superāvī, superātum", a: [yenmek], iz: "İt. superare"}
+  - {k: mox, t: z, a: [yakında]}
+  - {k: "spectō, spectāre, spectāvī, spectātum", a: [seyretmek], iz: "İng. spectator"}
+
+dersler:
+  - id: 1
+    ad: "Çağırdım"
+    alt: "perfectum, vocāv-"
+    yeni: [vulnero, volo, iam]
+    noktalar: [f1-perf]
+    cumleler:
+      - "Cantāvī. = Şarkı söyledim."
+      - "Heri pugnāvimus. = Dün savaştık."
+      - "Nōn vulnerāvistī. = Yaralamadın."
+      - "Pugnāvit, sed nōn vulnerāvit. = Savaştı ama yaralamadı."
+      - "Iam volāvit. = Çoktan uçtu. | Artık uçtu."
+      - "Saltāvērunt et cantāvērunt. = Dans ettiler ve şarkı söylediler."
+      - "Heri rogāvit, hodiē laudat. = Dün sordu, bugün övüyor."
+      - "Nōn vocāvistis, sed rogāvistis. = Çağırmadınız ama sordunuz. | Çağırmadınız, sordunuz."
+  - id: 2
+    ad: "Çağırmıştım"
+    alt: "plusquamperfectum, -era-"
+    yeni: [antea, supero]
+    noktalar: [f1-plup]
+    cumleler:
+      - "Anteā cantāveram. = Daha önce şarkı söylemiştim."
+      - "Iam superāverant. = Çoktan yenmişlerdi."
+      - "Anteā nōn labōrāverās. = Daha önce çalışmamıştın."
+      - "Vocāverāmus, sed nōn rogāverāmus. = Çağırmıştık ama sormamıştık."
+      - "Iam volāverat. = Çoktan uçmuştu."
+      - "Anteā laudāverātis, nunc nōn laudātis. = Daha önce övmüştünüz, şimdi övmüyorsunuz."
+  - id: 3
+    ad: "Çağırmış olacağım"
+    alt: "futurum perfectum, -eri-"
+    yeni: [mox, specto]
+    noktalar: [f1-futp]
+    cumleler:
+      - "Mox superāverimus. = Yakında yenmiş olacağız."
+      - "Crās iam portāverō. = Yarın çoktan taşımış olacağım."
+      - "Mox cantāverint. = Yakında şarkı söylemiş olacaklar."
+      - "Crās iam pugnāveritis. = Yarın çoktan savaşmış olacaksınız."
+      - "Iam spectāverit. = Çoktan seyretmiş olacak."
+      - "Mox rogāveris. = Yakında sormuş olacaksın."
+  - id: 4
+    ad: "Altı zaman"
+    alt: "hepsi bir arada"
+    noktalar: [f1-praes, f1-impf, f1-fut, f1-perf, f1-plup, f1-futp]
+    cumleler:
+      - "Vocāvī, vocō, vocābō. = Çağırdım, çağırıyorum, çağıracağım."
+      - "Heri nōn superāvit, crās superābit. = Dün yenmedi, yarın yenecek."
+      - "Anteā pugnābant, nunc saltant. = Daha önce savaşıyorlardı, şimdi dans ediyorlar."
+      - "Heri spectāvistis, hodiē saltābitis. = Dün seyrettiniz, bugün dans edeceksiniz."
+      - "Saepe labōrābās, sed nōn superābās. = Sık sık çalışıyordun ama yenmiyordun."
+      - "Iam labōrāverāmus et nunc ambulāmus. = Çoktan çalışmıştık ve şimdi yürüyoruz."

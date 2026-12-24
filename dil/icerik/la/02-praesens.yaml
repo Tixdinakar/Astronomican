@@ -1,0 +1,91 @@
+no: 2
+kaynak:
+  perek: "Birinci Çekim Fiiller: Praesens"
+  cevik: [{no: 2, ad: Birinci Çekim Fiiller 1}]
+
+noktalar:
+  - {id: f1-praes, ad: "Birinci çekim, praesens", tur: fiil, sinif: "1", zaman: praes}
+
+not: |
+  Latince fiil Türkçe fiil gibi çalışır: kim yaptığını sondaki ek söyler. “Şarkı söylü·yor·**uz**” derken biz demene gerek olmadığı gibi, *cantā[mus]* derken de zamir gerekmez.
+
+  ## Altı şahıs eki
+
+  Mastarı **-āre** ile biten fiiller birinci çekimdir. *cantāre*'den *-re*'yi at, geriye gövde kalır: *cantā-*. Ekleri buna takarsın.
+
+  {{fiil cantō praes}}
+
+  İki yere dikkat et:
+
+  - **Ben**: gövdenin ā'sı ile -ō birleşir. *cantāō* değil *cantō*.
+  - **O ve onlar**: -t ve -nt'den önce ünlü kısalır: *cantat*, *cantant*.
+
+  Ekler bütün fiillerde aynı: **-ō, -s, -t, -mus, -tis, -nt**. Bir kez öğrenince öbür çekimlerde de kullanacaksın.
+
+  ## Hangi zaman?
+
+  *Praesens* hem “şarkı söylüyorum” hem “şarkı söylerim” demek. Hangisi olduğunu cümle söyler: *nunc cantō* şimdi söylüyorum, *semper cantō* her zaman söylerim.
+
+  ## Olumsuzluk
+
+  *nōn* değillediği kelimenin hemen önüne gelir.
+
+  > Nōn cantō. = Şarkı söylemiyorum.
+  > Nōn semper cantō. = Her zaman şarkı söylemiyorum.
+
+kelimeler:
+  - {k: "cantō, cantāre, cantāvī, cantātum", a: [şarkı söylemek], iz: "İt. cantare, Türkçeye geçen kanto"}
+  - {k: "saltō, saltāre, saltāvī, saltātum", a: [dans etmek], iz: "salto (takla)"}
+  - {k: "pugnō, pugnāre, pugnāvī, pugnātum", a: [savaşmak, dövüşmek], iz: "İt. pugno (yumruk)"}
+  - {k: nōn, t: z, a: ["değil, -me"], iz: "İng. non-"}
+  - {k: "vocō, vocāre, vocāvī, vocātum", a: [çağırmak], iz: "İng. invoke, vocation"}
+  - {k: et, t: b, a: [ve], iz: "et cetera (ve ötekiler)"}
+  - {k: sed, t: b, a: [ama, fakat]}
+  - {k: "ambulō, ambulāre, ambulāvī, ambulātum", a: [yürümek], iz: "ambulans; tıpta ambulatuvar hasta, yürüyebilen hasta"}
+  - {k: "labōrō, labōrāre, labōrāvī, labōrātum", a: [çalışmak], iz: "laboratuvar, İng. labor"}
+  - {k: nunc, t: z, a: [şimdi]}
+  - {k: semper, t: z, a: [her zaman], iz: "İt. sempre"}
+
+dersler:
+  - id: 1
+    ad: "Ben, sen, o"
+    alt: "-ō, -s, -t"
+    yeni: [canto, salto, non, pugno]
+    noktalar: [f1-praes]
+    sahis: [1s, 2s, 3s]
+    cumleler:
+      - "Cantō. = Şarkı söylüyorum. | Şarkı söylerim."
+      - "Cantās. = Şarkı söylüyorsun. | Şarkı söylersin."
+      - "Saltat. = Dans ediyor. | Dans eder."
+      - "Nōn saltās. = Dans etmiyorsun. | Dans etmezsin."
+      - "Pugnat. = Savaşıyor. | Savaşır. | Dövüşüyor."
+      - "Nōn pugnō. = Savaşmıyorum. | Savaşmam. | Dövüşmüyorum."
+      - "Nōn cantat. = Şarkı söylemiyor. | Şarkı söylemez."
+  - id: 2
+    ad: "Biz, siz, onlar"
+    alt: "-mus, -tis, -nt"
+    yeni: [voco, et, sed]
+    noktalar: [f1-praes]
+    sahis: [1p, 2p, 3p]
+    cumleler:
+      - "Cantāmus. = Şarkı söylüyoruz. | Şarkı söyleriz."
+      - "Nōn pugnātis. = Savaşmıyorsunuz. | Savaşmazsınız. | Dövüşmüyorsunuz."
+      - "Vocant. = Çağırıyorlar. | Çağırırlar."
+      - "Cantāmus et saltāmus. = Şarkı söylüyoruz ve dans ediyoruz. | Şarkı söylüyor ve dans ediyoruz."
+      - "Cantant, sed nōn saltant. = Şarkı söylüyorlar ama dans etmiyorlar."
+      - "Pugnātis et vocātis. = Savaşıyorsunuz ve çağırıyorsunuz. | Savaşıyor ve çağırıyorsunuz."
+      - "Vocāmus, sed nōn cantāmus. = Çağırıyoruz ama şarkı söylemiyoruz."
+  - id: 3
+    ad: "Altı şahıs bir arada"
+    alt: "nunc, semper"
+    yeni: [ambulo, laboro, nunc, semper]
+    noktalar: [f1-praes]
+    cumleler:
+      - "Nunc labōrō. = Şimdi çalışıyorum."
+      - "Semper labōrās. = Her zaman çalışıyorsun. | Her zaman çalışırsın. | Hep çalışıyorsun."
+      - "Nunc ambulant. = Şimdi yürüyorlar."
+      - "Semper cantat, sed nōn labōrat. = Her zaman şarkı söylüyor ama çalışmıyor. | Her zaman şarkı söyler ama çalışmaz. | Hep şarkı söylüyor ama çalışmıyor."
+      - "Nunc nōn pugnātis, sed ambulātis. = Şimdi savaşmıyorsunuz ama yürüyorsunuz. | Şimdi savaşmıyorsunuz, yürüyorsunuz."
+      - "Nōn semper pugnāmus. = Her zaman savaşmıyoruz. | Her zaman savaşmayız."
+      - "Labōrāmus et cantāmus. = Çalışıyoruz ve şarkı söylüyoruz. | Çalışıyor ve şarkı söylüyoruz."
+      - "Semper vocant. = Her zaman çağırıyorlar. | Her zaman çağırırlar. | Hep çağırıyorlar."

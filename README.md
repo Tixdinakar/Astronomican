@@ -12,6 +12,8 @@ Tarayıcıda çalışan, çevrilebilen 3D anatomi modeli: kemik, kas, bağ, sini
 - `kaynak/bilgi.py`: ders metinleri ve bakış açıları (`B` metinler, `YAN` sağ–sol ipuçları, `YON` açılar, `YER` yeri düzeltilen noktalar, `DERS` sıralama). Genel anatomi bilgisidir, ders kaynağı değildir; hocanın slaytı gelince onunla karşılaştırılıp düzeltilir. Değişince `python3 kaynak/bilgi.py`, sonra `kaynak/uyum.py damga`.
 - `medlock/uyum.patch`: MedLock tarafının onay bekleyen hâli.
 
+- `dil/`: atlastan bağımsız, ayrı bir uygulama: dil öğrenme (ders yolu, aralıklı tekrar, okuma; ilk dil Latince). Kendi deposu açılana kadar burada. Notları `dil/CLAUDE.md`'de.
+
 Yerelde açmak için: `python3 -m http.server` ve tarayıcıda `localhost:8000`.
 
 ## Kaynak ve lisans
