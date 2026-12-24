@@ -92,6 +92,8 @@ Hepsi önce yerelde görüldü, sonra çözülüp yeniden denendi.
 
 ## Yayına alma (Buğra onaylayınca)
 
+**Yardımcının aklı (24 Ara, Buğra onayladı, yamada):** yardımcı artık yalnız konuşmuyor; bütün kayıtları görür, araçla iş yapar, test bitince/takılınca kendiliğinden yazar, Claude'a şifreli rapor bırakır. Sınırlar: slayt ve test sormadan, plan ve tekrar sorarak, soru/cevap/not hiç; sınav modunda susar. Yeni profil alanları `yz` (hatırladıkları) ve `cn` (Claude'a notlar), senkronda kayıt bazında en yeni kazanır. Ayrıntı: MedLock `CLAUDE.md` › "Yardımcının aklı".
+
 MedLock tarafı 3.0'dır: atlas ve yardımcı bağları, canlı slaytlar, hazırlık haritası, Çalış, konuşma. Kod `medlock/uyum.patch`'te; slayt katmanları yamada **yok**: kelime yerleri ve elle yazılmış kapatma listeleri (`d/<x>/k`, `d/<x>/e`; MedLock'un anahtarıyla şifreli) `medlock/katman.tar`'da, gerisi (`o`) yayın sırasında kurulur.
 
 1. Buğra: `Tixdinakar/Astronomican` › Settings › Pages › Branch `main` › Save. Sonra tixdinakar.github.io/Astronomican açılıyor mu bak. (Açmazsa 3.0 yine yayımlanabilir: 5. adımda `atlas on` yazılmaz, atlas düğmeleri görünmez.)
