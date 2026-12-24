@@ -9,7 +9,7 @@ noktalar:
   - {id: vurgu, ad: "Vurgunun yeri", tur: vurgu}
 
 not: |
-  Latince yazıldığı gibi okunur. Aşağıdaki birkaç kural bütün kelimelerde geçerli, istisna aramana gerek yok.
+  Latince yazıldığı gibi okunur. Bu kurstaki kelimeleri okumak için aşağıdaki birkaç kural yeter.
 
   Bu kurs **klasik okunuşu** kullanır: Cicero'nun, Caesar'ın konuştuğu Latince. Perek ünsüz V'yi Türkçedeki v gibi okutur; klasik okunuşta w'dir. Konuşmak istediğin için burada baştan w ile alışıyorsun.
 
@@ -19,7 +19,7 @@ not: |
   | C | her zaman k | *Cicerō*: kikeroo |
   | G | her zaman gaz'daki g | *gēns*: geens |
   | V | w (dudaklar yuvarlak) | *vīnum*: wiinum |
-  | I, ünlüden önce | y | *Iūlius*: yuulius |
+  | I, kelime başında ünlüden önce | y | *Iūlius*: yuulius |
   | QU | kw | *aqua*: akwa |
   | S | her zaman s, z değil | *rosa*: rosa |
   | X | ks | *rēx*: reeks |
@@ -34,7 +34,7 @@ not: |
 
   ## Çift sesliler
 
-  Yan yana iki ünlü tek hecede okunur: **ae** ay, **oe** oy, **au** aw.
+  Şu üç ikili tek hecede okunur: **ae** ay, **oe** oy, **au** aw. Öbür yan yana ünlüler genelde ayrı hecelerdir: vi·a, fī·li·a.
 
   > Caesar = kaysar
   > poena = poyna

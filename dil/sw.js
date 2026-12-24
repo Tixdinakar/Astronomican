@@ -1,7 +1,7 @@
 /* Dil: çevrimdışı çalışma. Aynı adreste (tixdinakar.github.io) MedLock ve atlas da var; yalnız "dil-" ile başlayan önbelleklere dokunulur.
    Kabuk sürüm sürüm topluca iner (arac/kur.py damga SURUM'u ve listeyi yazar): eski ve yeni dosya karışmaz.
    İçerik (veri/…?h=özet) değişmezdir, önbellekten açılır; dizin.json ağdan, ağ yoksa önbellekten. */
-const SURUM = "27f0146dba";
+const SURUM = "418adc9233";
 const KABUK = ["./", "js/aciklama.js", "js/ana.js", "js/cekirdek/alistirma.js", "js/cekirdek/diller.js", "js/cekirdek/latince.js", "js/cekirdek/metin.js", "js/cekirdek/oturum.js", "js/cekirdek/profil.js", "js/cekirdek/puan.js", "js/cekirdek/rasgele.js", "js/cekirdek/tekrar.js", "js/cekirdek/turkce.js", "js/depo.js", "js/durum.js", "js/ekran/ben.js", "js/ekran/denetim.js", "js/ekran/ders.js", "js/ekran/dil.js", "js/ekran/not.js", "js/ekran/okuma.js", "js/ekran/sozluk.js", "js/ekran/tekrar.js", "js/ekran/yol.js", "js/kurs.js", "js/senkron.js", "js/ses.js", "js/tas.js", "js/yardim.js", "js/yon.js", "manifest.webmanifest", "simge/192.png", "simge/512.png", "simge/64.png", "simge/maske-512.png", "stil.css", "yazi/commissioner-cyrillic-wght-normal.woff2", "yazi/commissioner-latin-ext-wght-normal.woff2", "yazi/commissioner-latin-wght-normal.woff2", "yazi/piazzolla-cyrillic-wght-normal.woff2", "yazi/piazzolla-latin-ext-wght-normal.woff2", "yazi/piazzolla-latin-wght-normal.woff2"];
 const AD = "dil-kabuk-" + SURUM, VERI = "dil-veri-1", KAPSAM = new URL("./", self.location).pathname;
 

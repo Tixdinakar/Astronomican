@@ -73,6 +73,12 @@ def ozet_cumle(c):
     return ozet(json.dumps([c["y"], c["tr"], [p[1:3] for p in c["p"]]], ensure_ascii=False))
 
 
+def ozet_yazi(u):
+    """Kelime ve cümle listesi dışındaki yazılar: not, hazır sorular, okumanın girişi ve sonu, kelimelerin yanındaki tanıdık sözcükler; kurs.json'da duraklar."""
+    kalan = {k: v for k, v in u.items() if k not in ("kelime", "cumle", "kaynak", "nokta")}
+    return ozet(json.dumps([kalan, [w.get("iz") for w in u["kelime"] if isinstance(w, dict)]], ensure_ascii=False, sort_keys=True))
+
+
 # ---------- kelime ----------
 
 def kelime(d, no, zamanlar):
@@ -494,14 +500,17 @@ def kurs(kod):
 
 
 def denetlenmemis():
-    """Denetimden (denetim/<kod>.json) geçmemiş ya da geçtikten sonra değişmiş kelime ve cümleler."""
+    """Denetimden (denetim/<kod>.json) geçmemiş ya da geçtikten sonra değişmiş kelime, cümle ve yazılar."""
     o = []
     for p in sorted(VERI.glob("*/[a-z][a-z][0-9]*.json")):
         d = KOK / "denetim" / f"{p.parent.name}.json"
-        d = json.loads(d.read_text()) if d.exists() else {"kelime": {}, "cumle": {}}
+        d = json.loads(d.read_text()) if d.exists() else {"kelime": {}, "cumle": {}, "yazi": {}}
         u = json.loads(p.read_text())
+        o += [f"{u['no']}. ünite · not ve sorular"] * (d["yazi"].get(p.stem) != ozet_yazi(u))
         o += [f"{u['no']}. ünite · {w['l']}" for w in u["kelime"] if d["kelime"].get(w["id"], {}).get("z") != ozet_kelime(w)]
         o += [f"{u['no']}. ünite · {c['y']}" for c in [*u["cumle"], *u.get("metin", {}).get("cumle", [])] if ozet_cumle(c) not in d["cumle"]]
+        if u["no"] == 1 and d["yazi"].get("kurs") != ozet_yazi(json.loads((p.parent / "kurs.json").read_text())):
+            o.append("kurs.yaml · duraklar")
     return o
 
 
@@ -533,7 +542,7 @@ def icerik(yaz=True):
                 p.unlink()
         print(f"veri/: {len(tum)} dosya, {sum(len(j.encode()) for j in tum.values()) // 1024} KB")
         if x := denetlenmemis():
-            print(f"DENETLENMEDİ: {len(x)} kelime ya da cümle ({'; '.join(x[:4])}{' …' if len(x) > 4 else ''}). Sırada: arac/dogrula.py")
+            print(f"DENETLENMEDİ: {len(x)} parça ({'; '.join(x[:4])}{' …' if len(x) > 4 else ''}). Sırada: arac/dogrula.py")
 
 
 # ---------- kabuk damgası ----------
@@ -556,7 +565,7 @@ def damga():
 def sayfa(klasor):
     """claude.ai'deki kopya: aynı dosyalar, yalnız manifest ve çevrimdışı işçisi yok (orada ikisi de çalışmaz)."""
     if x := denetlenmemis():
-        sys.exit(f"Latincesi denetlenmemiş {len(x)} kelime ya da cümle var, sayfa hazırlanmadı: {'; '.join(x[:6])}. Önce arac/dogrula.py")
+        sys.exit(f"Latincesi denetlenmemiş {len(x)} parça var, sayfa hazırlanmadı: {'; '.join(x[:6])}. Önce arac/dogrula.py")
     h = Path(klasor)
     if h.exists() and any(h.iterdir()):
         sys.exit(f"{h} boş değil")

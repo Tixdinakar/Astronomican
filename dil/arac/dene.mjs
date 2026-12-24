@@ -295,7 +295,7 @@ const SENARYO = {
       await olc(p, "ilk açılış"); await doldur(p, 13); await p.waitForTimeout(150); await foto(p, e + "yol"); await olc(p, "yol");
       for (const s of ["tekrar", "okuma", "sozluk", "ben"]) { await p.click(`#sekme [data-s=${s}]`); await p.waitForTimeout(120); await foto(p, e + s); await olc(p, s); }
       await gitEkran(p, "ayarlar"); await p.waitForTimeout(120); await foto(p, e + "ayarlar"); await olc(p, "ayarlar"); await p.goBack(); await p.waitForTimeout(100);
-      for (const no of [1, 2, 5, 6, 8, 9]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
+      for (const no of [1, 2, 3, 4, 5, 6, 7, 8, 9]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
       await gitEkran(p, "metin", { id: "la05-m", no: 5 }); await p.waitForTimeout(120); await foto(p, e + "metin"); await olc(p, "metin"); await p.goBack(); await p.waitForTimeout(100);
       const gor = new Set(); await gitEkran(p, "ders", { tur: "ders", id: "la05-4", no: 5, tohum: "g" });
       await oturum(p, { her: async s => { const t = tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(80); await foto(p, e + "soru-" + t); await olc(p, "soru " + t); }, sonra: async s => { const t = "s-" + tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(230); await olc(p, "şerit " + tur(s)); } });

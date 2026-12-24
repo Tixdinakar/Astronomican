@@ -8,5 +8,6 @@ export const denetimAnlat = K => pencere(`<h2>${K.ad} nasıl denetleniyor?</h2><
     <li><div class="oge"><span class="g"><b>Ekler</b><small>Tablolardaki her biçim, ayrı bir çekim programının ürettiğiyle tek tek eşleştirilir.</small></span></div></li>
     <li><div class="oge"><span class="g"><b>Kalıplar</b><small>Hangi fiilin hangi hâli istediğine Caesar, Cicero, Vergilius gibi yazarların elle çözümlenmiş metinlerinden bakılır.</small></span></div></li>
     <li><div class="oge"><span class="g"><b>Çeviriler</b><small>Türkçesi Latincesiyle kelime kelime, ek ek eşlenir; eksik, fazla ya da başka anlama gelen kelime kalmaz.</small></span></div></li>
+    <li><div class="oge"><span class="g"><b>Kurallar</b><small>Notlardaki anlatımları Claude, Allen ve Greenough'un Latince grameriyle karşılaştırır; içlerindeki örnekler dersteki cümleler gibi denetlenir.</small></span></div></li>
   </ul>
   <p class="soluk" style="margin-top:12px">Ölçemediği bir şey var: cümlenin kulağa ne kadar doğal geldiği. Türkçesi garip gelirse ya da bir açıklamayı anlamazsan sorudaki bayrağa dokun, gerisine Claude bakar.</p>`, { ad: "Nasıl denetleniyor?" });

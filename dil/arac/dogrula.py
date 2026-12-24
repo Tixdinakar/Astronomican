@@ -22,6 +22,7 @@ Bir şey tutmazsa ya içerik düzeltilir ya da denetim/la-elle.yaml'a gerekçesi
 import collections
 import copy
 import glob
+import itertools
 import json
 import os
 import random
@@ -39,7 +40,8 @@ KAY = Path(os.environ.get("KAYNAK", "/home/claude/kaynak"))
 sys.path.insert(0, str(Path(__file__).parent))
 import latince as L          # noqa: E402
 import turkce as T           # noqa: E402
-from kur import ozet_cumle, ozet_kelime, oku          # noqa: E402
+import kur                   # noqa: E402
+from kur import ozet_cumle, ozet_kelime, ozet_yazi, oku          # noqa: E402
 
 AYR = "-v" in sys.argv
 sade = lambda s: L.kisalt(s).lower().replace("v", "u").replace("j", "i")
@@ -154,8 +156,7 @@ class Collatinus:
         """Notlarda geçen herhangi bir biçim: sözlükte var mı, uzunlukları tutuyor mu? None: yok · []: tutuyor · [..]: fark"""
         en = None
         for x in self.a.lemmatise(L.kisalt(b)) or []:
-            m = self.a._lemmes.get(x["lemma"]) or next((m for _, m in self.adaylar(x["lemma"])), None)
-            for f in {f for F in self.cek(m, True).values() for f in F} if m else ():
+            for f in {f for _, m in self.adaylar(x["lemma"]) for F in self.cek(m, True).values() for f in F}:          # eş yazılan bütün maddeler: dīcō, dicō
                 if ciplak(f) == sade(b):
                     fark = uzunluk_farki(b, f)
                     if fark == []:
@@ -676,8 +677,17 @@ def latince_parcalar(u):
 def not_denet(S, dizin, elle):
     """Notlardaki her Latince kelime ya bu kursun denetlenmiş biçimlerinden biri ya da sözlükte aynı uzunlukla bulunur."""
     o, n = [], 0
+
+    def sikli(u):
+        """Şıkları Latince olan hazır sorular ("hangi kelimede y sesi vardır?"): en az üçü sözlükteyse beşine de bakılır."""
+        for s in [s for d in u["dersler"] for s in d.get("sorular", [])]:
+            x = [s["d"], *s["y"]]
+            if sum(len(k) > 1 and (S.co.bicim_uygun(k) is not None or sade(k) in S.ls) for k in x) >= 3:
+                yield from (("şık", k) for k in x)
+
     for p in sorted((KOK / "icerik/la").glob("[0-9]*.yaml")):
-        for yer, m in latince_parcalar(oku(p)):
+        u = oku(p)
+        for yer, m in [*latince_parcalar(u), *sikli(u)]:
             m = m.replace("[", "").replace("]", "").replace("·", " ")
             for parca in re.split(r"[\s,/=]+", m):
                 k = parca.strip(".;:!?()“”\"'")
@@ -705,6 +715,39 @@ def not_denet(S, dizin, elle):
             f = S.co.bicim_uygun(k)
             if k not in elle and f != [] and [] not in y:
                 o.append(f"kurs.yaml · durak: “{k}” {'uzunluğu tutmuyor' if f or y else 'sözlüklerde yok'}")
+    return o, n
+
+
+def ornek_denet(S, K, ek, elle):
+    """Notlardaki "> Latince = Türkçe" örnekleri de cümle gibi denetlenir. Etiketleri yazılı olmadığı için tutan bir okunuşu olması yeter."""
+    kur.W.update(K)
+    dz, o, n = collections.defaultdict(set), [], 0
+    for w in K.values():
+        for a, B in (w["f"] if w["t"] in "fi" else {}).items():
+            for k, b in enumerate(B):
+                if b:
+                    dz[L.duz(b)].add((w["id"], f"{a}.{T.SAHIS[k]}" if w["t"] == "f" else f"{L.HAL[k]}.{a}"))
+        if w["t"] not in "fi":
+            dz[w["l"]].add((w["id"], ""))
+    for p in sorted((KOK / "icerik/la").glob("[0-9]*.yaml")):
+        for m in re.finditer(r"^\s*> (.+?) = (.+?)\s*$", oku(p)["not"], re.M):
+            la, ke = m[1], list(KEL.finditer(m[1]))
+            if len(ke) < 2 or la in elle:                  # "Caesar = kaysar" okunuştur
+                continue
+            ara = [la[a.end():(b.start() if b else len(la))].strip() for a, b in itertools.zip_longest(ke, ke[1:])]
+            ad = [sorted(dz.get(x[0], set()) | dz.get(x[0][0].lower() + x[0][1:], set())) for x in ke]
+            if not all(ad):
+                o.append(f"{p.name} · örnek {la}: öğretilmeyen kelime")
+                continue
+            n, en = n + 1, None
+            for sec in itertools.islice(itertools.product(*ad), 500):
+                par = [[x[0], *y, z] for x, y, z in zip(ke, sec, ara)]
+                cl = kur.kurallar(par)[0]
+                s = cumle_denet(S, K, {"y": la, "tr": [m[2]], "p": par, **({"c": cl} if any(cl) else {})}, [], ek)[1]
+                en = s if en is None or len(s) < len(en) else en
+                if not s:
+                    break
+            o += [f"{p.name} · örnek {la} · {x}" for x in en]
     return o, n
 
 
@@ -884,12 +927,16 @@ def main():
             print("  ~", x)
     dizin = {b for w in K.values() for b in [*(L.duz(x) for B in (w.get("f") or {}).values() for x in B if x), w["l"], *(w.get("k") or "").split(", ")] if b}
     s, nn = not_denet(S, dizin, en)
+    so, no = ornek_denet(S, K, ek, en)
+    s += so
     sorun += s
+    kurs = json.loads((KOK / "veri/la/kurs.json").read_text())
+    sonuc["yazi"] = {a: ozet_yazi(u) for a, b, u in [*((u["id"], f"{u['no']:02d}-", u) for u in U), ("kurs", "kurs.yaml", kurs)] if not any(x.startswith(b) for x in s)}
     kp = kopya_denet(HEP)
     sorun += kp or []
     print(f"\n{n['kelime']} kelime, {n['bicim']} biçim: {n['collatinus']} Collatinus, {n['lewis']} Lewis & Short, {n['familia']} Familia Romana; anlamı sözlükte bulunan {n['anlam']}")
     print(f"{n['cumle']} cümle, {n['ceviri']} çeviri, {n['kalip']} fiil kalıbı; çözümleyiciler {oyT['bicim']} biçimin {oyT['en az bir']} tanesinde (çoğunluk {oyT['cogunluk']}) aynı sonuca vardı")
-    print(f"notlarda, sorularda ve duraklarda {nn} Latince kelime; " + ("Familia Romana metni yok, kopya denetimi atlandı" if kp is None else f"Familia Romana'yla aynı cümle: {len(kp)}") + f"; elle gerekçeli {n['elle']}")
+    print(f"notlarda, sorularda ve duraklarda {nn} Latince kelime, {no} örnek cümle; " + ("Familia Romana metni yok, kopya denetimi atlandı" if kp is None else f"Familia Romana'yla aynı cümle: {len(kp)}") + f"; elle gerekçeli {n['elle']}")
     if kull := [k for k in ek if k not in K] + [k for k in ec if k not in {c["y"] for _, c in HEP}]:
         print("la-elle.yaml'da artık kullanılmayan:", ", ".join(kull))
     if sorun:

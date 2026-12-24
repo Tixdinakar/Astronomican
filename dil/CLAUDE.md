@@ -95,7 +95,7 @@ Yazarken:
 - Durak bilgisi (`bilgi`) sınav geçilince okunur: tek cümle, kaynağı belli olsun (Horatius, Sermōnēs 1.5; Cicero, mektuplar). Miller Itinerarium Antonini 107–108.
 
 ## Doğruluk denetimi
-Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` derlenmiş veriyi okur, temiz çıkanı parmak iziyle `denetim/la.json`a yazar; `kur.py` parmak izi tutmayanı "DENETLENMEDİ" diye bildirir ve `sayfa`yı hazırlamaz. Sıra: `kur.py` → `dogrula.py` → denemeler → commit.
+Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` derlenmiş veriyi okur, temiz çıkanı parmak iziyle `denetim/la.json`a yazar; `kur.py` parmak izi tutmayanı (kelime, cümle, ünitenin not ve soruları, duraklar) "DENETLENMEDİ" diye bildirir ve `sayfa`yı hazırlamaz. Sıra: `kur.py` → `dogrula.py` → denemeler → commit.
 
 | Ne | Neyle |
 |---|---|
@@ -105,14 +105,16 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 | Fiil + hâl kalıbı | altı elle çözümlenmiş metin (UD: Caesar, Cicero, Vergilius, Seneca, Tacitus…; en az 3 örnek) |
 | Özne–yüklem, edat, seslenme, iki özne/nesne | `uyum()` kuralları |
 | Türkçe çeviri | `turkce_denet()`: her Latince kelimenin karşılığı var mı, fazladan kelime var mı, ek doğru mu |
-| Notlar, sorular, durak adları | içlerindeki her Latince kelime |
+| Notlar, sorular, durak adları | içlerindeki her Latince kelime (Latince şıklar dahil) |
+| Notlardaki `> Latince = Türkçe` örnekleri | ders cümleleriyle aynı denetim |
+| Kural anlatımı | **elle**: Allen & Greenough (1903; kaynak klasöründe `ag.txt`, § numarasıyla ara). Yeni not yazınca her kural cümlesi tek tek |
 | Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
 
 - Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok.
 - `sina`: 24 Ara'da bilerek konan 2395 hatadan 2384'ü yakalandı; kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
 - `-v` üç çözümleyicinin tanımadığı biçimleri ve antik metinlerde yan yana hiç geçmeyen fiil–tümleçleri de yazar; ikisi hata değil, gözle bakılacak yerdir.
-- Ölçemediği: cümlenin doğallığı, notlardaki kural anlatımı, hikâyelerin olguları. Bunları yazarken antik metinden (kaynak klasöründe `metin.json`) ve sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).
-- 24 Ara'da bulunanlar: herī (heri yazılmıştı), seyrediyor (seyretiyor üretiliyordu), Familia Romana'yla aynı çıkan bir cümle.
+- Ölçemediği: cümlenin doğallığı, kural anlatımı, hikâyelerin olguları. Kuralı gramerden, olguyu antik metinden (kaynak klasöründe `metin.json`), kelimenin kullanımını sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).
+- 24 Ara'da bulunanlar: herī (heri yazılmıştı), seyrediyor (seyretiyor üretiliyordu), Familia Romana'yla aynı çıkan bir cümle. Gramerle karşılaştırınca fazla kestirme çıkan kurallar: ünsüz I yalnız kelime başında (*fīlia*'da ünlü), her ünlü çifti çift sesli değil, *in* accusativus da alır, vocativus yalnız tekilde ayrılır, evet–hayır sorusunda asıl yol -ne. Kural yazarken "her zaman, bütün, hep" dediğin yere bir daha bak.
 - Buğra'nın Familia Romana PDF'i (Ørberg) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
 
 ## Yeni dil

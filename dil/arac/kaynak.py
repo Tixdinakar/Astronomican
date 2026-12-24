@@ -39,6 +39,24 @@ def degistir(y, ciftler):
     y.write_text(s, encoding="utf-8")
 
 
+def gramer(k):
+    """Allen ve Greenough'un Latince grameri (1903, telifi bitmiş), düz metin. Notlardaki kural anlatımları elle bununla karşılaştırılır."""
+    if (k / "ag.txt").exists():
+        return
+    y, git, o = k / "ag", lambda *a: subprocess.run(["git", *a], check=True), []
+    if not y.exists():                                    # depo resimlerle 140 MB; yalnız sayfalar iner
+        print("  ", y.name)
+        git("clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", GIT + "alpheios-project/grammar-allen-greenough.git", str(y))
+        git("-C", str(y), "sparse-checkout", "set", "--no-cone", "/*.htm")
+        git("-C", str(y), "checkout", "--quiet")
+    for f in sorted(y.glob("*.htm")):
+        s = re.sub(r"(?is)<(script|style).*?</\1>", "", f.read_text(encoding="utf-8", errors="replace"))
+        s = re.sub(r"(?i)</t[dh]>", " | ", re.sub(r"(?i)<(br|/p|/tr|/li|/h\d|/div)[^>]*>", "\n", s))
+        s = re.sub(r"[ \t\xa0]+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)))
+        o.append(f"##### {f.name}\n" + re.sub(r"\n\s*\n+", "\n", s))
+    (k / "ag.txt").write_text("\n".join(o), encoding="utf-8")
+
+
 def main(k):
     k.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "ufal.udpipe", "pyyaml"], check=True)
@@ -66,6 +84,7 @@ def main(k):
             o[Path(f).name.replace(".perseus", "").replace(".xml", "")] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t)))
         (k / "metin.json").write_text(json.dumps(o, ensure_ascii=False))
         print(f"   metin.json: {len(o)} eser, {sum(len(x.split()) for x in o.values())} kelime")
+    gramer(k)
     print(f"hazır. Denetim: KAYNAK={k} python3 arac/dogrula.py")
 
 
