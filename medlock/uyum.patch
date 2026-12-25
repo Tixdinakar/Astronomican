@@ -1,7 +1,7 @@
-# MedLock 3.0 yaması · 2026-12-25 · taban: MedLock ec59f37 Bakım notları: kalıcı cevap kaydı ve kapalı yardımcı listede, 3.0 yayını kararı bekliyor
+# MedLock 3.0 yaması · 2026-12-26 · taban: MedLock ec59f37 Bakım notları: kalıcı cevap kaydı ve kapalı yardımcı listede, 3.0 yayını kararı bekliyor
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 9419242..0e537fa 100644
+index 9419242..ef474e7 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -29,7 +29,7 @@ index 9419242..0e537fa 100644
  İşleme (her Drive denetiminde önce, ya da Buğra "ekledim" deyince): `git pull`, `python3 tools/medlock.py inbox --get /tmp/inbox` (çözer, listeler) → her dosyayı Drive dosyası gibi işle: `add-doc` (tür/kurul/ders bilgisi gönderenin seçimi; yanlış görünüyorsa içeriğe göre düzelt ve bildir; hoca PDF'ten; `--by <gönderen>` kendi notlarında ve Buğra dışındaki birinin gönderdiği hoca slaytlarında), kart destesi, ses dökümü vurguları, `takvim-es` gerekirse → `python3 tools/medlock.py inbox-done <id>` → `check`, commit, push. PDF değilse (pptx/docx/görsel) PDF'e çevir; çevrilemiyorsa Buğra'ya sor. Raporda kimin ne gönderdiğini yaz.
  
  ## Drive denetimi
-@@ -184,29 +186,43 @@ Bir dersin akışı:
+@@ -184,29 +186,46 @@ Bir dersin akışı:
  6. `lede`'deki soru sayılarını düzelt, `test-load`, çıkmış değiştiyse `build_cx.py <kod> --src`, `check`, commit, push. Şifresiz scratchpad dosyalarını sil.
  7. Buğra'ya kısa sonuç: test başına önce/sonra soru sayısı, kaç çevrildi/düzeltildi, bilerek bırakılanlar. Ayrıntılı rapor belgesi istemiyor.
  
@@ -43,6 +43,9 @@ index 9419242..0e537fa 100644
 +- **Hazırlık tahmini** (`hazirlik(g)`): deste başına "yeni soruyu bilme olasılığı"; çözülen her soru son sonucuna ve üstünden geçen güne göre (FSRS unutma eğrisi, `KALICI`) sayılır, az çözülmüş deste `.36`'dan başlar; ağırlık = dersin gerçek soru payı (`dag`) × `pw`. 40 sorudan önce sayı göstermez. Girilen gerçek puan (`real`) varsa o günkü tahminle farkı kendini düzeltir (`sapma`). Harita (`gokyuzu`): deste = yıldız, ders = takımyıldız; dokununca deste kartı.
 +- **Çalış** (`akisKur`): seçilen süreye göre tekrar → en çok puan kazandıracak destenin önemli sayfaları → o desteden sorular; günlük durum `ml.ak` (cihazda), üstte ince şerit (`#akb`). Ana sayfadaki tek büyük düğme budur; Karma, Çıkmışlar, Prova, Latince altta küçük durur.
 +- **Yardımcıyla konuşma** (`YRK`, kaynak `Astronomican-/konus.js`; ekran `SOR*`): kendi ücretsiz Google (Gemini) ya da Groq anahtarıyla, **yalnız cihazda** (`ml.ai`), sunucu yok, Claude hakkı kullanmaz. Slaytta, notta, çözülen soruda, 3D atlasta ve hazırlık penceresinde (koç). İstek: sistem talimatı + en ilgili slayt sayfalarının metni (gerekirse sayfa görseli) + sorunun şıkları ve kişinin işaretleri; yanıttaki `[s. 43]` slayta, `[atlas: …]` 3D'ye gider. Anahtar yoksa hazır anlatımlar yine çalışır, "Gemini'ye gönder" metni paylaşır. Google'ın ücretsiz katmanı gönderileni kendi ürünlerini geliştirmede kullanabilir (kurulum ekranında yazar). Sınav ve zamana karşı modunda test bitmeden görünmez. "Oturmadı" notları hata bildirimleriyle kopyalanır.
++
++## Arayüz listesi (25 Ara; Buğra: "şimdilik anatomiye odaklan, kalan arayüzü sonra yaparız")
++Kendisi başlatmadan dokunma. Önce şart olanlar (GPT ile aynı görüş): 1) **Plan ekranı** (Buğra'ya göre en kötüsü; baştan bak) 2) yanlış sayılar: kurul sayfasında "1552/1116 soru çözüldü" (silinen ve başka testteki sorular da sayılıyor), aynı ders bir yerde 310 bir yerde 436 soru 3) telefonda test inceleme: soruya kadar çok satır 4) slaytta üstte iki sıra düğme, alttaki çubuk metni örtüyor. Sonra: kurul arasında ana sayfadaki boş harita yerine çalışma durumu ve yaklaşan sınav; Çalış ile Tekrar tek başlangıç (Tekrar sayfası ayrıntılı liste olarak kalır); sürüm notu kısa; test ile Tekrar'ın yazı tipi ve düzeni aynı.
 +
 +## 3D atlas ve çalışma yardımcısı (modüller)
 +Kod ve kurallar kendi depolarında: atlas `Tixdinakar/Astronomican`, yardımcı `Tixdinakar/Astronomican-`; ortak kurallar, çakışmalar ve **tek takvim** `Tixdinakar/Astronomican` › `UYUM.md`. İkisi de katalogdaki anahtarla açılır, kapalıyken MedLock'ta izi görünmez. **Buğra onaylamadan açma.**
@@ -86,7 +89,7 @@ index 9419242..0e537fa 100644
  - [ ] 2. Sayıları değişen hesap soruları: `cz`li soruya şablon (değişkenler, aralıklar, formül); her açılışta yeni sayı, şıklar ve `cz`/`ct` adımları da formülden kurulur, çeldiriciler tipik hatalardan (ters sıra, birim, unutulan adım). Sayılar hesap makinesi istemesin, şıklar çakışmasın, her şablon çok sayıda denemeyle kodla doğrulansın. "Kurul 2 sınavından çıkan ölçüler" 3. maddeyle birlikte ele al; hocanın "sormam" dediği hesaplara şablon yazma. Önce Biyoistatistik ve Biyofizik. Ölçü: yeni sayıyla ilk cevapta doğru oranı.
  - [ ] 3. Tekrarlanan yanlışa benzer soru: 3+ kez yanlış yapılan soruda, açıklamadan sonra aynı bilgiyi başka açıdan soran havuzdaki bir soru (`sib`; yoksa aynı deste ve konu); altta seçilen şıkkın neden yanlış olduğunu tek satırla söyle. Soru uydurulmaz. Ölçü: bu soruların sonraki tekrarda doğru oranı.
  - [ ] 4. Boş bırakılan hesap sorusunda ipucu (25 Ara, Buğra): çalışma modunda doğru şıktan önce `cz` satırları tek tek açılır (önce Formül, sonra Birim), kullanıcı devam eder; sınav ve zamana karşı modunda çıkmaz. İpucuyla bulunan doğru, ilk denemede doğru sayılmasın. Ölçü: boş bırakılan hesap sorusu oranı.
-@@ -238,10 +254,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
+@@ -238,10 +257,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
  `tools/anatomi.py`: genel anatomi Latincesi (ders kaynağı değil, uygulamada böyle yazıyor; Buğra bunu açıkça istedi): kelimeler (isim/sıfat, kategori, Türkçe anlam ve -in/iyelik biçimleri), örnek terimler (`EX`, Latince + doğru Türkçe adı), dilbilgisi dersleri. `python3 tools/anatomi.py` örneklerin hepsi çözülüyor mu diye bakar.
  - Blob `d/<hid("anatomi")>`, katalogda `lat`. `index`/`add-doc` her seferinde yeniden kurar ve slaytlardaki Latince terimleri tarar (`sl`, sayfa dizini `pg`; slayt görünümünde sözlük düğmesi çıkar).
  - Anatomi/Histoloji slaytları gelince: slaytta geçen ama çözülemeyen kelimeleri (`anatomi.py` içinde N/A listelerine) ekle; testlerde yine yalnız slayt kaynak olur. 24 Kas: Deniz Ay'ın 5 destesindeki 78 kelime eklendi (anlamlar slayttan). Slaytlarda cins hataları var (os "Masc.", systema "Fem.", funiculus "Fem."); sözlük ve kartlar doğrusunu kullanır (slayt 155: os neutrum). latinceye-giris s. 84'te "Crus (Fem)" yanlış, crus neutrum. 4 Ara taramasında da: foramen "Fem." (anatomide-sik-kullanilan-terimler s. 4), systema "Fem." (latince-sifatlar s. 48), "Corpus cavernosus" (latince-sifatlar s. 70; doğrusu cavernosum).
@@ -99,7 +102,7 @@ index 9419242..0e537fa 100644
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -283,7 +300,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -283,7 +303,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -108,7 +111,7 @@ index 9419242..0e537fa 100644
  - Sayım: her cevap bir kez (`days`): motorda sayılan soru id'leri `run.mlc`'de; tekrarda aynı oturumda yeniden sorulan sayılmaz. Konu hakimiyeti ve "ilk denemede doğru" yalnız o günün ilk cevabından (`qhRecord`). Seri: en az 1 soru ya da 15 dk çalışma (Saat ya da kendiliğinden sayılan); Pazartesi–Pazar haftasında 1 gün ara serbest (`STREAK_TXT`).
  - Senkron: `syncNow` sürerken yeniden çağrılırsa aynı sözü (`SY.p`) döndürür; GitHub istekleri `fetchT` ile 20 sn'de keser. (Eskiden meşgulken hemen dönüyordu ve Düello'nun "senkron bekleniyor" yeniden çizimi sonsuz döngüye girip uygulamayı donduruyordu.) Düello ilk açılışta yalnız bir kez kendiliğinden eşitler (`SY.dt`).
  - Denetim betiği api.github.com isteklerini engeller; gerçek senkron verisine dokunmaz.
-@@ -292,3 +309,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -292,3 +312,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Boyut
  GitHub Pages sitesi 1 GB'ı geçmemeli. Yatay slaytlar 1100 px WebP q52 (~40 KB/sayfa); dikey A4 sayfalar (not, özet, çıkmış) küçük yazı yüzünden 1800 px q62 (~60–250 KB/sayfa). Ne kadar yer kaldığını izle (`du -sh d`).
  Videolar Drive'da durur (`add-video`), yer tutmaz. Yer biterse (~800 MB): Buğra yeni boş bir depo açar (ör. `MedLock-2`) ve Pages'i açar. Bütün Pages siteleri aynı kökte (tixdinakar.github.io) olduğu için uygulama oradaki blobları doğrudan okuyabilir; aynı anahtarla şifrelenir, şifre tek kalır. O zaman katalog öğelerine depo alanı (`r`) eklenip uygulama ve `medlock.py` buna göre güncellenecek. Eski Astronomican depoları kullanılmaz. Video ve ses GitHub'a uygun değil (dosya başına 100 MB sınırı); gerekirse Drive'da durur, MedLock bağlantı verir. Yalnız görselleri yenilemek için `add_doc(..., keep_text=True)` eski OCR metnini korur.
@@ -5252,10 +5255,10 @@ index 045536f..7522d75 100644
          if a.course and not a.rm:
 diff --git a/tools/uyum.js b/tools/uyum.js
 new file mode 100644
-index 0000000..c8cdb37
+index 0000000..23dbe61
 --- /dev/null
 +++ b/tools/uyum.js
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,105 @@
 +// MedLock + 3D atlas + yardımcı birlikte çalışıyor mu (tools/uyum.sh çalıştırır). Servis işçileri gerçek: istekler araya girilmeden gider.
 +const { chromium } = require("playwright");
 +const BASE = process.argv[2], SHOT = process.argv[3], PASS = process.env.MEDLOCK_PASS;
@@ -5311,6 +5314,7 @@ index 0000000..c8cdb37
 +      await git("#/"); await git("#/atlas"); fr = await atlas(); await fr.click('[data-m="test"]'); await sleep(600);
 +      ok(/1 \/ 10/.test(await fr.evaluate(() => (document.querySelector('[data-tt="devam"]') || {}).textContent || "")), "yarım test profilden sürüyor");
 +      await fr.click('[data-tt="devam"]'); await sleep(1800); await fr.click('[data-tt="bitir"]'); await sleep(300); await back(); ok(await fr.evaluate(() => !document.querySelector('[data-tt="eminim"]')) && (await H()).startsWith("#/atlas"), "geri tuşu 'bitirilsin mi'yi kapattı");
++      await back(); ok((await H()).startsWith("#/atlas") && await fr.evaluate(() => !!document.querySelector('[data-tt="devam"]')), "geri tuşu testi bırakıp test başına döndü, yarım test duruyor");
 +      const A = await PS("an"), B = JSON.parse(JSON.stringify(A)); B["y|" + yer].at += 5; B["y|" + yer].b = 4; delete B.t1;
 +      ok(await pg.evaluate(([A, B, k]) => { const o = window.__ml.mergeP({ at: 1, an: A }, { at: 2, an: B }).an; return o["y|" + k].b === 4 && !!o.t1; }, [A, B, yer]), "senkronda en yeni kayıt kazanıyor, eksik kayıt silinmiyor");
 +      await git("#/"); const tm = await PS("tm"); ok(Object.values(tm).some(g => Object.values(g).some(m => m.Anatomi > 0)), "atlasta geçen süre Anatomi'ye yazılıyor: " + JSON.stringify(Object.values(Object.values(tm)[0] || {})[0]));

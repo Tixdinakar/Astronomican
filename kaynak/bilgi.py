@@ -390,10 +390,11 @@ YAN = {
 }
 # derste bakış: "kemik|nokta": [yan açı, yükseklik, 1 = yalnız o kemik]. Yazılmayan noktada yön kendiliğinden bulunur (0 ön, 180 arka, -90 sağ yan, 90 iç yan)
 YON = {
-"clavicle|": [0, 20], "scapula|": [180, 0], "scapula|Cavitas glenoidalis": [-70, 0, 1], "scapula|Incisura scapulae": [0, 25], "scapula|Tuberculum supraglenoideum": [-60, 15, 1], "scapula|Tuberculum infraglenoideum": [-75, -5, 1], "scapula|Processus coracoideus": [-20, 10],
+ "sphenoid-bone|Canalis opticus": [-20, 5], "sphenoid-bone|Foramen rotundum": [20, 5, 1],
+"clavicle|": [0, 20], "scapula|": [180, 0], "scapula|Cavitas glenoidalis": [-70, 0, 1], "scapula|Incisura scapulae": [180, 25, 1], "scapula|Tuberculum supraglenoideum": [-60, 15, 1], "scapula|Tuberculum infraglenoideum": [-75, -5, 1], "scapula|Processus coracoideus": [-20, 10],
 "humerus|": [0, 0], "humerus|Caput humeri": [40, 10, 1], "humerus|Trochlea humeri": [0, 5, 1], "humerus|Capitulum humeri": [-25, 5, 1], "humerus|Fossa olecrani": [180, 5, 1], "humerus|Sulcus n. ulnaris": [165, -5, 1], "humerus|Sulcus n. radialis": [180, 0],
-"radius|": [0, 0], "radius|Fovea articularis capitis radii": [10, 55, 1], "radius|Circumferentia articularis capitis radii": [40, 10, 1], "radius|Incisura ulnaris": [75, -5, 1], "radius|Facies articularis carpea": [0, -55, 1], "radius|Tuberositas radii": [25, 0], "radius|Tuberculum dorsale radii": [180, 5],
-"ulna|": [0, 0], "ulna|Olecranon": [180, 10], "ulna|Incisura trochlearis": [-10, 15, 1], "ulna|Processus coronoideus ulnae": [0, 10, 1], "ulna|Incisura radialis": [-70, 10, 1], "ulna|Tuberositas ulnae": [0, 0, 1], "ulna|Caput ulnae": [-150, 5],
+"radius|": [0, 0], "radius|Fovea articularis capitis radii": [10, 55, 1], "radius|Circumferentia articularis capitis radii": [-90, 5], "radius|Incisura ulnaris": [75, -5, 1], "radius|Facies articularis carpea": [0, -55, 1], "radius|Tuberositas radii": [25, 0], "radius|Tuberculum dorsale radii": [180, 5],
+"ulna|": [0, 0], "ulna|Olecranon": [180, 10], "ulna|Incisura trochlearis": [-10, 15, 1], "ulna|Processus coronoideus ulnae": [0, 10, 1], "ulna|Incisura radialis": [-70, 10, 1], "ulna|Tuberositas ulnae": [0, 0, 1], "ulna|Caput ulnae": [100, -5],
 **{b + "|": [0, 5] for b in ("scaphoid-bone", "lunate-bone", "triquetrum-bone", "pisiform-bone", "trapezium-bone", "trapezoid-bone", "capitate-bone", "hamate-bone")}, "hamate-bone|Hamulus ossis hamati": [0, 5], "third-metacarpal-bone|Caput ossis metacarpi": [180, 0], "triquetrum-bone|": [180, 0], "trapezoid-bone|": [180, 0],
 "hip-bone|": [-65, 0], "hip-bone|Os ilium": [-70, 0], "hip-bone|Os ischii": [-110, -5, 1], "hip-bone|Os pubis": [0, 0], "hip-bone|Acetabulum": [-70, 0, 1], "hip-bone|Facies lunata": [-70, -5, 1], "hip-bone|Foramen obturatum": [125, -5, 1], "hip-bone|Crista iliaca": [-70, 25], "hip-bone|Facies symphysialis ossis pubis": [80, 0, 1], "hip-bone|Tuberculum pubicum": [0, 5],
 "femur|": [0, 0], "femur|Caput femoris": [15, 5, 1], "femur|Fovea capitis femoris": [80, 10, 1], "femur|Collum femoris": [0, 0, 1], "femur|Trochanter minor": [160, 0, 1], "femur|Crista intertrochanterica": [180, 0], "femur|Linea aspera": [180, 0], "femur|Condylus medialis femoris": [150, -5, 1], "femur|Condylus lateralis femoris": [-150, -5, 1], "femur|Epicondylus medialis femoris": [70, 0], "femur|Facies patellaris femoris": [0, 0, 1],
@@ -403,10 +404,10 @@ YON = {
 "vertebra-l3|": [-50, 20], "vertebra-l3|Corpus vertebrae": [-50, 10], "vertebra-l3|Lamina arcus vertebrae": [180, 5, 1], "vertebra-l3|Processus spinosus": [-100, 5], "vertebra-l3|Processus transversus": [150, 15], "vertebra-l3|Foramen vertebrale": [0, 80, 1], "vertebra-l3|Processus articularis superior vertebrae": [150, 20, 1],
 "atlas-c1|": [0, 45, 1], "atlas-c1|Massa lateralis atlantis": [-20, 20, 1], "atlas-c1|Facies articularis superior atlantis": [0, 65, 1], "atlas-c1|Arcus anterior atlantis": [0, 20, 1], "atlas-c1|Fovea dentis": [180, 20, 1], "atlas-c1|Arcus posterior atlantis": [180, 30, 1], "atlas-c1|Sulcus a. vertebralis": [-150, 45, 1], "axis-c2|": [-40, 15, 1], "axis-c2|Dens axis": [0, 10, 1],
 "vertebra-c4|": [-30, 20], "vertebra-c4|Foramen transversarium": [0, 70, 1], "vertebra-c4|Tuberculum anterius processus transversi": [-25, 20, 1], "vertebra-c4|Tuberculum posterius processus transversi": [-120, 20, 1], "vertebra-c4|Sulcus nervi spinalis": [-85, 35, 1], "vertebra-c7|": [-100, 5],
-"vertebra-t8|": [-60, 10, 1], "vertebra-t8|Fovea costalis superior": [-100, 10, 1], "vertebra-t8|Fovea costalis inferior": [-100, -5, 1], "vertebra-t8|Fovea costalis processus transversi": [-20, 5, 1],
+"vertebra-t8|": [-60, 10, 1], "vertebra-t8|Fovea costalis superior": [-100, 10, 1], "vertebra-t8|Fovea costalis inferior": [-100, -5, 1], "vertebra-t8|Fovea costalis processus transversi": [100, 5],
 "sacrum|": [0, 0], "sacrum|Promontorium": [-30, 15], "sacrum|Facies auricularis ossis sacri": [-95, 0, 1], "sacrum|Hiatus sacralis": [180, -10], "sacrum|Cornu sacrale": [180, -5], "coccyx|": [180, 0],
 "frontal-bone|Bregma": [0, 70], "frontal-bone|Sutura coronalis": [-40, 45], "parietal-bone|Sutura sagittalis": [180, 70], "temporal-bone|Processus styloideus": [-80, -8], "zygomatic-bone|": [-45, 0], "nasal-bone|": [-20, 0], "lacrimal-bone|": [-50, 5], "inferior-nasal-concha-bone|": [-25, 5, 1], "vomer|": [-65, 0, 1], "sphenoid-bone|Choana": [180, -30],
-"maxilla|": [-25, 0], "maxilla|Foramen incisivum": [0, -70, 1], "maxilla|Processus palatinus maxillae": [0, -70, 1], "palatine-bone|": [180, -45], "mandible|": [-50, 5], "mandible|Processus coronoideus mandibulae": [-85, 5], "mandible|Processus condylaris": [-85, 5], "mandible|Incisura mandibulae": [-85, 5], "mandible|Spina mentalis superior": [180, 5], "hyoid-bone|": [-35, 25, 1], "hyoid-bone|Corpus ossis hyoidei": [0, 20, 1], "hyoid-bone|Cornu majus ossis hyoidei": [-90, 15, 1], "hyoid-bone|Cornu minus ossis hyoidei": [-40, 30, 1],
+"maxilla|": [-25, 0], "maxilla|Foramen incisivum": [0, -70, 1], "maxilla|Processus palatinus maxillae": [0, -70, 1], "palatine-bone|": [180, -45], "mandible|": [-50, 5], "mandible|Processus coronoideus mandibulae": [-85, 5, 1], "mandible|Processus condylaris": [-85, 5, 1], "mandible|Incisura mandibulae": [-85, 5], "mandible|Spina mentalis superior": [180, 5], "hyoid-bone|": [-35, 25, 1], "hyoid-bone|Corpus ossis hyoidei": [0, 20, 1], "hyoid-bone|Cornu majus ossis hyoidei": [-90, 15, 1], "hyoid-bone|Cornu minus ossis hyoidei": [-40, 30, 1],
 "occipital-bone|Pars basilaris ossis occipitalis": [0, 78], "occipital-bone|Foramen magnum": None, "occipital-bone|Canalis nervi hypoglossi": [75, 55], "sphenoid-bone|Lamina lateralis processus pterygoidei": [-80, -5, 1], "sphenoid-bone|Processus pterygoideus": [180, -5, 1], "sphenoid-bone|Fossa pterygoidea": [180, -10, 1], "sphenoid-bone|Hamulus pterygoideus": [180, -20, 1],
 }
 # modelin kaynağında yanlış yerde duran noktalar: [yer, yön]. Sakral açıklık modelde kanalın üst ağzındaydı; arka duvarın bittiği yer y 868-883
@@ -474,6 +475,46 @@ DERS = {
 ],
 }
 
+# Komşu kemikler: hangi kemik hangisiyle, hangi eklemle (genel anatomi; hocanın slaytı gelince karşılaştır). [kemik, kemik, eklemin Latince adı]
+def _kom():
+    L = []; e = lambda a, ad, *B: L.extend([a, b, ad] for b in B)
+    e("scapula", "Art. acromioclavicularis", "clavicle"); e("clavicle", "Art. sternoclavicularis", "manubrium-of-sternum"); e("scapula", "Art. humeri", "humerus")
+    e("humerus", "Art. humeroulnaris", "ulna"); e("humerus", "Art. humeroradialis", "radius"); e("radius", "Art. radioulnaris proximalis ve distalis", "ulna"); e("radius", "Art. radiocarpea", "scaphoid-bone", "lunate-bone")
+    e("scaphoid-bone", "Artt. intercarpeae", "lunate-bone"); e("scaphoid-bone", "Art. mediocarpea", "capitate-bone", "trapezium-bone", "trapezoid-bone"); e("lunate-bone", "Artt. intercarpeae", "triquetrum-bone"); e("lunate-bone", "Art. mediocarpea", "capitate-bone", "hamate-bone")
+    e("triquetrum-bone", "Art. ossis pisiformis", "pisiform-bone"); e("triquetrum-bone", "Art. mediocarpea", "hamate-bone"); e("trapezium-bone", "Artt. intercarpeae", "trapezoid-bone"); e("trapezoid-bone", "Artt. intercarpeae", "capitate-bone"); e("capitate-bone", "Artt. intercarpeae", "hamate-bone")
+    e("trapezium-bone", "Art. carpometacarpea pollicis", "first-metacarpal-bone"); C = "Artt. carpometacarpeae"
+    e("trapezium-bone", C, "second-metacarpal-bone"); e("trapezoid-bone", C, "second-metacarpal-bone"); e("capitate-bone", C, "second-metacarpal-bone", "third-metacarpal-bone", "fourth-metacarpal-bone"); e("hamate-bone", C, "fourth-metacarpal-bone", "fifth-metacarpal-bone")
+    N = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
+    for i in N[:5]: e(i + "-metacarpal-bone", "Artt. metacarpophalangeae", f"proximal-phalanx-of-{i}-finger-of-hand"); e(i + "-metatarsal-bone", "Artt. metatarsophalangeae", f"proximal-phalanx-of-{i}-finger-of-foot")
+    e("hip-bone", "Art. sacroiliaca", "sacrum"); e("hip-bone", "Art. coxae", "femur"); e("femur", "Art. genus", "tibia", "patella"); e("tibia", "Art. tibiofibularis ve syndesmosis tibiofibularis", "fibula"); e("talus", "Art. talocruralis", "tibia", "fibula")
+    e("talus", "Art. subtalaris", "calcaneus"); e("talus", "Art. talocalcaneonavicularis", "navicular-bone"); e("calcaneus", "Art. calcaneocuboidea", "cuboid-bone")
+    e("navicular-bone", "Art. cuneonavicularis", "medial-cuneiform-bone", "intermediate-cuneiform-bone", "lateral-cuneiform-bone"); e("intermediate-cuneiform-bone", "Artt. intercuneiformes", "medial-cuneiform-bone", "lateral-cuneiform-bone"); e("cuboid-bone", "Art. cuneocuboidea", "lateral-cuneiform-bone")
+    T = "Artt. tarsometatarsales"; e("medial-cuneiform-bone", T, "first-metatarsal-bone", "second-metatarsal-bone"); e("intermediate-cuneiform-bone", T, "second-metatarsal-bone"); e("lateral-cuneiform-bone", T, "third-metatarsal-bone"); e("cuboid-bone", T, "fourth-metatarsal-bone", "fifth-metatarsal-bone")
+    e("body-of-sternum", "Symphysis manubriosternalis", "manubrium-of-sternum"); e("body-of-sternum", "Symphysis xiphosternalis", "xiphoid-process")
+    for i, n in enumerate(N, 1):
+        e(n + "-rib", "Art. capitis costae ve art. costotransversaria" if i < 11 else "Art. capitis costae", f"vertebra-t{i}")
+        if 1 < i < 11: e(n + "-rib", "Art. capitis costae", f"vertebra-t{i-1}")
+        if i < 11: e(n + "-rib", "Artt. costochondrales", f"costal-cartilage-of-{n}-rib")
+    e("manubrium-of-sternum", "Synchondrosis costae primae", "costal-cartilage-of-first-rib"); e("manubrium-of-sternum", "Artt. sternocostales", "costal-cartilage-of-second-rib")
+    e("body-of-sternum", "Artt. sternocostales", *[f"costal-cartilage-of-{n}-rib" for n in N[1:7]])
+    e("atlas-c1", "Art. atlantooccipitalis", "occipital-bone"); e("atlas-c1", "Art. atlantoaxialis", "axis-c2")
+    V = ["axis-c2"] + [f"vertebra-c{i}" for i in range(3, 8)] + [f"vertebra-t{i}" for i in range(1, 13)] + [f"vertebra-l{i}" for i in range(1, 6)]
+    for a, b in zip(V, V[1:]): e(a, "Symphysis intervertebralis ve artt. zygapophysiales", b)
+    e("sacrum", "Art. lumbosacralis", "vertebra-l5"); e("sacrum", "Art. sacrococcygea", "coccyx")
+    for a, b, ad in [("frontal", "parietal", "Sutura coronalis"), ("parietal", "occipital", "Sutura lambdoidea"), ("parietal", "temporal", "Sutura squamosa"), ("parietal", "sphenoid", "Sutura sphenoparietalis"), ("temporal", "occipital", "Sutura occipitomastoidea"),
+        ("temporal", "sphenoid", "Sutura sphenosquamosa"), ("temporal", "zygomatic", "Sutura temporozygomatica"), ("frontal", "sphenoid", "Sutura sphenofrontalis"), ("frontal", "ethmoid", "Sutura frontoethmoidalis"), ("frontal", "lacrimal", "Sutura frontolacrimalis"),
+        ("frontal", "nasal", "Sutura frontonasalis"), ("frontal", "zygomatic", "Sutura frontozygomatica"), ("sphenoid", "occipital", "Synchondrosis sphenooccipitalis"), ("sphenoid", "ethmoid", "Sutura sphenoethmoidalis"), ("sphenoid", "zygomatic", "Sutura sphenozygomatica"),
+        ("sphenoid", "palatine", ""), ("ethmoid", "lacrimal", "Sutura ethmoidolacrimalis"), ("ethmoid", "palatine", "Sutura palatoethmoidalis")]: e(a + "-bone", ad, b + "-bone")
+    e("vomer", "", "sphenoid-bone", "ethmoid-bone", "palatine-bone", "maxilla"); K = "inferior-nasal-concha-bone"; e(K, "", "maxilla", "palatine-bone", "ethmoid-bone"); e(K, "Sutura lacrimoconchalis", "lacrimal-bone")
+    for b, ad in [("frontal-bone", "Sutura frontomaxillaris"), ("zygomatic-bone", "Sutura zygomaticomaxillaris"), ("nasal-bone", "Sutura nasomaxillaris"), ("lacrimal-bone", "Sutura lacrimomaxillaris"), ("ethmoid-bone", "Sutura ethmoidomaxillaris"), ("palatine-bone", "Sutura palatina transversa")]: e("maxilla", ad, b)
+    e("mandible", "Art. temporomandibularis", "temporal-bone")
+    return L
+KOM = _kom()
+# tartışmalı ya da yalnız yakın duran çiftler: komşu diye yazılmaz, soruda yanlış şık da olmaz
+KOMX = [["navicular-bone", "cuboid-bone"], ["calcaneus", "navicular-bone"], ["ulna", "lunate-bone"], ["ulna", "triquetrum-bone"], ["clavicle", "first-rib"], ["clavicle", "costal-cartilage-of-first-rib"], ["lateral-cuneiform-bone", "second-metatarsal-bone"], ["lateral-cuneiform-bone", "fourth-metatarsal-bone"],
+    ["sphenoid-bone", "maxilla"], ["ethmoid-bone", "nasal-bone"], ["axis-c2", "occipital-bone"], ["fibula", "calcaneus"], ["trapezoid-bone", "third-metacarpal-bone"], ["cuboid-bone", "talus"], ["cuboid-bone", "third-metatarsal-bone"], ["hamate-bone", "pisiform-bone"], ["tibia", "patella"], ["trapezium-bone", "capitate-bone"], ["scaphoid-bone", "hamate-bone"], ["trapezoid-bone", "first-metacarpal-bone"]] \
+    + [["scapula", n + "-rib"] for n in "second third fourth fifth sixth seventh".split()] + [[f"{a}-meta{t}al-bone", f"{b}-meta{t}al-bone"] for t in ("carp", "tars") for a, b in zip("first second third fourth".split(), "second third fourth fifth".split())]
+
 
 def main():
     dz = os.path.join(K, "veri/dizin.json"); z = json.load(open(dz, encoding="utf-8")); D = {b["id"]: b for b in z["x"]}; hata = []; bos = []
@@ -506,8 +547,12 @@ def main():
             for m in re.findall(r"[Mm]\. [a-z]+(?: [a-z]+){0,2}(?='| (?:başlar|yapışır|tutunur|ve|ile)|,)", t):
                 w = m[3:].split()[0]
                 if L and w[:6] not in L and re.search(r"başla|yapış|tutun", t): print("  bak:", b, "|", la, "|", m)
+    for a, b, *_ in KOM + KOMX:
+        if a not in D or b not in D: hata.append(f"komşu: {a} – {b}")
+    kc = [frozenset(x[:2]) for x in KOM]
+    if len(kc) != len(set(kc)): hata.append("komşu iki kez: " + ", ".join("–".join(x) for x in set(kc) if kc.count(x) > 1))
     if hata: sys.exit("\n".join(hata))
-    json.dump({"i": {b + "|" + la: t for b, T in B.items() for la, t in T.items()}, "yan": YAN, "yon": {a: y for a, y in YON.items() if y}, "ders": DERS}, open(os.path.join(K, "veri/bilgi.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"i": {b + "|" + la: t for b, T in B.items() for la, t in T.items()}, "yan": YAN, "yon": {a: y for a, y in YON.items() if y}, "ders": DERS, "kom": KOM, "komx": KOMX}, open(os.path.join(K, "veri/bilgi.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = sum(len(L) for P in DERS.values() for _, L in P); print("yazı", sum(len(T) for T in B.values()), "· ders bölümü", sum(len(P) for P in DERS.values()), "· durak", n, "· yazısız önemli nokta", len(bos)); print("\n".join(bos))
 
 
