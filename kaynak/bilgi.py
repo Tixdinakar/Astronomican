@@ -511,6 +511,8 @@ def _kom():
     return L
 KOM = _kom()
 # tartışmalı ya da yalnız yakın duran çiftler: komşu diye yazılmaz, soruda yanlış şık da olmaz
+KOMK = [["capitate-bone", "fourth-metacarpal-bone"], ["capitate-bone", "second-metacarpal-bone"], ["trapezium-bone", "second-metacarpal-bone"], ["medial-cuneiform-bone", "second-metatarsal-bone"], ["scaphoid-bone", "trapezoid-bone"], ["lunate-bone", "hamate-bone"],
+    ["ethmoid-bone", "palatine-bone"], ["inferior-nasal-concha-bone", "ethmoid-bone"], ["vomer", "maxilla"], ["vomer", "palatine-bone"], ["vomer", "sphenoid-bone"]]  # komşudur ama küçük temas: listede yazar, sorulmaz
 KOMX = [["navicular-bone", "cuboid-bone"], ["calcaneus", "navicular-bone"], ["ulna", "lunate-bone"], ["ulna", "triquetrum-bone"], ["clavicle", "first-rib"], ["clavicle", "costal-cartilage-of-first-rib"], ["lateral-cuneiform-bone", "second-metatarsal-bone"], ["lateral-cuneiform-bone", "fourth-metatarsal-bone"],
     ["sphenoid-bone", "maxilla"], ["ethmoid-bone", "nasal-bone"], ["axis-c2", "occipital-bone"], ["fibula", "calcaneus"], ["trapezoid-bone", "third-metacarpal-bone"], ["cuboid-bone", "talus"], ["cuboid-bone", "third-metatarsal-bone"], ["hamate-bone", "pisiform-bone"], ["tibia", "patella"], ["trapezium-bone", "capitate-bone"], ["scaphoid-bone", "hamate-bone"], ["trapezoid-bone", "first-metacarpal-bone"]] \
     + [["scapula", n + "-rib"] for n in "second third fourth fifth sixth seventh".split()] + [[f"{a}-meta{t}al-bone", f"{b}-meta{t}al-bone"] for t in ("carp", "tars") for a, b in zip("first second third fourth".split(), "second third fourth fifth".split())]
@@ -547,12 +549,12 @@ def main():
             for m in re.findall(r"[Mm]\. [a-z]+(?: [a-z]+){0,2}(?='| (?:başlar|yapışır|tutunur|ve|ile)|,)", t):
                 w = m[3:].split()[0]
                 if L and w[:6] not in L and re.search(r"başla|yapış|tutun", t): print("  bak:", b, "|", la, "|", m)
-    for a, b, *_ in KOM + KOMX:
+    for a, b, *_ in KOM + KOMX + KOMK:
         if a not in D or b not in D: hata.append(f"komşu: {a} – {b}")
     kc = [frozenset(x[:2]) for x in KOM]
     if len(kc) != len(set(kc)): hata.append("komşu iki kez: " + ", ".join("–".join(x) for x in set(kc) if kc.count(x) > 1))
     if hata: sys.exit("\n".join(hata))
-    json.dump({"i": {b + "|" + la: t for b, T in B.items() for la, t in T.items()}, "yan": YAN, "yon": {a: y for a, y in YON.items() if y}, "ders": DERS, "kom": KOM, "komx": KOMX}, open(os.path.join(K, "veri/bilgi.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"i": {b + "|" + la: t for b, T in B.items() for la, t in T.items()}, "yan": YAN, "yon": {a: y for a, y in YON.items() if y}, "ders": DERS, "kom": KOM, "komx": KOMX + KOMK}, open(os.path.join(K, "veri/bilgi.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = sum(len(L) for P in DERS.values() for _, L in P); print("yazı", sum(len(T) for T in B.values()), "· ders bölümü", sum(len(P) for P in DERS.values()), "· durak", n, "· yazısız önemli nokta", len(bos)); print("\n".join(bos))
 
 

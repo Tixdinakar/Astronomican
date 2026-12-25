@@ -31,7 +31,7 @@ function tEsle(b,ilk){const L=b.L.filter(l=>l.q&&!(kes&&DUZ[kes].distanceToPoint
   if(s.length==4&&(!iyi||Math.random()<.4)){iyi={p:s.map(z=>z.l.la),y:[az,el]}}}
  return iyi}
 // komşusu hangisi: doğru şık eklem yaptığı bir kemik; yanlışlar aynı bölgeden, ona değmeyen kemikler
-function komSoru(b,s){const K=komsu(b).filter(k=>katli(k.b)&&k.b.m&&!k.b.z);if(!K.length)return null;const n=kar(K)[0],yk=new Set([b.id,...komsu(b).map(k=>k.b.id),...(BIL.komx||[]).filter(k=>k.includes(b.id)).flat()]),sf=sinif(n.b),V=D.filter(x=>x.t=='k'&&x.m&&!x.z&&katli(x)&&!yk.has(x.id)&&komsu(x).length),o=[n.b.la];
+function komSoru(b,s){const K=komsu(b).filter(k=>katli(k.b)&&k.b.m&&!k.b.z&&!(BIL.komx||[]).some(x=>x.includes(b.id)&&x.includes(k.b.id)));if(!K.length)return null;const n=kar(K)[0],yk=new Set([b.id,...komsu(b).map(k=>k.b.id),...(BIL.komx||[]).filter(k=>k.includes(b.id)).flat()]),sf=sinif(n.b),V=D.filter(x=>x.t=='k'&&x.m&&!x.z&&katli(x)&&!yk.has(x.id)&&komsu(x).length),o=[n.b.la];
  for(const x of[...kar(V.filter(x=>x.r==n.b.r&&sinif(x)==sf)).slice(0,sf?2:4),...kar(V.filter(x=>x.r==b.r&&!sinif(x))),...kar(V.filter(x=>!sinif(x))),...kar(V)])if(o.length<5&&!o.includes(x.la))o.push(x.la);return o.length<5?null:{s,b:b.id,t:'k',k:'kom',n:n.b.id,ad:n.ad,o:kar(o)}}
 const komAd=q=>D.find(b=>b.id==q.n).la;
 function tSoru(h,s,A,tip){let k=kar(tip.filter(t=>t=='sec'||t=='bul'||t=='esle'&&h.l||t=='kem'&&kemUygun(h)||t=='yan'&&!h.l&&BIL.yan[h.b.id]||t=='kom'&&!h.l&&h.t=='k'&&!sinif(h.b)&&komSoru(h.b,s)))[0];if(!k)return null;if(k=='kom')return komSoru(h.b,s);if(k=='yan')return yanSoru(h.b,s);const q={s,b:h.b.id,t:h.t,k};if(h.l)q.l=h.l.la;
