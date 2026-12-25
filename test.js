@@ -25,10 +25,14 @@ const ipucu=(l,b)=>{const g=s=>duz(s).split(/[^a-z]+/).filter(x=>x.length>3).map
 let tekNokta=null;const tekMi=l=>{if(!tekNokta){tekNokta={};for(const b of D)for(const x of b.L||[])tekNokta[x.la]=(tekNokta[x.la]||0)+1}return tekNokta[l.la]==1};
 const kemUygun=q=>q.l&&tekMi(q.l)&&!ipucu(q.l,q.b)&&!/^(vertebra|atlas|axis|.*rib$|.*phalanx|.*meta)/.test(q.b.id);
 // eşleştirme: bir kemikte aynı yönden görünen, birbirinden ayrık dört nokta
-function tEsle(b,ilk){const L=b.L.filter(l=>l.q&&!(kes&&DUZ[kes].distanceToPoint(new THREE.Vector3(...l.p))<0)),r=b.m.geometry.boundingSphere.radius;if(L.length<4||ilk&&!L.includes(ilk))return null;let iyi=null;
- for(const az of kar([0,45,90,135,180,225,270,315]))for(const el of kes=='ic'?[78]:[0,45,-45]){const d=yonV(az,el),x=new THREE.Vector3(0,1,0).cross(d).normalize(),y=d.clone().cross(x),s=[];
-  for(const l of[...(ilk?[ilk]:[]),...kar(L.filter(l=>l!=ilk))]){const p=new THREE.Vector3(...l.p),u=[p.dot(x),p.dot(y)];if(s.some(z=>Math.hypot(z.u[0]-u[0],z.u[1]-u[1])<r*.17)){if(l==ilk)break;continue}if(ortulu(p,d,[b.m])){if(l==ilk)break;continue}s.push({l,u});if(s.length==4)break}
-  if(s.length==4&&(!iyi||Math.random()<.4)){iyi={p:s.map(z=>z.l.la),y:[az,el]}}}
+function tEsle(b,ilk,yal){const L=b.L.filter(l=>(yal?yal.includes(l.la):l.q)&&!(kes&&DUZ[kes].distanceToPoint(new THREE.Vector3(...l.p))<0)),r=b.m.geometry.boundingSphere.radius;if(L.length<4||ilk&&!L.includes(ilk))return null;let iyi=null;
+ // bakış yönü: dördü de görünsün ve birbirinden olabildiğince ayrık dursun
+ const gorur=(p,d)=>{const c=d.clone().multiplyScalar(r*5).add(new THREE.Vector3(...b.ce)),q=p.clone().sub(c),u=q.length();ray.set(c,q.normalize());ray.far=u-Math.min(4,r*.06);return!vur([b.m])};
+ for(const az of kar([0,30,60,90,120,150,180,210,240,270,300,330]))for(const el of kes=='ic'?[78]:[0,25,-25]){const d=yonV(az,el),x=new THREE.Vector3(0,1,0).cross(d).normalize(),y=d.clone().cross(x);
+  for(const ar of[.4,.3,.22]){if(iyi&&iyi.ar>ar)break;const s=[];let ol=1;
+   for(const l of[...(ilk?[ilk]:[]),...kar(L.filter(l=>l!=ilk))]){const p=new THREE.Vector3(...l.p),u=[p.dot(x),p.dot(y)];if(s.some(z=>Math.hypot(z.u[0]-u[0],z.u[1]-u[1])<r*ar)||!gorur(p,d)){if(l==ilk){ol=0;break}continue}s.push({l,u});if(s.length==4)break}
+   if(ol&&s.length==4){if(!iyi||iyi.ar<ar||Math.random()<.3)iyi={p:s.map(z=>z.l.la),y:[az,el],ar};break}}}
+ if(iyi)delete iyi.ar;
  return iyi}
 // komşusu hangisi: doğru şık eklem yaptığı bir kemik; yanlışlar aynı bölgeden, ona değmeyen kemikler
 function komSoru(b,s){const K=komsu(b).filter(k=>katli(k.b)&&k.b.m&&!k.b.z&&!(BIL.komx||[]).some(x=>x.includes(b.id)&&x.includes(k.b.id)));if(!K.length)return null;const n=kar(K)[0],yk=new Set([b.id,...komsu(b).map(k=>k.b.id),...(BIL.komx||[]).filter(k=>k.includes(b.id)).flat()]),sf=sinif(n.b),V=D.filter(x=>x.t=='k'&&x.m&&!x.z&&katli(x)&&!yk.has(x.id)&&komsu(x).length),o=[n.b.la];

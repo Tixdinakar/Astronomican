@@ -14,7 +14,7 @@ const dKayit=()=>DEPO.oku('d1')||{},dYaz=(k,b,o)=>{const K=dKayit();K[k]=Object.
 const yanlar=()=>D.filter(b=>BIL.yan[b.id]&&katli(b)&&odak(b));
 // konu açılınca panelin başında duran liste
 function dListe(){const L=konu&&BIL.ders[konu.id];if(!L)return'';const K=dKayit()[konu.id]||{},s=L.findIndex((_,i)=>!K[i]),y=yanlar().length>3;
- return`<h3>Adım adım</h3>${L.map(([ad,S],i)=>{const k=K[i];return`<button class="li drs ${k?'ok':i==s?'su':''}" data-ds="ac:${i}"><b>${esc(ad)}</b><span>${S.length} yer${k?k.n?` · testte ${k.d} / ${k.n}`:' · gezildi':''}</span></button>`}).join('')}${y?'<button class="li drs yn_" data-ds="yan"><b>Sağ mı, sol mu?</b><span>Tek kemik, tarafını sen söyle</span></button>':''}`}
+ return`<h3>Adım adım</h3><p class="kyn">Genel anatomi bilgisi; sınavda hocanın slaytı esastır.</p>${L.map(([ad,S],i)=>{const k=K[i];return`<button class="li drs ${k?'ok':i==s?'su':''}" data-ds="ac:${i}"><b>${esc(ad)}</b><span>${S.length} yer${k?k.n?` · testte ${k.d} / ${k.n}`:' · gezildi':''}</span></button>`}).join('')}${y?'<button class="li drs yn_" data-ds="yan"><b>Sağ mı, sol mu?</b><span>Tek kemik, tarafını sen söyle</span></button>':''}`}
 async function dAc(b,i=0){document.body.classList.add('ders');DR={k:konu.id,b,i,sor:DR?DR.sor:0,gor:1};DRD=null;ad=false;await yukle();if(DR)dGit(i)}
 function dGit(i){const L=BIL.ders[DR.k][DR.b][1];if(i<0)return;if(i>=L.length)return dSon();DR.i=i;DR.gor=!DR.sor;DR.not=0;const[id,la]=L[i],b=D.find(x=>x.id==id);if(!b||!b.m)return dGit(i+1);
  gizli=gizli.filter(x=>x!=b);const l=la?b.L.find(x=>x.la==la):null,y=BIL.yon[id+'|'+la],r=b.m.geometry.boundingSphere.radius;sel=b;kume=null;one=false;kesBirak();lm=l;yama=null;tek=!!(y&&y[2]);(b.L||[]).forEach(x=>{delete x.g});boya();
@@ -28,12 +28,16 @@ function dPanel(){const[ad_,L]=BIL.ders[DR.k][DR.b],[id,la]=L[DR.i],n=L.length,b
  +`<div class="sr"><button class="chip" data-ds="sor" aria-pressed="${!!s}">Adları kapat, ben söyleyeyim</button></div>`
  +(!g?'<div class="nav"><button class="son" data-ds="gor">Adını göster</button></div>':s&&!DR.not?'<div class="nav"><button data-ds="not:0">Bilemedim</button><button class="son" data-ds="not:1">Bildim</button></div>':`<div class="nav"><button data-ds="git:${DR.i-1}" ${DR.i?'':'disabled'}>Önceki</button><button class="son" data-ds="git:${DR.i+1}">${DR.i+1<n?'Sonraki':'Bölümü bitir'}</button></div>`)+'</div>';sigdir('d'+DR.b);P.scrollTop=0;bildir()}
 function dSon(){const{k,b}=DR,L=BIL.ders[k],[ad_,S]=L[b],c=L[b+1];dYaz(k,b,{});DR.i=S.length-1;DR.son=1;lm=null;sel=null;tek=false;boya();cubuk();kadraj(konu&&konu.y||[0,0]);
- P.innerHTML=`<div class="tb"><b>${esc(ad_)}</b><button class="chip" data-ds="kapat">Kapat</button></div><h2>Şimdi sen bul</h2><p>Gezdiğin ${S.length} yer karışık sorulur. Yanlışların tekrar listene girer.</p><button class="big" data-ds="test">Başla</button><div class="nav"><button data-ds="git:0">Baştan gez</button>${c?`<button data-ds="ac:${b+1}">Sıradaki: ${esc(c[0])}</button>`:''}</div>`;sigdir('son');P.scrollTop=0;bildir()}
+ P.innerHTML=`<div class="tb"><b>${esc(ad_)}</b><button class="chip" data-ds="kapat">Kapat</button></div><h2>Şimdi sen bul</h2><p>Gezdiğin ${S.length} yer karışık sorulur; eşleştirme ve komşu kemik de gelir. Yanlışların tekrar listene girer.</p><button class="big" data-ds="test">Başla</button><div class="nav"><button data-ds="git:0">Baştan gez</button>${c?`<button data-ds="ac:${b+1}">Sıradaki: ${esc(c[0])}</button>`:''}</div>`;sigdir('son');P.scrollTop=0;bildir()}
 function dKapat(){DR=null;document.body.classList.remove('ders');sel=lm=yama=null;tek=false;kesBirak();boya();cubuk();panel();kadraj(konu&&konu.y||[0,0])}
 // dersin testi: test bölümünün motoruyla, yalnız bu yerler
 async function tKur(Q,ad_,ek){document.body.classList.add('sinav');T=Object.assign({ek:'soru',q:Q,a:Q.map(()=>null),i:0,mod:'c',dk:20,sn:0,ad:ad_},ek);tKaydet();tSay();tGoster(0)}
 async function dTest(){const{k,b}=DR,[ad_,L]=BIL.ders[k][b];DR=null;document.body.classList.remove('ders');kip('test');await yukle();const s=sahneAdi(),A=hepsi(),Q=[];
  for(const[id,la]of kar([...L])){const x=D.find(z=>z.id==id);if(!x||!x.m)continue;const l=la?x.L.find(z=>z.la==la):null,q=tSoru({b:x,l,t:l?'n':'k'},s,A,l?['sec','bul','bul']:['sec','bul']);if(q)Q.push(q)}
+ // dersin yerlerinden bir eşleştirme; bütün olarak gezilen kemikten komşusu ve (biliniyorsa) sağ mı sol mu
+ const K=[...new Set(L.map(x=>x[0]))].map(id=>D.find(x=>x.id==id)).filter(x=>x&&x.m),e=kar(K.map(x=>[x,L.filter(z=>z[0]==x.id&&z[1]).map(z=>z[1])]).filter(z=>z[1].length>3))[0],E=e&&tEsle(e[0],null,e[1]);
+ if(E){const f=e[1].filter(n=>!E.p.includes(n));Q.push({s,b:e[0].id,t:'n',k:'esle',...E,o:kar([...E.p,...kar(f).slice(0,1)])})}
+ const km=kar(K.filter(x=>!sinif(x))).map(x=>komSoru(x,s)).filter(Boolean)[0],yn=kar(K.filter(x=>BIL.yan[x.id]&&katli(x)))[0];if(km)Q.push(km);if(yn)Q.push(yanSoru(yn,s));
  if(Q.length)tKur(Q,ad_,{ders:[k,b]})}
 async function yanTest(){if(DR)DR=null;const L=yanlar();kip('test');await yukle();const s=sahneAdi(),Q=[];let S=[];while(Q.length<10){if(!S.length)S=kar([...L]);Q.push(yanSoru(S.pop(),s))}tKur(Q,'Sağ mı, sol mu?',{})}
 // sağ–sol: sol taraf aynı modelin aynası

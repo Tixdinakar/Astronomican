@@ -118,7 +118,7 @@ Atlasın kendisi değişince: `kaynak/uyum.py damga`, commit, push; artifact da 
 | 11–31 Ocak | Yardımcı: Buğra'nın gerçek anahtarla kullanımına ve "oturmadı" notlarına göre talimat düzeltmesi; Kurul 3'ün ilk destelerine hazır anlatım |
 | Şubat | Koç: Aralık'tan beri biriken süre ve yanlış şıklarla; Claude'a rapor |
 | 1–15 Mart | Yeni özellik yok |
-| 16 Mar – 14 May, Kurul 4 | Atlasın kas, eklem, sinir ve damar konuları slaytlarla eşlenir |
+| 16 Mar – 14 May, Kurul 4 | Atlasın kas, eklem, sinir ve damar konuları slaytlarla eşlenir. En önemli iş (GPT de aynı görüşte, 26 Ara): sinir ve damarın seyri; hangi kasın arasından geçiyor, hangi damarla yan yana, hangi aralıktan çıkıyor. Yeni bölüm açılmaz: ders duraklarına ve açıklamalara yazılır, "Komşusu hangisi?" sorusu bunlara da genişler |
 | 15–31 Mayıs | Final; yeni özellik yok |
 
 ## Buğra'nın vereceği kararlar
