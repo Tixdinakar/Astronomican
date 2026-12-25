@@ -1,7 +1,7 @@
 # MedLock 3.0 yaması · 2026-12-25 · taban: MedLock ec59f37 Bakım notları: kalıcı cevap kaydı ve kapalı yardımcı listede, 3.0 yayını kararı bekliyor
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 9419242..cabea6c 100644
+index 9419242..1829556 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -82,7 +82,7 @@ index 9419242..cabea6c 100644
  ## Tekrar ve hesap geliştirmeleri (25 Ara 2026, Buğra listeye alınmasını onayladı; arayüze henüz bir şey eklenmedi)
  **Yayın: canlıya ayrı ara sürüm çıkmaz, 3.0 ile birlikte yayınlanır (25 Ara, Buğra); 3.0 geliştirme dalında yapılır.** **3.0'ın ne zaman ve nasıl yayınlanacağına Buğra henüz karar vermedi (25 Ara: "düşünmem lazım"); açık onayı olmadan yayınlama.** Ortak ölçü: yeni menü yok, var olan ekran iyileşir; elle veri girişi istenmez; sunucu ve yapay zekâ gerekmez. Sırayla:
 -- [ ] 1. Günlük tekrar payı: Tekrar'da (`viewReview`, `srsDue`) birikmiş liste yerine o günün 25 sorusu; öncelik yaklaşan sınavın dersi, sonra çok kez yanlış yapılanlar. Kalan sorular silinmez, "bekleyen N" küçük yazıyla görünür; isteyen "Hepsini çalış"la devam eder. Sınavdan önceki son tur (`examBackKey`) ve final dönemi bu paya takılmasın. Ölçü: bekleyen sayı azalıyor mu.
-+- [x] 1. Günlük tekrar payı (25 Ara, geliştirme dalında; Buğra'nın yedeğindeki 4.477 cevaba göre kuruldu, "en iyi olacağını düşündüğünü yap"): günde 25 (`TP`, `srsBugun`, `tkSec`, `tkGrup`). Öncelik: yakın sınav; sırası gelen aralıklı tekrar (≤10); 2+ kez görüp hiç doğru yapmadığı (≤10); `?` ile doğru; son cevabı yanlış; en sonda emin doğru. Final dönemi ve son tur pay dışı. İşaretsiz doğru iki adım atlar (1 → 7 → 30 → öğrenildi, `tkIler`): işaretsiz doğrudan sonra 2–14 gün arayla başarı değişmiyordu; `?` ile doğru ertesi gün gelir. 15 günden uzun ara için veri az: Kurul 3 sonunda yeniden bak. Testte emin yapılan doğru da sayılır; geçmiştekiler `tkOnar`, silinmiş sorular `tkYok` ile bir kez düzeltilir. Listenin tamamen boşalması hedef değil: günde 5 yeni yanlışa kadar dengede kalır (benzetim), fazlasında sıralama en gerekliyi öne alır. "Unuttum" sandığı yanlışların bir kısmı `?` ile doğru yapılmış, tam oturmamış bilgiler.
++- [x] 1. Günlük tekrar payı (25 Ara, geliştirme dalında; Buğra'nın yedeğindeki 4.477 cevaba göre kuruldu, "en iyi olacağını düşündüğünü yap"): günde 25 (`TP`, `srsBugun`, `tkSec`, `tkGrup`). Öncelik: yakın sınav; sırası gelen aralıklı tekrar (≤10); 2+ kez görüp hiç doğru yapmadığı (≤10); `?` ile doğru; son cevabı yanlış; en sonda emin doğru. Final dönemi ve son tur pay dışı. İşaretsiz doğru iki adım atlar (1 → 7 → 30 → öğrenildi, `tkIler`): işaretsiz doğrudan sonra 2–14 gün arayla başarı değişmiyordu; `?` ile doğru ertesi gün gelir. 15 günden uzun ara için veri az: Kurul 3 sonunda yeniden bak. Testte emin yapılan doğru da sayılır; geçmiştekiler `tkOnar`, silinmiş sorular `tkYok` ile bir kez düzeltilir. Listenin tamamen boşalması hedef değil: günde 5 yeni yanlışa kadar dengede kalır (benzetim), fazlasında sıralama en gerekliyi öne alır. GPT eleştirisinden sonra (25 Ara): bir dersten en çok 10 (`TPD`, yumuşak: aynı sırada başka soru kalmadıysa aşılır); grup sınırları sınav haftasında da geçerli (yoksa hiç doğru yapamadıkları listeye giremiyordu); işaret kaydı olmayan eski doğrular tek adım (geçmişteki 3.620 doğrunun 1.429'unda kayıt yok). Yeni benzetim: yeni yanlış yoksa 7–8 haftada, günde 3 ise 3,5 ayda 25'in altına iner; 5'te yavaş azalır, 8 ve üstünde büyür. 30 gün için ölçü: işaretsiz doğrudan sonra 15+ gün arayla 68/78 (%87), 8–14 günde %94; 100 yeni uzun aralıklı cevapta %85'in altına inerse son adım 14 gün. Ertelenen soru silinmez, "sırada" sayısı görünür. "Unuttum" sandığı yanlışların bir kısmı `?` ile doğru yapılmış, tam oturmamış bilgiler.
  - [ ] 2. Sayıları değişen hesap soruları: `cz`li soruya şablon (değişkenler, aralıklar, formül); her açılışta yeni sayı, şıklar ve `cz`/`ct` adımları da formülden kurulur, çeldiriciler tipik hatalardan (ters sıra, birim, unutulan adım). Sayılar hesap makinesi istemesin, şıklar çakışmasın, her şablon çok sayıda denemeyle kodla doğrulansın. "Kurul 2 sınavından çıkan ölçüler" 3. maddeyle birlikte ele al; hocanın "sormam" dediği hesaplara şablon yazma. Önce Biyoistatistik ve Biyofizik. Ölçü: yeni sayıyla ilk cevapta doğru oranı.
  - [ ] 3. Tekrarlanan yanlışa benzer soru: 3+ kez yanlış yapılan soruda, açıklamadan sonra aynı bilgiyi başka açıdan soran havuzdaki bir soru (`sib`; yoksa aynı deste ve konu); altta seçilen şıkkın neden yanlış olduğunu tek satırla söyle. Soru uydurulmaz. Ölçü: bu soruların sonraki tekrarda doğru oranı.
  - [ ] 4. Boş bırakılan hesap sorusunda ipucu (25 Ara, Buğra): çalışma modunda doğru şıktan önce `cz` satırları tek tek açılır (önce Formül, sonra Birim), kullanıcı devam eder; sınav ve zamana karşı modunda çıkmaz. İpucuyla bulunan doğru, ilk denemede doğru sayılmasın. Ölçü: boş bırakılan hesap sorusu oranı.
@@ -374,7 +374,7 @@ index 147ebe8..361772b 100644
 +.rph{margin:16px 2px 8px;font:700 15px var(--f-cond)}
 +.ybd{flex-wrap:wrap}.ybd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 diff --git a/app.js b/app.js
-index bfaa0eb..c24a99f 100644
+index bfaa0eb..fc65c91 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,18 @@
@@ -388,7 +388,7 @@ index bfaa0eb..c24a99f 100644
 +    "Ana sayfada tek düğme: Çalış. Süreni seç; tekrarların, sana en çok puan kazandıracak slaytların önemli sayfaları ve soruları sırayla gelir",
 +    "Hazırlık tahmini ve kurul haritası: her slayt bir yıldız, parlaklığı o konudaki hazırlığın",
 +    "Slaytlar canlandı: “Slayta git” sorunun satırını işaretler; Kapat-aç önemli kelimeleri gizler; Önemliler yalnız hocanın vurguladığı, yıldızladığı ve çıkmışta sorulan sayfaları gösterir; Yazı metni büyütür",
-+    "Tekrar günde 25 soru: önce hiç doğru yapamadıkların, ? koydukların ve son yanlışların. Kalanlar sırada bekler, isteyen hepsini çalışır",
++    "Tekrar günde 25 soru: önce hiç doğru yapamadıkların, ? koydukların ve son yanlışların; bir dersten en çok 10. Kalanlar sırada bekler, isteyen hepsini çalışır",
 +    "Tekrardaki soruyu testte emin olarak doğru yaparsan o da sayılır; testten çıkarılmış sorular listeden düştü",
 +    "İlerleme › Rapor: bugün, dün ve son 7 gün; hangi konularda yükseldin, hangilerinde zorlandın",
 +    "Soruya koyduğun ? ve ✕ işaretleri, süren ve seçtiğin yanlış şık artık soru geçmişinde saklanıyor",
@@ -402,7 +402,7 @@ index bfaa0eb..c24a99f 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "81d7379688";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "5fe8f473ad";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "e178067ba1";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -443,7 +443,7 @@ index bfaa0eb..c24a99f 100644
    play: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
    flag: '<path d="M5.5 21V4.5"/><path d="M5.5 5h11l-2 4 2 4h-11"/>',
    more: '<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',
-@@ -595,7 +614,47 @@ function asleep(it) {
+@@ -595,7 +614,50 @@ function asleep(it) {
  }
  function srsDue(all) {
    const s = srsLoad(), t = today(), X = upcomingExams(EXW);
@@ -454,7 +454,7 @@ index bfaa0eb..c24a99f 100644
 +   Öncelik: 7 gün içindeki sınavın soruları; sonra sırası gelen aralıklı tekrarlar (en çok TPA), en az iki kez görüp hiç doğru yapamadıkları (en çok TPH),
 +   "?" ile doğru yaptıkları (sonra %77 doğru; işaretsizler %95), son cevabı yanlış olanlar, en sonda emin olarak doğru yaptıkları.
 +   Final dönemi ve sınav öncesi son tur paya girmez. Bugün tekrarda cevaplanan: srs[k].ts = gün */
-+const TP = 25, TPA = 10, TPH = 10;
++const TP = 25, TPA = 10, TPH = 10, TPD = 10;   // TPD: bir dersten en çok (yumuşak: başka soru kalmadıysa aşılır)
 +function tkGrup(k, e) {
 +  const L = (PS.get("qh", {})[k] || {}).hh || [], z = L[L.length - 1]; if ((e.b || 0) > 0) return 0; if (!z) return 3;
 +  return L.length > 1 && !L.some(x => x[1]) ? 1 : z[1] && emindeg(z[4]) ? 2 : !z[1] ? 3 : 4;
@@ -464,9 +464,12 @@ index bfaa0eb..c24a99f 100644
 +function tkSec(L, n) {
 +  const s = srsLoad(), X7 = upcomingExams(7), rk = k => { const i = X7.findIndex(x => x.has(srsKeyItem(k))); return i < 0 ? 99 : i; }, H = k => { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return h; };
 +  const O = L.map(k => ({ k, r: rk(k), g: tkGrup(k, s[k]), w: s[k].w || 0, d: s[k].due || "", h: H(k) })).sort((a, b) => a.r - b.r || a.g - b.g || (a.g === 0 ? a.d.localeCompare(b.d) : b.w - a.w) || a.h - b.h);
-+  const al = [], kal = [], C = { 0: TPA, 1: TPH }, sib = (S.cat && S.cat.sib) || {}, gor = new Set();
-+  O.forEach(o => { const z = sib[o.k]; if (al.length < n && !(o.r === 99 && C[o.g] === 0) && !(z && gor.has(z))) { al.push(o.k); if (o.r === 99 && C[o.g]) C[o.g]--; if (z) gor.add(z); } else kal.push(o.k); });
-+  while (al.length < n && kal.length) al.push(kal.shift()); return al;
++  const al = [], C = { 0: TPA, 1: TPH }, D = {}, sib = (S.cat && S.cat.sib) || {}, gor = new Set();
++  // önce en yakın sınavın soruları kendi içinde (sınırlar, sonra o sınavdan kalanlar), sonra gerisi: sınav haftasında da hiç doğru yapamadıkları listeye girer
++  [...new Set(O.map(o => o.r))].forEach(r => { const kal = []; O.filter(o => o.r === r).forEach(o => { const z = sib[o.k], c = (srsKeyItem(o.k) || {}).c || "";
++      if (al.length < n && C[o.g] !== 0 && (D[c] || 0) < TPD && !(z && gor.has(z))) { al.push(o.k); if (C[o.g]) C[o.g]--; D[c] = (D[c] || 0) + 1; if (z) gor.add(z); } else kal.push(o.k); });
++    while (al.length < n && kal.length) al.push(kal.shift()); });
++  return al;
 +}
 +function srsBugun() {
 +  const s = srsLoad(), X = upcomingExams(EXW), D = srsDue(), B = D.filter(k => finalBack(s[k]) || examBackKey(k, s[k], X)), bs = new Set(B); return B.concat(tkSec(D.filter(k => !bs.has(k)), Math.max(0, TP - tkYapilan())));
@@ -479,7 +482,7 @@ index bfaa0eb..c24a99f 100644
 +  if (LS.get("ml.tko." + PID, 0)) return 0; const st = srsLoad(), qh = PS.get("qh", {}), t = today(); let n = 0;
 +  Object.entries(st).forEach(([k, e0]) => {
 +    const L = (qh[k] || {}).hh || [], e = { b: 0, due: "" }; if (!e0 || e0.m || e0.due > t || L.length < 2) return; let bas = 0;
-+    L.forEach(x => { if (!x[1]) { bas = 1; e.b = Math.max(0, e.b - 1); e.due = addDays(x[0], 1); } else if (emindeg(x[4])) { bas = 1; e.due = addDays(x[0], 1); } else if (bas && !e.m && x[0] >= e.due) tkIler(e, x[0]); });
++    L.forEach(x => { if (!x[1]) { bas = 1; e.b = Math.max(0, e.b - 1); e.due = addDays(x[0], 1); } else if (emindeg(x[4])) { bas = 1; e.due = addDays(x[0], 1); } else if (bas && !e.m && x[0] >= e.due) tkIler(e, x[0], x.length > 2 ? 2 : 1); });   // işaret kaydı olmayan eski doğru tek adım (sonraki doğru %90; işaretsiz olduğu bilinen %94)
 +    if (bas && (e.m || e.due > e0.due) && e.b > (e0.b || 0)) { st[k] = Object.assign({}, e0, { b: e.b, due: e.due, u: Date.now() }, e.m ? { m: 1 } : {}); n++; }
 +  });
 +  LS.set("ml.tko." + PID, 1); if (n) { srsSave(st); updateBadge(); } return n;
@@ -492,7 +495,7 @@ index bfaa0eb..c24a99f 100644
  }
  function srsKeyItem(k) { const id = k.split("|")[0]; return id === "lex" ? (S.cat.lex ? LEXITEM : null) : id === "lat" ? (S.cat.lat ? LATITEM : null) : S.byId[id]; }
  const testRes = () => Object.assign({}, PS.get("tres", {}));
-@@ -612,11 +671,46 @@ function setLast(k, v) { const L = Object.assign({}, PS.get("last", {})); L[k] =
+@@ -612,11 +674,46 @@ function setLast(k, v) { const L = Object.assign({}, PS.get("last", {})); L[k] =
  const dayN = (days, d) => Object.values(days[d] || {}).reduce((a, b) => a + b, 0);
  function addDayAnswers(days, n) { const d = today(); days[d] = Object.assign({}, days[d]); days[d][DEV] = (days[d][DEV] || 0) + n; return days; }
  // Konu hakimiyeti yalnız ilk denemeden: aynı soru aynı gün ikinci kez (tekrarda yeniden sorulduğunda, yanlışları yeniden çözerken) sayılmaz
@@ -540,7 +543,7 @@ index bfaa0eb..c24a99f 100644
    return true;
  }
  // Bütün ekranlarda aynı konu adı: (ders, konu) için testlerde en çok geçen yazılış; katalogdaki "ta" eşlemesi
-@@ -686,7 +780,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
+@@ -686,7 +783,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
  const PKEY = id => "ml.p." + id;
  const engKey = k => "ml.e." + PID + "." + k;
  const blankProfile = (id, name) => ({ v: 1, id, name, at: Date.now(), srs: {}, tres: {}, hist: [], qh: {}, days: {}, bm: {}, real: {}, eng: {}, rot: {}, last: {}, rep: {}, rd: {}, tm: {}, dz: null, mix: null });
@@ -558,7 +561,7 @@ index bfaa0eb..c24a99f 100644
  const PS = {
    get(k, d) { const v = P ? P[k] : undefined; return v === undefined || v === null ? d : v; },
    set(k, v) { if (!P) return; P[k] = v; P.at = Date.now(); clearTimeout(saveT2); saveT2 = setTimeout(saveProfile, 300); syncSoon(); },
-@@ -721,7 +824,7 @@ function mergeP(a, b) {
+@@ -721,7 +827,7 @@ function mergeP(a, b) {
    const o = Object.assign({}, a);
    o.name = (b.at > a.at ? b.name : a.name) || a.name || b.name;
    o.srs = mergeMap(a.srs, b.srs, "u");
@@ -567,7 +570,7 @@ index bfaa0eb..c24a99f 100644
    o.cs = mergeMap(a.cs, b.cs, "u");
    const newer = (x, y) => !x ? y : !y ? x : (y.at || 0) > (x.at || 0) ? y : x;
    o.mix = newer(a.mix, b.mix); o.dz = newer(a.dz, b.dz);
-@@ -925,11 +1028,12 @@ function shell() {
+@@ -925,11 +1031,12 @@ function shell() {
      + '<a data-nav="duello" href="#/duello">' + icon("duel") + 'Düello</a>'
      + '<a data-nav="karma" href="#/karma">' + icon("mix") + 'Karma deneme</a>'
      + (S.cat.lex || S.cat.lat ? '<a data-nav="sozluk" href="#/sozluk">' + icon("lex") + 'Anatomi Latincesi</a>' : "")
@@ -582,7 +585,7 @@ index bfaa0eb..c24a99f 100644
      + '<nav class="tabs">'
      + '<a data-nav="home" href="#/">' + icon("home") + 'Ana sayfa</a>'
      + '<a data-nav="lib" href="#/lib">' + icon("lib") + 'Kütüphane</a>'
-@@ -940,13 +1044,14 @@ function shell() {
+@@ -940,13 +1047,14 @@ function shell() {
    $("#morebtn").onclick = openMore;
    updateBadge();
    footNote();
@@ -600,7 +603,7 @@ index bfaa0eb..c24a99f 100644
      ["plan", "#/plan", "today", "Plan", "Haftalık çalışma planın"],
      ["ilerleme", "#/ilerleme", "chart", "İlerleme", "Seri, konu hakimiyeti, deneme geçmişi"],
      ["saat", "#/saat", "clock", "Saat", "Kronometre ve çalışma turu"],
-@@ -972,7 +1077,7 @@ function footNote() {
+@@ -972,7 +1080,7 @@ function footNote() {
  }
  const stampIso = v => v ? v.slice(0, 4) + "-" + v.slice(4, 6) + "-" + v.slice(6, 8) : "";
  function updateBadge() {
@@ -609,7 +612,7 @@ index bfaa0eb..c24a99f 100644
    $$("[data-badge]").forEach(b => { b.hidden = !n; b.textContent = n > 99 ? "99+" : n; });
    cardBadge();
  }
-@@ -985,7 +1090,8 @@ function setNav(key, immersive) {
+@@ -985,7 +1093,8 @@ function setNav(key, immersive) {
    tabH();
  }
  // testten açılan slayt paneli telefonda alttaki çubuğun üstünde biter
@@ -619,7 +622,7 @@ index bfaa0eb..c24a99f 100644
  addEventListener("resize", () => tabH());
  function bar(o) {
    const back = o.back ? '<a class="ibtn bk" href="' + o.back + '" data-back aria-label="Geri">' + icon("back") + "</a>" : "";
-@@ -1015,6 +1121,7 @@ function navDepth() {
+@@ -1015,6 +1124,7 @@ function navDepth() {
  }
  const keepState = () => history.state;
  function replaceHash(h) {                                        // adresi değiştir, geçmişe kayıt ekleme
@@ -627,7 +630,7 @@ index bfaa0eb..c24a99f 100644
    if (FS) FS.h = h;                                              // tam ekrandayken sayfa değişti: çıkınca geri dönülen eski kayıt değil bu geçerli
    history.replaceState(keepState(), "", h);
    const A = navStack(); A[S.nav] = h; navSave(A);
-@@ -1036,7 +1143,7 @@ function navKey(h) {
+@@ -1036,7 +1146,7 @@ function navKey(h) {
    return "/" + a.join("/");
  }
  function findUp(href) {                                          // geride, yığında aynı ekran var mı
@@ -636,7 +639,7 @@ index bfaa0eb..c24a99f 100644
    for (let k = S.nav - 1; k >= 1; k--) {
      const h = A[k];
      if (h && (h === href || (!exact && navKey(h) === navKey(href)))) return k;
-@@ -1124,7 +1231,7 @@ async function routeView() {
+@@ -1124,7 +1234,7 @@ async function routeView() {
    m.scrollTop = 0;
    requestAnimationFrame(fitCrumbs);
    const tt = $("#toast"); if (tt && Date.now() - toastAt > 600) tt.classList.remove("show");   // önceki ekranın bildirimi yeni ekranda kalmasın
@@ -645,7 +648,7 @@ index bfaa0eb..c24a99f 100644
    try {
      if (!a) return viewHome();
      if (a === "lib") return !b ? viewLib(q) : !c ? viewKurul(b) : viewCourse(b, c);
-@@ -1145,6 +1252,8 @@ async function routeView() {
+@@ -1145,6 +1255,8 @@ async function routeView() {
      if (a === "kurulum") return viewInstall(true);
      if (a === "saat") return viewClock();
      if (a === "plan") return viewPlan(q);
@@ -654,7 +657,7 @@ index bfaa0eb..c24a99f 100644
      if (a === "duello") return viewDuel();
      if (a === "kartlar") return viewKartlar(parts, q);
      viewHome();
-@@ -1314,12 +1423,193 @@ function syncHint() {
+@@ -1314,12 +1426,193 @@ function syncHint() {
    return '<div class="card tile synch" id="synch"><span class="big">' + icon("rep") + '</span><span class="txt"><b>Senkron kapalı</b><span class="muted small">İlerlemen yalnız bu cihazda. Başka cihazda da çalışıyorsan anahtarı Ayarlar’dan bir kez gir; aynı adla açtığın profil birleşir.</span></span>'
      + '<span class="row-btns"><a class="btn" href="#/ayarlar">Ayarlar</a><button class="btn ghost" id="syhx">Gerek yok</button></span></div>';
  }
@@ -849,7 +852,7 @@ index bfaa0eb..c24a99f 100644
    const byC = new Map(); due.forEach(key => { const it = srsKeyItem(key); if (it) byC.set(it.c, (byC.get(it.c) || 0) + 1); });
    const bms = bmLoad().filter(b => S.byId[b.id]);
    const started = t >= k.start, lastWeek = started && left >= 0 && left <= 7;
-@@ -1335,29 +1625,25 @@ function viewHome() {
+@@ -1335,29 +1628,25 @@ function viewHome() {
      + (cont.length ? '<div class="tsub">Kaldığın yer</div>' + cont.join("") : "")
      + (nx ? '<div class="tsub">Sıradaki</div><a class="trow" href="#/d/' + nx.id + '">' + kindBox(nx.k) + '<span class="tx"><b>' + esc(nx.t) + "</b><small>" + esc(nx.c) + " · " + nx.n + " slayt" + (deckQn(nx.id) ? " · " + deckQn(nx.id) + " soru" : "") + "</small></span>" + icon("chev", "chev") + "</a>" : "")
      + "</div>";
@@ -884,7 +887,7 @@ index bfaa0eb..c24a99f 100644
    plBind(main(), () => { const sc = main().scrollTop; viewHome(); main().scrollTop = sc; });
    $$("[data-xp]").forEach(b => b.onclick = () => { const X = EXP[+b.dataset.xp]; if (!X) return; sheet("<h3>" + esc(X.t) + '</h3><div class="xbtns">' + X.h + '</div><div class="row-btns" style="margin-top:10px"><button class="btn ghost" data-close>Kapat</button></div>'); bindOff(); });
    const sx = $("#syhx"); if (sx) sx.onclick = () => { LS.set("ml.syh", 1); $("#synch").remove(); };
-@@ -1578,10 +1864,11 @@ function kurulSection(g, kind, title, id) {
+@@ -1578,10 +1867,11 @@ function kurulSection(g, kind, title, id) {
    return its.length ? '<h2 class="sec" id="sec-' + id + '">' + title + '</h2><div class="card list">' + its.map(it => itemRow(it, { prefix: 1, noHoca: 1 })).join("") + "</div>" : "";
  }
  // Okuma durumu: rd[id] = {p: son sayfa, m: en ileri sayfa, ok: okundu işareti}
@@ -897,7 +900,7 @@ index bfaa0eb..c24a99f 100644
    o.at = Date.now(); R[id] = o; PS.set("rd", R); return o;
  }
  const cxDeckN = deck => S.cat.items.filter(t => t.k === "test" && t.cx).reduce((a, t) => a + ((t.dk || []).find(d => d[0] === deck) || [0, 0])[1], 0);
-@@ -1632,13 +1919,15 @@ function viewCourse(g, cs) {
+@@ -1632,13 +1922,15 @@ function viewCourse(g, cs) {
        + (pc ? '<span class="pbar"><i class="' + (o && o.ok ? "ok" : "") + '" style="width:' + pc + '%"></i></span>' : "")
        + '<div class="tc-a">' + btn(d) + others.map(btn).join("")
        + (n || (L && L.length) ? '<button type="button" class="tcb" style="--kc:' + KIND.test.c + '" data-bq="' + d.id + '">' + icon("test") + "Soru <small>" + (st && st.done ? st.done + "/" + st.n : L ? L.length : n) + "</small></button>" : "")
@@ -914,7 +917,7 @@ index bfaa0eb..c24a99f 100644
          + grp("Hazır testler", multi) + grp(groups.length ? "Diğer notlar" : "Notlar ve dosyalar", loose) + grp("Çıkmışlar", cxs);
      } else if (F.by === "konu") {
        rows = groups.sort((a, b) => (b.d.d || "").localeCompare(a.d.d || "")).map(G => {
-@@ -1800,6 +2089,158 @@ async function deckCxSheet(d) {
+@@ -1800,6 +2092,158 @@ async function deckCxSheet(d) {
  function hvSheet(it, p) {
    sheet("<h3>Hoca derste vurguladı</h3>" + hvRows(it, hvList(it, p)) + '<p class="muted small">Ders kaydının yapay zekâ dökümünden; döküm birebir değil, slaytla karşılaştırılarak yazıldı.</p><div class="row-btns" style="margin-top:10px"><button class="btn" data-close>Kapat</button></div>');
  }
@@ -1073,7 +1076,7 @@ index bfaa0eb..c24a99f 100644
  function mountDoc(el, it, page, opts) {
    opts = opts || {};
    const hl = new Set(opts.highlight || []);
-@@ -1832,6 +2273,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1832,6 +2276,7 @@ function mountDoc(el, it, page, opts) {
        const img = new Image(); img.alt = "Sayfa " + fig.dataset.p; img.decoding = "async"; img.src = u;
        await img.decode().catch(() => {});
        const ph = fig.querySelector(".ph"); if (ph) ph.replaceWith(img); else fig.querySelector(".pgi").prepend(img);
@@ -1081,7 +1084,7 @@ index bfaa0eb..c24a99f 100644
      } catch (e) { fig.dataset.l = ""; const ph = fig.querySelector(".ph"); if (ph) ph.textContent = "Yüklenemedi · tekrar kaydır"; }
    };
    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadP(e.target); }), { root: el, rootMargin: "120% 0px" });
-@@ -1842,8 +2284,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1842,8 +2287,8 @@ function mountDoc(el, it, page, opts) {
      raf = 0;
      let p = 1;
      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) p = it.n;
@@ -1092,7 +1095,7 @@ index bfaa0eb..c24a99f 100644
      hlLbl();
    };
    const hlLbl = () => { const b = el.querySelector(".hli"); if (b) { const i = hls.filter(x => x <= curP).length; b.textContent = hls.includes(curP) || i ? String(i || 1) : "–"; } };
-@@ -1872,8 +2314,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1872,8 +2317,8 @@ function mountDoc(el, it, page, opts) {
    const onScroll = () => { ancTake(); if (!raf) raf = requestAnimationFrame(calc); };
    el.addEventListener("scroll", onScroll, { passive: true });
    figs.forEach(f => io.observe(f));
@@ -1103,7 +1106,7 @@ index bfaa0eb..c24a99f 100644
    el.querySelectorAll("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.closest(".pg").dataset.p, t = +b.dataset.go; goto(t); toast("Sayfa " + t, "Listeye dön", () => goto(f), 6000); });
    el.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => {
      const d = +b.dataset.hn, t = d > 0 ? hls.find(x => x > curP) : hls.slice().reverse().find(x => x < curP);
-@@ -1882,9 +2324,13 @@ function mountDoc(el, it, page, opts) {
+@@ -1882,9 +2327,13 @@ function mountDoc(el, it, page, opts) {
    const reload = p => {
      const f = el.querySelector('[data-p="' + p + '"]'); if (!f) return;
      const img = f.querySelector("img"); if (img) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); img.replaceWith(ph); }
@@ -1119,7 +1122,7 @@ index bfaa0eb..c24a99f 100644
  }
  /* ---------- sayfa notları (1.8): slayt/not sayfasına açıklayıcı not; "Arkadaşım da görsün" ise senkronla öbür profile gider ----------
     profilde sn {nid: {d, p, txt, vis: "acik"|"gizli", at, del?}}; arkadaşınkiler cihazda ml.osn (senkron yazar). Açık/kapalı durumu cihazda ml.sno. */
-@@ -1906,10 +2352,10 @@ function bindNotes(root, it, redraw) {
+@@ -1906,10 +2355,10 @@ function bindNotes(root, it, redraw) {
    $$(".pnote", root).forEach(d => d.ontoggle = () => { const S0 = new Set(LS.get("ml.sno", []) || []); if (d.open) S0.add(d.dataset.nid); else S0.delete(d.dataset.nid); LS.set("ml.sno", Array.from(S0).slice(-400)); });
    $$("[data-ne]", root).forEach(b => b.onclick = e => { e.stopPropagation(); const n = PS.get("sn", {})[b.dataset.ne]; if (n) noteSheet(it, n.p, b.dataset.ne, redraw); });
  }
@@ -1132,7 +1135,7 @@ index bfaa0eb..c24a99f 100644
      + '<label class="chk"><input type="checkbox" id="nsh"' + (share ? " checked" : "") + "> Arkadaşım da görsün (senkronla gider)</label>"
      + '<div class="row-btns"><button class="btn primary" id="nok">' + icon("check") + "Kaydet</button>" + (cur ? '<button class="btn" id="ndel">Sil</button>' : "") + '<button class="btn ghost" data-close>Vazgeç</button></div>');
    const ta = $("#ntx", bg); setTimeout(() => ta.focus(), 60);
-@@ -1925,6 +2371,22 @@ function noteSheet(it, p, nid, redraw) {
+@@ -1925,6 +2374,22 @@ function noteSheet(it, p, nid, redraw) {
    const del = $("#ndel", bg);
    if (del) del.onclick = () => { const X = Object.assign({}, PS.get("sn", {})); X[nid] = { del: 1, at: Date.now() }; PS.set("sn", X); bg.close(); redraw && redraw(); toast("Not silindi"); };
  }
@@ -1155,7 +1158,7 @@ index bfaa0eb..c24a99f 100644
  /* ---------- cihaza indir: sayfa görsellerinden PDF (cihazda yapılır, internete bir şey gitmez) ---------- */
  async function docPDF(it, prog) {
    const E = new TextEncoder(), parts = [], off = [];
-@@ -1973,8 +2435,8 @@ function viewDoc(id, page, q) {
+@@ -1973,8 +2438,8 @@ function viewDoc(id, page, q) {
    const it = S.byId[id];
    if (!it || it.k === "test" || it.k === "kart") return notFound();
    if (docRes) { if (decodeURIComponent(docRes) === id) { page = 0; q = new URLSearchParams(); } docRes = null; }
@@ -1166,7 +1169,7 @@ index bfaa0eb..c24a99f 100644
    setNav("lib", true);
    const k = kurulById(it.g);
    const back = "#/lib/" + it.g + "/" + slug(it.c);
-@@ -1996,9 +2458,11 @@ function viewDoc(id, page, q) {
+@@ -1996,9 +2461,11 @@ function viewDoc(id, page, q) {
    const hl = hraw.map(x => +x.replace("~", "")).filter(Boolean), hest = new Set(hraw.filter(x => x[0] === "~").map(x => +x.slice(1)));
    // Sorudan/aramadan işaretli sayfaya gelindiyse (h=) kaldığın yer değişmesin; oradan okumaya devam edilirse (4. ayrı sayfa) yazılır
    const seenP = new Set([page]); let saveT = 0, pend = 0;
@@ -1179,7 +1182,7 @@ index bfaa0eb..c24a99f 100644
      onNotes: N => {
        const box = $("#dnotes"); if (!box) return;
        const L = Object.keys(N).map(Number).sort((a, b) => a - b).flatMap(p => N[p]);
-@@ -2006,14 +2470,14 @@ function viewDoc(id, page, q) {
+@@ -2006,14 +2473,14 @@ function viewDoc(id, page, q) {
        $$("[data-nj]", box).forEach(b => b.onclick = () => { const p = +b.dataset.nj; V && V.goto(p, true); });
      },
      onPage: p => {
@@ -1197,7 +1200,7 @@ index bfaa0eb..c24a99f 100644
    if (resumed > 1) toast("Kaldığın yerden: " + (it.k === "slayt" ? "slayt " : "sayfa ") + resumed, "Başa dön", () => V.goto(1), 5000);
    trkSet(it.c); S.cleanup.push(() => trkSet(""));
    // 1.8: bilgisayarda ok tuşlarıyla sayfa atlama (← → her zaman, PageUp/PageDown; slaytta ↑ ↓ da; Home/End)
-@@ -2023,8 +2487,8 @@ function viewDoc(id, page, q) {
+@@ -2023,8 +2490,8 @@ function viewDoc(id, page, q) {
      if ($(".sheet-bg")) return;
      const k = e.key, ud = it.k === "slayt" && (S.zoom || 1) === 1;
      let to = 0;
@@ -1208,7 +1211,7 @@ index bfaa0eb..c24a99f 100644
      else if (k === "Home") to = 1; else if (k === "End") to = it.n;
      if (!to) return;
      e.preventDefault();
-@@ -2119,7 +2583,7 @@ function openSlide(docId, pages, est, start, qid) {
+@@ -2119,7 +2586,7 @@ function openSlide(docId, pages, est, start, qid) {
    pane.innerHTML = '<div class="shead"><button class="ibtn" data-sclose aria-label="Kapat">' + icon(innerWidth < 900 ? "back" : "close") + '</button><div class="t">' + esc(it.t)
      + "<small>" + (est === true ? "Tahmini " : "") + (it.k === "slayt" ? "slayt " : "sayfa ") + esc(pages.length > 6 ? pages.length + " sayfa işaretli" : pages.map(p => (isEst(p) && est instanceof Set ? "~" : "") + p).join(", ")) + " · " + esc(it.c) + '</small></div><button type="button" class="ibtn" data-szoom title="Yakınlaştır" aria-label="Yakınlaştır">' + icon("zoom") + '</button><button type="button" class="ibtn" data-sfull title="Tam ekran">' + icon("expand") + '</button></div><div class="doc"></div>';
    const butun = () => {
@@ -1217,7 +1220,7 @@ index bfaa0eb..c24a99f 100644
      paneZoom(pane, start, (it.qb || {})[qid], (PS.get("rot", {})[it.x + "/" + start] || {}).a);
    };
    if (kes) paneCrop(pane, it, start, kes, butun); else butun();
-@@ -2254,6 +2718,7 @@ function closeSlide(fromPop) {
+@@ -2254,6 +2721,7 @@ function closeSlide(fromPop) {
    if (!p || p.hidden) return;
    if (p._full) spFull(p, false, fromPop === true);
    if (p._v) { p._v.destroy(); p._v = null; }
@@ -1225,7 +1228,7 @@ index bfaa0eb..c24a99f 100644
    if (p.dataset.float) p.remove(); else { p.hidden = true; p.innerHTML = ""; }
    if (fromPop !== true && slideTok) { const t = slideTok; slideTok = null; ovDone(t); }
  }
-@@ -2273,6 +2738,8 @@ function fsAnchor() {
+@@ -2273,6 +2741,8 @@ function fsAnchor() {
    const go = () => { const t2 = d.getBoundingClientRect().top, r2 = pg.getBoundingClientRect(); d.scrollTop += (r2.top + f * r2.height) - t2; };
    return () => { go(); requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 800); };
  }
@@ -1234,7 +1237,7 @@ index bfaa0eb..c24a99f 100644
  function fsFrame(on) { const fr = $(".tpane iframe"); try { if (fr && fr.contentDocument) fr.contentDocument.documentElement.classList.toggle("mlfs", on); } catch (e) {} }
  function fsEnter() {
    if (FS) return;
-@@ -2306,6 +2773,7 @@ function fsExit(fromPop) {
+@@ -2306,6 +2776,7 @@ function fsExit(fromPop) {
    f.x.remove(); if (f.z) f.z.remove(); { const zp = document.getElementById("zmp"); if (zp) zp.remove(); } fsFrame(false);
    if (document.fullscreenElement) { try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
    if (!fromPop) ovDone(f.tok); else { const i = OV.indexOf(f.tok); if (i >= 0) OV.splice(i, 1); }
@@ -1242,7 +1245,7 @@ index bfaa0eb..c24a99f 100644
  }
  function fsReq() { try { const de = document.documentElement, p = de.requestFullscreen && de.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
  // Başka uygulamaya geçince Android tam ekranı kendisi kapatır. Bu bir "çıkış" değil: görünüm tam ekran kalır,
-@@ -2315,9 +2783,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
+@@ -2315,9 +2786,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
  function fsRearm() {
    if (!FS || FS.arm || document.fullscreenElement) return;
    const f = FS, g = () => { fsDisarm(f); if (FS === f && !document.fullscreenElement) fsReq(); };
@@ -1253,7 +1256,7 @@ index bfaa0eb..c24a99f 100644
  }
  document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (document.visibilityState === "visible" && FS && FS.lost) fsRearm(); });
  // 2.6.3: tam ekrandayken yanda Gemini açılıp kapanınca Android üstte (durum çubuğunun yerinde) gri şerit bırakıyor; pencere eski
-@@ -2327,8 +2793,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
+@@ -2327,8 +2796,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
  let FW = null, FWR = false;                                      // FW: tam ekranın asıl ölçüsü, FWR: tazeleme sürüyor
  function fwArm() {
    if (!FW || FW.arm || FWR) return;
@@ -1263,7 +1266,7 @@ index bfaa0eb..c24a99f 100644
    let tx = 0, ty = 0, el = null;
    const ts = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; el = null; };
    const tm = e => {
-@@ -2402,8 +2867,14 @@ window.MLBridge = function (win) {
+@@ -2402,8 +2870,14 @@ window.MLBridge = function (win) {
    win.addEventListener("click", e => {
      const fz = e.target.closest && e.target.closest("[data-mlfz],[data-mlfs],[data-mlfsave],[data-mlfedit],[data-mlfgz]");
      if (fz) { e.preventDefault(); return fbClick(C, fz); }
@@ -1278,7 +1281,7 @@ index bfaa0eb..c24a99f 100644
      const gb = e.target.closest && e.target.closest("[data-mlg]");
      if (gb) { e.preventDefault(); guessAdd(C, gb.dataset.mlg); gb.outerHTML = '<span class="ml-rep ml-gsd">Tekrar listesine eklendi · yarın sorulacak</span>'; return; }
      const ob = e.target.closest && e.target.closest("[data-mlo]");
-@@ -2412,7 +2883,7 @@ window.MLBridge = function (win) {
+@@ -2412,7 +2886,7 @@ window.MLBridge = function (win) {
      if (!b) return;
      e.preventDefault();
      if (b.dataset.mln) { const r = C.blob.refs[b.dataset.ml]; if (r) openNot(r[0], r[1], C.byQ[b.dataset.ml]); }
@@ -1287,7 +1290,7 @@ index bfaa0eb..c24a99f 100644
      else if (b.dataset.mlh) {
        const h = b.dataset.mlh.split(",");
        openSlide(b.dataset.mld, h.map(x => +x.replace("~", "")), new Set(h.filter(x => x[0] === "~").map(x => +x.slice(1))), +b.dataset.mlp);
-@@ -2449,6 +2920,14 @@ window.MLBridge = function (win) {
+@@ -2449,6 +2923,14 @@ window.MLBridge = function (win) {
        }).join("");
        return '<div class="panel"><h2>Bakman gereken slaytlar</h2><div class="ml-decks">' + rows + '</div><p class="ml-note">Numaraya dokununca deste o sayfada açılır; bu destedeki bütün işaretli sayfalar vurgulu olur, üstteki ‹ › ile aralarında geçersin. Kesikli çerçeveli (~) numaralar tahminidir.</p></div>';
      },
@@ -1302,7 +1305,7 @@ index bfaa0eb..c24a99f 100644
      rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
      fb(run, ok, n) { return fbPanel(C, run, ok, n); },
      save(state) { onEngineSave(C, state); },
-@@ -2523,10 +3002,12 @@ function onEngineSave(C, st) {
+@@ -2523,10 +3005,12 @@ function onEngineSave(C, st) {
      const key = C.src ? C.src[id] : C.it.id + "|" + id;
      if (r.mlc.indexOf(id) < 0) {
        r.mlc.push(id); nNew++; chq = true;
@@ -1316,7 +1319,7 @@ index bfaa0eb..c24a99f 100644
        return;
      }
      const e = srs[key];
-@@ -2534,6 +3015,7 @@ function onEngineSave(C, st) {
+@@ -2534,6 +3018,7 @@ function onEngineSave(C, st) {
      srs[key] = { b: 0, due: addDays(td, 1), w: (e ? e.w : 0) + 1, r: r.mlid, t: Date.now(), u: Date.now() };
      ch = true;
    });
@@ -1324,7 +1327,7 @@ index bfaa0eb..c24a99f 100644
    if (r.finished) r.srsd = 1;
    if (chq) { PS.set("qh", qh); PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), nNew)); }
    if (ch) { srsSave(srs); updateBadge(); }
-@@ -2544,6 +3026,7 @@ function onEngineSave(C, st) {
+@@ -2544,6 +3029,7 @@ function onEngineSave(C, st) {
      const M = PS.get("mix", null), x = M && (PS.get("mx", {}))[M.k];
      if (!x || x.del || !(r.re || x.r > r.mlid)) mxKeep(M, { ok, bad, done, n: r.ids.length, fin: !!r.finished, r: r.mlid });
    }
@@ -1332,7 +1335,7 @@ index bfaa0eb..c24a99f 100644
  }
  /* 1.7: soru bankası, karma ve deste testlerinin sonuçları sen "Kaldır" diyene kadar saklanır (profilde mx) */
  const MX_MAX = 40;
-@@ -2623,7 +3106,7 @@ async function viewTest(id) {
+@@ -2623,7 +3109,7 @@ async function viewTest(id) {
    }
    setNav("lib", true);
    main().innerHTML = '<div class="fill">' + bar({
@@ -1341,7 +1344,7 @@ index bfaa0eb..c24a99f 100644
      actions: '<button class="ibtn" id="fsb" title="Tam ekran">' + icon("full") + "</button>" + (id === "mix" ? "" : '<button class="ibtn" id="tinfo" title="Testin kaynakları">' + icon("info") + "</button>"),
    }) + '<div class="tsplit"><div class="tpane"><div class="loading"><div><div class="spin"></div>Test açılıyor…</div></div></div><aside class="spane" id="spane" hidden></aside></div></div>';
    if (id === "mix") { const m = await mixBlob(PS.get("mix", null)); blob = m.blob; extra = { mix: 1, src: m.src, srcC: m.srcC }; }
-@@ -2631,6 +3114,7 @@ async function viewTest(id) {
+@@ -2631,6 +3117,7 @@ async function viewTest(id) {
      blob = await loadTest(it);
      blob = Object.assign({}, blob, { data: blob.data.map(q => { const t = tname(it.c, q.t); return t === q.t ? q : Object.assign({}, q, { t }); }) });
    }
@@ -1349,7 +1352,7 @@ index bfaa0eb..c24a99f 100644
    const tpl = await engineTpl();
    if (parseHash().parts[1] !== id) return;
    const byQ = {}; blob.data.forEach(q => { byQ[q.id] = q; });
-@@ -2737,6 +3221,7 @@ function reportText() {
+@@ -2737,6 +3224,7 @@ function reportText() {
    const reps = openReps(), errs = LS.get("ml.errs", []);
    const L = ["MedLock hata bildirimleri · " + (P.name || "") + " · " + fdate(today(), true) + " · sürüm " + (APPV || "?"), ""];
    reps.forEach((r, i) => {
@@ -1357,7 +1360,7 @@ index bfaa0eb..c24a99f 100644
      if (r.k === "fb") {
        L.push((i + 1) + ") Test yorumu · " + r.c + " · " + r.t + " [" + r.tid + "]" + (r.sc ? " · sonuç " + r.sc : ""));
        if (r.z) L.push("   Zorluk: " + r.z); if (r.s && r.s.length) L.push("   Sorular: " + r.s.join(", ")); if (r.n) L.push("   Not: " + r.n); L.push(""); return;
-@@ -2744,6 +3229,7 @@ function reportText() {
+@@ -2744,6 +3232,7 @@ function reportText() {
      L.push((i + 1) + ") " + r.c + " · " + r.t + " [" + r.tid + " / " + r.qid + (r.no > 0 ? ", " + r.no + ". soru" : "") + "]");
      L.push("   Neden: " + reasonLabel(r.r)); if (r.n) L.push("   Not: " + r.n); if (r.q) L.push("   Soru: " + r.q); L.push("");
    });
@@ -1365,7 +1368,7 @@ index bfaa0eb..c24a99f 100644
    if (errs.length) { L.push("Uygulama hataları:"); errs.forEach(e => L.push("- " + new Date(e.at).toLocaleString("tr") + " · " + e.h + " · " + e.m + (e.n > 1 ? " (" + e.n + " kez)" : "") + " · " + (e.v || "?"))); L.push(""); }
    L.push("Cihaz: " + navigator.userAgent.replace(/\s+/g, " ").slice(0, 160));
    return L.join("\n");
-@@ -3009,11 +3495,10 @@ function viewReview() {
+@@ -3009,11 +3498,10 @@ function viewReview() {
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));
    const s = srsLoad(), t = today(), keys = Object.keys(s), X = upcomingExams(EXW), X7 = upcomingExams(7);
    const back = k => finalBack(s[k]) || !!examBackKey(k, s[k], X);
@@ -1379,7 +1382,7 @@ index bfaa0eb..c24a99f 100644
    const learned = keys.filter(k => s[k].m).length;
    const exDue = X7.map(x => ({ x, n: due.filter(k => x.has(srsKeyItem(k))).length })).filter(o => o.n);
    const byC = new Map();
-@@ -3022,16 +3507,17 @@ function viewReview() {
+@@ -3022,16 +3510,17 @@ function viewReview() {
      + (fb ? '<div class="card fnote"><b>Final dönemi</b> · Daha önce öğrendiğin ' + fb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (xb ? '<div class="card fnote"><b>Sınav öncesi son tur</b> · ' + X.map(x => esc(x.label) + " (" + fdate(x.d) + ")").join(", ") + ": öğrendiğin " + xb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (exDue.length ? '<div class="card fnote">' + exDue.map(o => "<b>" + esc(o.x.label) + "</b> · " + fdate(o.x.d) + " · " + o.n + " sorusu önce gelir").join("<br>") + "</div>" : "")
@@ -1403,7 +1406,7 @@ index bfaa0eb..c24a99f 100644
      + "Yaklaşan sınavın soruları önce gelir; sınavdan önceki " + EXW + " gün o sınavın öğrendiğin soruları bir kez daha sorulur. Şıkların yeri her seferinde karışır (“hepsi”, “I ve II” gibi şıklı sorular hariç). Kart tekrarı ayrı tutulur; aşağıdaki Kartlar bölümünden ya da Kartlar sayfasından çalışılır."
      + (finalInfo() ? " Final döneminde (" + fdate(finalInfo().start) + " – " + fdate(finalInfo().end, true) + ") öğrenilmiş sorular bir kez daha gelir." : "") + "</p>"
      + (active.length ? "" : '<div class="card empty" style="margin-top:14px">Listen boş. Bir test çöz; yanlışların burada birikir.</div>')
-@@ -3084,7 +3570,7 @@ function slideBtn(blob, qid) {
+@@ -3084,7 +3573,7 @@ function slideBtn(blob, qid) {
    GNQ.set(qid, { r, q });
    const cb = cx ? '<button class="goslide" data-gc="' + esc(qid) + '">' + icon("star") + "<span>Çıkmışın aslı<small>" + esc(cx.d.t) + " · sayfa " + cx.m[2] + "</small></span>→</button>" : "";
    if (!d) return cb;
@@ -1412,7 +1415,7 @@ index bfaa0eb..c24a99f 100644
      + (notFor(d.id) ? '<button class="goslide gsn" data-gn="' + esc(qid) + '"><span>Notta oku<small>konu anlatımı</small></span></button>' : "") + "</div>" + cb;
  }
  const GNQ = new Map();
-@@ -3093,7 +3579,7 @@ document.addEventListener("click", e => {
+@@ -3093,7 +3582,7 @@ document.addEventListener("click", e => {
    if (n) { const g = GNQ.get(n.dataset.gn); if (g && g.r) openNot(g.r[0], g.r[1], g.q); return; }
    if (c) { const g = GNQ.get(c.dataset.gc), x = g && cxRef(g.q); if (x) openSlide(x.d.id, [+x.m[2]], false, 0, c.dataset.gc); return; }
    const b = e.target.closest("[data-gs]");
@@ -1421,7 +1424,7 @@ index bfaa0eb..c24a99f 100644
  });
  // Şıkları birbirine dayanan sorular karıştırılmaz ("hepsi", "I ve II", "A ve B"...)
  const NOSHUF = /(hepsi|hiçbiri|hicbiri|tümü|tumu|yukarıdaki|yukaridaki|^\s*[IVX]+(\s*(,|ve|-|–)\s*[IVX]+)+\s*$|\b[A-E] ve [A-E]\b)/i;
-@@ -3152,11 +3638,14 @@ async function viewSession(q) {
+@@ -3152,11 +3641,14 @@ async function viewSession(q) {
    setNav("tekrar", true);
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));   // 2.2: tekrar oturumundaki süre de sayılır (eskiden yalnız liste sayfası sayılıyordu)
    const s = srsLoad(), t = today(), all = q.get("all") === "1", cf = q.get("c"), X = upcomingExams(EXW), X7 = upcomingExams(7);
@@ -1438,7 +1441,7 @@ index bfaa0eb..c24a99f 100644
      + '<div class="doc" style="padding:16px 12px 60px"><div class="page narrow rvpage" id="rv" style="padding:0"><div class="loading"><div class="spin"></div></div></div></div></div>';
    fsBind();
    // 2.3: yazı boyutu (A−/A+), testle ortak (cihazda ml.fz)
-@@ -3167,6 +3656,7 @@ async function viewSession(q) {
+@@ -3167,6 +3659,7 @@ async function viewSession(q) {
    await Promise.all(items.map(loadTest));
    if (items.some(i => i.k === "lex")) S.lex = await loadLex();
    if (items.some(i => i.k === "lat")) S.lat = await loadLat();
@@ -1446,7 +1449,7 @@ index bfaa0eb..c24a99f 100644
    const queue = keys.map(k => ({ k, again: false }));
    let pos = 0, nOk = 0, nBad = 0;
    const draw = () => {
-@@ -3174,10 +3664,12 @@ async function viewSession(q) {
+@@ -3174,10 +3667,12 @@ async function viewSession(q) {
      if (!box) return;
      if (pos >= queue.length) {
        const st2 = srsLoad(), tm1 = addDays(today(), 1), nTom = Object.keys(st2).filter(k => !st2[k].m && st2[k].due === tm1 && srsKeyItem(k)).length;
@@ -1462,7 +1465,7 @@ index bfaa0eb..c24a99f 100644
      }
      const cur = queue[pos], [tid, qid] = cur.k.split("|"), it = srsKeyItem(cur.k), blob = tid === "lex" ? S.lex : tid === "lat" ? S.lat : S.tests[tid];
      const head = '<div class="qprog"><span>' + (pos + 1) + " / " + queue.length + '</span><div class="prog"><i style="width:' + Math.round(100 * pos / queue.length) + '%;background:var(--flame)"></i></div></div>';
-@@ -3196,13 +3688,13 @@ async function viewSession(q) {
+@@ -3196,13 +3691,13 @@ async function viewSession(q) {
        dc(); return;
      }
      const qq = blob.data.find(x => x.id === qid);
@@ -1478,7 +1481,7 @@ index bfaa0eb..c24a99f 100644
      scrRv($("#rvscr", box), cur.k, qq);
      const paint = () => $$(".rvrow", box).forEach(li => { const i = +li.querySelector(".opt").dataset.i, m = om[i];
        li.querySelector(".opt").classList.toggle("elim", m === "x"); li.querySelector(".opt").classList.toggle("ounsure", m === "u");
-@@ -3216,10 +3708,20 @@ async function viewSession(q) {
+@@ -3216,10 +3711,20 @@ async function viewSession(q) {
        $$(".rvt", box).forEach(x => x.remove()); $$(".rvrow", box).forEach(x => x.classList.remove("hast"));
        const pre = $(".rvpre", box); if (pre) pre.innerHTML = '<button class="btn primary" id="nx">Sonraki</button>';
        $$(".opt", box).forEach((x, j) => { x.disabled = true; if (j === ca) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); else x.classList.add("dim"); });
@@ -1501,7 +1504,7 @@ index bfaa0eb..c24a99f 100644
        const g = $("#gss"); if (g) { if (unsure) { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; } else g.onclick = () => { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; }; }
        $("#nx").onclick = () => { pos++; draw(); $("#rv").parentNode.scrollTop = 0; };
      };
-@@ -3228,28 +3730,29 @@ async function viewSession(q) {
+@@ -3228,28 +3733,29 @@ async function viewSession(q) {
      const cur = queue[pos], st = srsLoad(), e = Object.assign({ b: 0, w: 0 }, st[cur.k]);
      cur.prev = st[cur.k] ? JSON.parse(JSON.stringify(st[cur.k])) : null;
      if (meta && !cur.again) {                     // aynı oturumda yeniden sorulan (cevabı az önce görülmüş) soru sayılmaz
@@ -1535,7 +1538,7 @@ index bfaa0eb..c24a99f 100644
    draw();
  }
  
-@@ -3360,6 +3863,31 @@ function scoreBoxes() {
+@@ -3360,6 +3866,31 @@ function scoreBoxes() {
    if (!K.length && !kutu.length) return "";
    return '<h2 class="sec">Sınav puanların</h2><div class="scgrid">' + (K.length ? '<div class="card scbox"><div class="sch"><b>Kurul sınavları</b></div>' + K.map(x => row(x, x.label, x.g ? den(h => h.g === x.g) : "")).join("") + "</div>" : "") + kutu.join("") + "</div>";
  }
@@ -1567,7 +1570,7 @@ index bfaa0eb..c24a99f 100644
  function viewProgress() {
    setNav("ilerleme");
    const days = PS.get("days", {}), t = today(), tm = PS.get("tm", {});
-@@ -3392,6 +3920,7 @@ function viewProgress() {
+@@ -3392,6 +3923,7 @@ function viewProgress() {
      + '<div class="stat4"><div class="card"><b>' + myStreak() + '</b><span>günlük seri</span></div><div class="card"><b>' + dayN(days, t) + '</b><span>bugün soru</span></div>'
      + '<div class="card"><b>' + (wkT ? fmtDur(wkT) : wkQ) + "</b><span>" + (wkT ? "bu hafta çalışma" : "bu hafta soru") + '</span></div><div class="card"><b>' + (ft.n ? "%" + Math.round(100 * ft.k / ft.n) : "–") + "</b><span>ilk denemede doğru · 7 gün</span></div></div>"
      + '<p class="note">' + STREAK_TXT + " “İlk denemede doğru”, bir sorunun o günkü ilk cevabıdır; tekrarda cevabını az önce gördüğün soru sayılmaz.</p>"
@@ -1575,7 +1578,7 @@ index bfaa0eb..c24a99f 100644
      + '<h2 class="sec">Son 14 gün</h2><div class="card bars">' + arr.map(([x, n]) => '<div class="bcol" title="' + fdate(x) + ": " + n + ' soru"><span class="bn">' + (n || "") + '</span><i style="height:' + Math.round(100 * n / max) + '%"></i><span class="bd">' + (+x.slice(8)) + "</span></div>").join("") + "</div>"
      + '<h2 class="sec">Konu hakimiyeti</h2>' + kchips(sel, "data-pk")
      + '<p class="note" style="margin-top:6px">Her konuda soruların ilk denemedeki son sonucuna göre. En az 3 soru çözülen ve %60’ın altında kalan konular zayıf sayılır.</p>'
-@@ -3402,6 +3931,7 @@ function viewProgress() {
+@@ -3402,6 +3934,7 @@ function viewProgress() {
        return '<div class="crow"><i class="cdot" style="background:' + ccol(h.c) + '"></i><div class="txt"><b>' + esc(ct(h.c, h.t)) + '</b><div class="muted small">' + fdate(isoDay(new Date(h.at)), true) + " · " + h.ok + "D " + h.bad + "Y " + (h.n - h.ok - h.bad) + 'B</div></div><span class="n">' + h.ok + "/" + h.n + " · %" + Math.round(100 * h.ok / h.n) + "</span></div>";
      }).join("") + "</div>" : '<div class="card empty">Bitirdiğin denemeler burada listelenir.</div>')
      + "</div>";
@@ -1583,7 +1586,7 @@ index bfaa0eb..c24a99f 100644
    $$("[data-pk]").forEach(b => b.onclick = () => { S.pk = b.dataset.pk; const y = main().scrollTop; viewProgress(); main().scrollTop = y; });
    $$("[data-sx]").forEach(b => b.onclick = () => scoreSheet(pastExams().find(x => x.key === b.dataset.sx), () => viewProgress()));
  }
-@@ -3706,7 +4236,8 @@ function latDecodeHTML(D, input, opts) {
+@@ -3706,7 +4239,8 @@ function latDecodeHTML(D, input, opts) {
    const norm = dec.toks.map(t => t.w).join(" "), ei = D.exBy[norm];
    const read = ei != null ? D.ex[ei][1] : latReading(D, dec);
    const rows = dec.toks.map(t => latGloss(D, t));
@@ -1593,7 +1596,7 @@ index bfaa0eb..c24a99f 100644
      + (read ? '<div class="lxread">' + (ei != null ? "" : '<span class="tag">kabaca</span>') + esc(read) + "</div>" : "")
      + '<div class="lxw">' + rows.map(r => '<div class="lxwr' + (r.miss ? " miss" : "") + '"><div class="a"><b>' + esc(r.lat) + "</b>"
        + (r.lem && r.lem !== r.lat ? '<span class="muted"> ← ' + esc(r.lem) + "</span>" : "") + (r.gram ? '<span class="gr">' + esc(r.gram) + "</span>" : "") + "</div>"
-@@ -3786,6 +4317,1061 @@ function latQuestion(D, mode) {
+@@ -3786,6 +4320,1061 @@ function latQuestion(D, mode) {
  }
  const LATMODES = [["lt", "Terimi çöz", "Latince terim → Türkçesi"], ["tl", "Terimi bul", "Türkçe → Latince terim"], ["kel", "Kelimeler", "Latince kelime → anlamı"], ["dil", "Çoğul ve -in hâli", "fossa → fossae, foramen → foramina"]];
  
@@ -2655,7 +2658,7 @@ index bfaa0eb..c24a99f 100644
  /* ---------- terimler sayfası ---------- */
  async function viewLexicon(q) {
    if (!S.cat.lex && !S.cat.lat) return notFound();
-@@ -3904,12 +5490,13 @@ function latSheet(title, html) {
+@@ -3904,12 +5493,13 @@ function latSheet(title, html) {
    let tok = null;
    const close = fromPop => { if (!bg.isConnected) return; bg.remove(); if (!fromPop) ovDone(tok); };
    bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) close(false); };
@@ -2670,7 +2673,7 @@ index bfaa0eb..c24a99f 100644
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -4030,14 +5617,15 @@ function searchHits(I, qv, keep) {
+@@ -4030,14 +5620,15 @@ function searchHits(I, qv, keep) {
    ph.sort((a, b) => b[0] - a[0]); qh.sort((a, b) => b[0] - a[0]);
    const D = new Map();                              // sayfalar belgeye göre toplanır: bir deste bir satır
    ph.forEach(([sc, o, st]) => { if (!D.has(o.id)) D.set(o.id, { id: o.id, sc, pages: [], o, st }); D.get(o.id).pages.push(o.p); });
@@ -2690,7 +2693,7 @@ index bfaa0eb..c24a99f 100644
        + "</div>";
    }).join("") + "</div>";
  }
-@@ -4458,11 +6046,11 @@ async function viewSettings() {
+@@ -4458,11 +6049,11 @@ async function viewSettings() {
        : '<form class="row" id="ghf"><div class="txt"><b>Bu cihazdan dosya ekle</b><span>GitHub’da yalnız MedLock deposu için “Contents: Read and write” izinli bir anahtar (fine-grained token) oluşturup bir kez gir. Anahtar yalnız bu cihazda durur.</span>'
          + '<input id="ghin" type="password" autocomplete="off" placeholder="github_pat_…" class="stin"></div><button class="btn primary">Kaydet</button></form>')
      + "</div>"
@@ -2704,7 +2707,7 @@ index bfaa0eb..c24a99f 100644
    const ib = $("#inst"); if (ib) ib.onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewSettings(); };
    bindOff();
    $("#psw").onclick = () => { saveProfile(); LS.del("ml.prof"); location.hash = ""; location.reload(); };
-@@ -4512,21 +6100,21 @@ async function viewSettings() {
+@@ -4512,21 +6103,21 @@ async function viewSettings() {
        const j = JSON.parse(await e.target.files[0].text());
        if (j.medlock !== 2 || !j.profile) throw 0;
        P = mergeP(P, Object.assign({}, j.profile, { id: P.id, name: P.name }));
@@ -2729,7 +2732,7 @@ index bfaa0eb..c24a99f 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4561,7 +6149,7 @@ function offUrls(g) {
+@@ -4561,7 +6152,7 @@ function offUrls(g) {
    const urls = [];
    S.cat.items.filter(i => i.g === g && i.k !== "video").forEach(it => {
      if (it.k === "test" || it.k === "kart") urls.push("d/" + it.x + "?v=" + it.v);
@@ -2738,7 +2741,7 @@ index bfaa0eb..c24a99f 100644
    });
    urls.push("d/s?v=" + S.cat.v);                         // arama ve Anatomi Latincesi de çevrimdışı çalışsın
    ["lat", "lex"].forEach(k => { if (S.cat[k]) urls.push("d/" + S.cat[k].x + "?v=" + S.cat[k].v); });
-@@ -4656,13 +6244,16 @@ async function pruneCache() {
+@@ -4656,13 +6247,16 @@ async function pruneCache() {
    try {
      const c = await caches.open("ml-data-1"), keys = await c.keys();
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
@@ -2757,7 +2760,7 @@ index bfaa0eb..c24a99f 100644
      }
      return n;
    } catch (e) { return 0; }
-@@ -4682,7 +6273,7 @@ async function checkUpdate2(manual) {
+@@ -4682,7 +6276,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
@@ -2766,7 +2769,7 @@ index bfaa0eb..c24a99f 100644
        LS.set("ml.v", j);
        const added = cat.items.filter(i => !old.has(i.id));
        toast(added.length ? "Yeni: " + added.slice(0, 2).map(i => i.t).join(", ") + (added.length > 2 ? " ve " + (added.length - 2) + " öğe daha" : "") : "İçerik güncellendi", null, null, 5000);
-@@ -4722,7 +6313,7 @@ async function start() {
+@@ -4722,7 +6316,7 @@ async function start() {
    // ağ işleri ekranı bekletmez: senkron ve sürüm denetimi arka planda (senkron değişiklik getirirse ekran yenilenir)
    if (syncOn()) syncNow();
    setTimeout(() => checkUpdate(false), 300);
