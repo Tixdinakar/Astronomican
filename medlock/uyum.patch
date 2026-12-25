@@ -1,7 +1,7 @@
 # MedLock 3.0 yaması · 2026-12-26 · taban: MedLock ec59f37 Bakım notları: kalıcı cevap kaydı ve kapalı yardımcı listede, 3.0 yayını kararı bekliyor
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 9419242..341b7b2 100644
+index 9419242..8285bc0 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -29,7 +29,7 @@ index 9419242..341b7b2 100644
  İşleme (her Drive denetiminde önce, ya da Buğra "ekledim" deyince): `git pull`, `python3 tools/medlock.py inbox --get /tmp/inbox` (çözer, listeler) → her dosyayı Drive dosyası gibi işle: `add-doc` (tür/kurul/ders bilgisi gönderenin seçimi; yanlış görünüyorsa içeriğe göre düzelt ve bildir; hoca PDF'ten; `--by <gönderen>` kendi notlarında ve Buğra dışındaki birinin gönderdiği hoca slaytlarında), kart destesi, ses dökümü vurguları, `takvim-es` gerekirse → `python3 tools/medlock.py inbox-done <id>` → `check`, commit, push. PDF değilse (pptx/docx/görsel) PDF'e çevir; çevrilemiyorsa Buğra'ya sor. Raporda kimin ne gönderdiğini yaz.
  
  ## Drive denetimi
-@@ -184,29 +186,53 @@ Bir dersin akışı:
+@@ -184,29 +186,54 @@ Bir dersin akışı:
  6. `lede`'deki soru sayılarını düzelt, `test-load`, çıkmış değiştiyse `build_cx.py <kod> --src`, `check`, commit, push. Şifresiz scratchpad dosyalarını sil.
  7. Buğra'ya kısa sonuç: test başına önce/sonra soru sayısı, kaç çevrildi/düzeltildi, bilerek bırakılanlar. Ayrıntılı rapor belgesi istemiyor.
  
@@ -53,6 +53,7 @@ index 9419242..341b7b2 100644
 +- **Tablet ve bilgisayar ana ortam** (26 Ara, Buğra), telefon ikincil: yeni ekranı önce 1280×800'de düşün, geniş ekranı kullan (1100 px üstü iki sütun). Buğra yıldız haritasının ve yan menünün değişmesini istemiyor (26 Ara). Görünüşü değişecek ekranı önce taslak resimle göster, onaysız yapma.
 +- **İlerleme** (`viewProgress`, Buğra taslağı onayladı): başta "Bugün önce bunlar" (`onceBunlar`: bugünün planı, yoksa `plOneri`; üçünden karışık 20 soru `ortakTest`), solda dersler tek satır (dokununca konular), sağda sayılar, grafik, rapor; altta sınav puanları ve katlı deneme geçmişi. `mastery` testten çıkarılmış soruyu saymaz.
 +- **Plan** geniş ekranda: solda haftanın tamamı (`.plwk`), sağda seçilen gün; telefonda gün şeridi.
++- Çıkmışlar, Ara, Karma (26 Ara, Buğra taslakları görüp onayladı): Çıkmışlar'da ders başına tek satır (`.cxr`), geniş ekranda iki kurul yan yana. Ara: adı eşleşen belge önce, "Tüm Dersler" derlemeleri arkada, taranmış çıkmış en sonda (`belgeSira`); tür süzgeci; ≥1100 px'te solda liste, sağda sayfa önizlemesi (`onizle`). Karma: geniş ekranda solda seçim, sağda ayarlar + Başla + eski denemeler; telefonda eski denemeler ayarların altında. Ders sayfası için satır taslağını beğenmedi; yeni üç düzen (A liste + konu paneli, B kapaklar, C sade liste) gösterildi, seçimi bekleniyor.
 +
 +## 3D atlas ve çalışma yardımcısı (modüller)
 +Kod ve kurallar kendi depolarında: atlas `Tixdinakar/Astronomican`, yardımcı `Tixdinakar/Astronomican-`; ortak kurallar, çakışmalar ve **tek takvim** `Tixdinakar/Astronomican` › `UYUM.md`. İkisi de katalogdaki anahtarla açılır, kapalıyken MedLock'ta izi görünmez. **Buğra onaylamadan açma.**
@@ -96,7 +97,7 @@ index 9419242..341b7b2 100644
  - [ ] 2. Sayıları değişen hesap soruları: `cz`li soruya şablon (değişkenler, aralıklar, formül); her açılışta yeni sayı, şıklar ve `cz`/`ct` adımları da formülden kurulur, çeldiriciler tipik hatalardan (ters sıra, birim, unutulan adım). Sayılar hesap makinesi istemesin, şıklar çakışmasın, her şablon çok sayıda denemeyle kodla doğrulansın. "Kurul 2 sınavından çıkan ölçüler" 3. maddeyle birlikte ele al; hocanın "sormam" dediği hesaplara şablon yazma. Önce Biyoistatistik ve Biyofizik. Ölçü: yeni sayıyla ilk cevapta doğru oranı.
  - [ ] 3. Tekrarlanan yanlışa benzer soru: 3+ kez yanlış yapılan soruda, açıklamadan sonra aynı bilgiyi başka açıdan soran havuzdaki bir soru (`sib`; yoksa aynı deste ve konu); altta seçilen şıkkın neden yanlış olduğunu tek satırla söyle. Soru uydurulmaz. Ölçü: bu soruların sonraki tekrarda doğru oranı.
  - [ ] 4. Boş bırakılan hesap sorusunda ipucu (25 Ara, Buğra): çalışma modunda doğru şıktan önce `cz` satırları tek tek açılır (önce Formül, sonra Birim), kullanıcı devam eder; sınav ve zamana karşı modunda çıkmaz. İpucuyla bulunan doğru, ilk denemede doğru sayılmasın. Ölçü: boş bırakılan hesap sorusu oranı.
-@@ -238,10 +264,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
+@@ -238,10 +265,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
  `tools/anatomi.py`: genel anatomi Latincesi (ders kaynağı değil, uygulamada böyle yazıyor; Buğra bunu açıkça istedi): kelimeler (isim/sıfat, kategori, Türkçe anlam ve -in/iyelik biçimleri), örnek terimler (`EX`, Latince + doğru Türkçe adı), dilbilgisi dersleri. `python3 tools/anatomi.py` örneklerin hepsi çözülüyor mu diye bakar.
  - Blob `d/<hid("anatomi")>`, katalogda `lat`. `index`/`add-doc` her seferinde yeniden kurar ve slaytlardaki Latince terimleri tarar (`sl`, sayfa dizini `pg`; slayt görünümünde sözlük düğmesi çıkar).
  - Anatomi/Histoloji slaytları gelince: slaytta geçen ama çözülemeyen kelimeleri (`anatomi.py` içinde N/A listelerine) ekle; testlerde yine yalnız slayt kaynak olur. 24 Kas: Deniz Ay'ın 5 destesindeki 78 kelime eklendi (anlamlar slayttan). Slaytlarda cins hataları var (os "Masc.", systema "Fem.", funiculus "Fem."); sözlük ve kartlar doğrusunu kullanır (slayt 155: os neutrum). latinceye-giris s. 84'te "Crus (Fem)" yanlış, crus neutrum. 4 Ara taramasında da: foramen "Fem." (anatomide-sik-kullanilan-terimler s. 4), systema "Fem." (latince-sifatlar s. 48), "Corpus cavernosus" (latince-sifatlar s. 70; doğrusu cavernosum).
@@ -109,7 +110,7 @@ index 9419242..341b7b2 100644
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -283,7 +310,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -283,7 +311,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -118,7 +119,7 @@ index 9419242..341b7b2 100644
  - Sayım: her cevap bir kez (`days`): motorda sayılan soru id'leri `run.mlc`'de; tekrarda aynı oturumda yeniden sorulan sayılmaz. Konu hakimiyeti ve "ilk denemede doğru" yalnız o günün ilk cevabından (`qhRecord`). Seri: en az 1 soru ya da 15 dk çalışma (Saat ya da kendiliğinden sayılan); Pazartesi–Pazar haftasında 1 gün ara serbest (`STREAK_TXT`).
  - Senkron: `syncNow` sürerken yeniden çağrılırsa aynı sözü (`SY.p`) döndürür; GitHub istekleri `fetchT` ile 20 sn'de keser. (Eskiden meşgulken hemen dönüyordu ve Düello'nun "senkron bekleniyor" yeniden çizimi sonsuz döngüye girip uygulamayı donduruyordu.) Düello ilk açılışta yalnız bir kez kendiliğinden eşitler (`SY.dt`).
  - Denetim betiği api.github.com isteklerini engeller; gerçek senkron verisine dokunmaz.
-@@ -292,3 +319,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -292,3 +320,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Boyut
  GitHub Pages sitesi 1 GB'ı geçmemeli. Yatay slaytlar 1100 px WebP q52 (~40 KB/sayfa); dikey A4 sayfalar (not, özet, çıkmış) küçük yazı yüzünden 1800 px q62 (~60–250 KB/sayfa). Ne kadar yer kaldığını izle (`du -sh d`).
  Videolar Drive'da durur (`add-video`), yer tutmaz. Yer biterse (~800 MB): Buğra yeni boş bir depo açar (ör. `MedLock-2`) ve Pages'i açar. Bütün Pages siteleri aynı kökte (tixdinakar.github.io) olduğu için uygulama oradaki blobları doğrudan okuyabilir; aynı anahtarla şifrelenir, şifre tek kalır. O zaman katalog öğelerine depo alanı (`r`) eklenip uygulama ve `medlock.py` buna göre güncellenecek. Eski Astronomican depoları kullanılmaz. Video ve ses GitHub'a uygun değil (dosya başına 100 MB sınırı); gerekirse Drive'da durur, MedLock bağlantı verir. Yalnız görselleri yenilemek için `add_doc(..., keep_text=True)` eski OCR metnini korur.
@@ -136,7 +137,7 @@ index 9419242..341b7b2 100644
 +## Yardımcının aklı (3.0)
 +`app.js` › "yardımcının aklı" bölümü; düşünen kısım `YRK.ajan` (Tixdinakar/Astronomican- › `konus.js`: araç tanımları `ARAC`, kurallar `AJAN`, kendiliğinden uyanma `OLAY`). Karar modelde, sınır kodda: `yrDurum` her istekte kayıtlardan durum özeti çıkarır (adı göndermez), `YRA` araçları çalıştırır. Slayt/test sormadan hazırlanır; plan ve tekrar yalnız "Evet" düğmesiyle değişir; soru, cevap ve not değiştiren araç yok, ekleme; çözülmemiş sorunun yanıtı modele verilmez; `sinavda()` iken konuşmaz ve uyanmaz. Kod yalnız ne zaman bakılacağını bilir (`yrTest`, `yrCevap`: aynı konudan 3. yanlış ya da aynı soruda 3. yanlış, `yrGun`), günde en çok 12; konuşup konuşmayacağını model seçer (SUS). Profilde `yz` (hatırladıkları), `cn` (Claude'a notlar). Sayfası `#/yardimci`. `tools/yeni3.js` sahte Google ile dener.
 diff --git a/app.css b/app.css
-index 147ebe8..13360a1 100644
+index 147ebe8..677384f 100644
 --- a/app.css
 +++ b/app.css
 @@ -102,7 +102,10 @@ img{display:block;max-width:100%}
@@ -159,7 +160,7 @@ index 147ebe8..13360a1 100644
  
  /* ---------- progress / mix ---------- */
  .lw{display:inline-block;margin-left:8px;background:var(--flame);color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;letter-spacing:.04em}
-@@ -444,7 +449,7 @@ b.mp{font-size:14px;padding:2px 8px}
+@@ -444,32 +449,14 @@ b.mp{font-size:14px;padding:2px 8px}
  .lxfb .lxdec{margin:8px 0 0;background:var(--surface);box-shadow:none}
  .lxfb{font-size:14.5px}
  .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(10,14,30,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -168,7 +169,32 @@ index 147ebe8..13360a1 100644
  .sheet-h{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 16px;border-bottom:1px solid var(--line)}
  .sheet-b{overflow:auto;padding:12px 12px 16px}
  
-@@ -795,7 +800,7 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
+ /* ---------- çıkmışlar ---------- */
+-.cxgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+-.cxc{padding:12px;display:grid;gap:10px}
+-.cxh{display:flex;align-items:center;gap:4px;padding:0 2px}
+-.cxh b{font:700 17px var(--f-cond)}
+-.cxb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+-.cxa{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);min-width:0}
+-.cxa:hover{border-color:var(--accent)}
+-.cxa .kind{width:34px;height:34px}
+-.cxa .kind .ic{width:18px;height:18px}
+-.cxa .tx{flex:1;min-width:0;display:grid;gap:2px}
+-.cxa .tx b{font-size:14px;line-height:1.25}
+-.cxa .tx small{font-size:12px;color:var(--muted);line-height:1.35}
+-.cxa .tx small.sc{color:var(--ok);font-weight:600}
+-.cxa .tx small.ip{color:var(--flame);font-weight:600}
+-button.cxa{font:inherit;color:inherit;text-align:left;cursor:pointer}
+-.cxa.pend{opacity:.6}
+-.cxa.pend:hover{border-color:var(--line)}
+ .pbar{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:4px}
+ .pbar i{display:block;height:100%;background:var(--flame)}
+ .pbar i.ok{background:var(--ok)}
+-@media (max-width:380px){.cxb{grid-template-columns:1fr}}
+ 
+ /* ---------- karma: yapışkan başlat çubuğu ---------- */
+ .mixp{padding-bottom:0}
+@@ -795,7 +782,7 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
  /* 1.11: sınav satırında tek Hazırlan düğmesi; kurul sayfasında ders satırı çubuğu */
  .today .trow.exam .tx{flex:1;min-width:0}
  .xbtns{display:grid;gap:8px;margin-top:8px}
@@ -177,7 +203,7 @@ index 147ebe8..13360a1 100644
  .xbtns .btn small{margin-left:auto;font-weight:500;white-space:nowrap}
  .course .pbar{max-width:220px;margin-top:5px}
  /* 1.12: Kütüphane'de kurullar sırayla, ortak dersler tam genişlikte */
-@@ -816,7 +821,8 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
+@@ -816,7 +803,8 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
  .rvpre{margin-top:10px}
  
  /* 2.5.1 (14 Ara, Buğra: tekrar ekranı daha konforlu): geniş ekranda geniş kart, büyük yazı; Sona at/Bilmiyorum sağ altta sabit */
@@ -187,7 +213,7 @@ index 147ebe8..13360a1 100644
  .rvpre .btn{min-height:48px;padding:0 22px;font-size:16px}
  @media (min-width:900px){
    .page.rvpage{max-width:1120px}
-@@ -869,9 +875,196 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
+@@ -869,9 +857,196 @@ button.tag.bq{cursor:pointer;background:var(--surface-2)}
  .plbox .plrow{padding-left:14px}
  .plleft{display:block;padding:8px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--accent)}
  .tsub .lnk{float:right;font-weight:600;color:var(--accent);text-decoration:none}
@@ -385,7 +411,7 @@ index 147ebe8..13360a1 100644
  /* 2.4.1: yakınlaştırma sürgüsü */
  .zmp{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(440px,calc(100vw - 24px))}
  .zmp input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
-@@ -898,3 +1091,53 @@ body:has(>.fsx) #spane .shead{padding-right:58px}
+@@ -898,3 +1073,67 @@ body:has(>.fsx) #spane .shead{padding-right:58px}
  .qcv{padding:14px;overflow:auto;text-align:center}
  .qcrop{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px;min-height:80px}
  .qcrop canvas{display:block;margin:0 auto}
@@ -439,8 +465,22 @@ index 147ebe8..13360a1 100644
 +.plwk{display:block;padding:0;overflow:hidden}.plwk button{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;min-height:62px;padding:10px 12px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.plwk button:first-child{border-top:0}.plwk .on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 +.plwk .d{text-align:center;line-height:1.15}.plwk .d b{display:block;font-size:18px}.plwk .d small{color:var(--muted);font-size:12px}.plwk .k{font-size:14px;line-height:1.4}.plwk .k span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plwk .m{color:var(--muted)}.plwk i{font-style:normal;font-weight:700;text-align:center;color:var(--accent)}.plwk i.ok{color:var(--ok)}.plwk i svg{width:18px;height:18px}
 +}
++
++/* 3.0: Çıkmışlar, Ara, Karma geniş ekranda iki sütun */
++.page.cxp,.page.arap,.page.mixp{max-width:720px}
++.cxl{padding:0;overflow:hidden}.cxr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px 12px 16px;border-top:1px solid var(--line)}.cxc:first-child .cxr:first-child{border-top:0}.cxr b{display:block;font-size:15px;line-height:1.3}.cxr .cdot{margin-right:7px}.cxr small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.cxr .pbar{height:6px;border-radius:3px;margin-top:7px}.cxr .bt{display:flex;gap:6px}
++.mixp{display:flex;flex-direction:column}.mixp .sag{display:contents}.mixp .presets{order:-1}.mixp .kur{order:1;margin-top:14px}.mixp .mxl{order:2;margin-top:16px}.mixp .gobar{order:3}.kur .chips{flex-wrap:wrap}.kur>.flabel:first-child{margin-top:0}
++.arf{flex-wrap:wrap;margin:10px 0 0}.arr{width:100%;border-left:0;border-right:0;border-bottom:0;background:none;color:inherit;font:inherit;text-align:left}.arr b{display:block;font-size:15px;line-height:1.3}.arr small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.arr .cdot{margin-right:7px}.arr.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
++.arim{display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.arim img{display:block;width:100%;max-height:calc(100dvh - 400px);object-fit:contain;object-position:top}.ars{font-size:13.5px;line-height:1.5;color:var(--muted);margin:10px 2px}.arb{display:flex;align-items:center;gap:8px}.arb .muted{flex:1}
++@media (min-width:1100px){
++.page.cxp,.page.arap,.page.mixp{max-width:1080px}
++.cxgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;align-items:start}
++.arg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}.arg h2.sec:first-child{margin-top:14px}.arp{position:sticky;top:8px;margin-top:40px}
++.mixp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:40px}.mixp .sag{display:block;position:sticky;top:6px}.mixp .kur{margin:0;padding:14px 16px 4px;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0}
++.mixp .gobar,.shell:not(.immersive) .mixp .gobar{position:static;margin:0;padding:12px 16px 14px;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);backdrop-filter:none;-webkit-backdrop-filter:none}
++}
 diff --git a/app.js b/app.js
-index bfaa0eb..70a1b4a 100644
+index bfaa0eb..8f12f0a 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,21 @@
@@ -471,7 +511,7 @@ index bfaa0eb..70a1b4a 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "81d7379688";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "2df7eaa23d";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "5a77c4fc57";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -727,7 +767,53 @@ index bfaa0eb..70a1b4a 100644
      if (a === "duello") return viewDuel();
      if (a === "kartlar") return viewKartlar(parts, q);
      viewHome();
-@@ -1298,7 +1414,9 @@ function kurulPrep(g) {
+@@ -1213,28 +1329,29 @@ function cxCount() { let n = 0; cxGroups().forEach(G => { n += G.rows.length; })
+ function viewCikmis(q) {
+   setNav("cikmis");
+   const G = cxGroups(), R = testRes();
++  // 3.0: ders başına tek satır: ad, durum, ilerleme çubuğu; sağda "Soru çöz" ve "PDF"
++  const row = (ad, c, st, pc, ok, bt) => '<div class="cxr"><div class="tx"><b>' + (c ? '<i class="cdot" style="background:' + ccol(c) + '"></i>' : "") + esc(ad) + "</b><small>" + st + "</small>" + (pc ? '<span class="pbar"><i class="' + (ok ? "ok" : "") + '" style="width:' + pc + '%"></i></span>' : "") + '</div><div class="bt">' + bt + "</div></div>";
++  const testRow = (it, ad, c, pdf) => {
++    const x = R[it.id], fin = x && x.fin, pc = x && x.n ? Math.round(100 * (fin ? x.ok : x.done) / x.n) : 0;
++    return row(ad, c, it.n + " soru · " + (fin ? "son: " + x.ok + "/" + x.n + " doğru, %" + pc : x && x.done ? "devam ediyor, " + x.done + "/" + x.n : "henüz çözmedin"), pc, fin,
++      '<a class="btn sm" href="#/t/' + it.id + '">' + (x && x.done && !fin ? "Devam et" : "Soru çöz") + "</a>" + pdf);
++  };
+   const card = (r, g) => {
+-    let all = "";
++    const pdf = r.pdfs.map((it, i) => '<a class="btn sm" href="#/d/' + it.id + '" title="' + esc(it.t + " · " + it.n + " sayfa, taranmış") + '">PDF' + (i ? " " + (i + 1) : "") + "</a>").join("");
++    const pend = r.pend.length ? "PDF Drive’da, sohbete eklenince gelir" : "";
++    let L = [];
+     if (r.all) {
+       const T = cxTests(g), n = T.reduce((a, t) => a + t.n, 0), qh = PS.get("qh", {}), pre = T.map(t => t.id + "|"), ks = Object.keys(qh).filter(k => pre.some(p => k.startsWith(p))), ok = ks.filter(k => qh[k].l).length;
+-      all = '<button type="button" class="cxa" data-cxall="' + g + '">' + kindBox("test") + '<span class="tx"><b>Karışık çöz · ' + n + ' soru</b><small>' + (ks.length ? Math.min(ks.length, n) + " çözüldü · " + ok + " doğru" : "Bütün derslerin çıkmışları") + '</small><span class="pbar"><i style="width:' + Math.min(100, Math.round(100 * ks.length / n)) + '%"></i></span></span></button>'
+-        + S.cat.items.filter(i => i.k === "test" && i.cxl && i.g === g).map(it => { const x = R[it.id]; return '<a class="cxa" href="#/t/' + it.id + '">' + kindBox("test") + '<span class="tx"><b>' + esc(it.t) + "</b><small" + (x && x.fin ? ' class="sc"' : "") + ">" + (x && x.fin ? "Son: " + x.ok + "/" + x.n + " doğru" : it.n + " soru") + "</small></span></a>"; }).join("");
++      L.push(row("Bütün dersler karışık", "", n + " soru · " + (ks.length ? Math.min(ks.length, n) + " çözüldü, " + ok + " doğru" : "henüz çözmedin"), Math.min(100, Math.round(100 * ks.length / n)), 1, '<button type="button" class="btn sm" data-cxall="' + g + '">Soru çöz</button>' + pdf));
++      S.cat.items.filter(i => i.k === "test" && i.cxl && i.g === g).forEach(it => L.push(testRow(it, it.t, "", "")));
+     }
+-    const tests = all + r.tests.map(it => {
+-      const x = R[it.id];
+-      const st = x && x.fin ? "Son: " + x.ok + "/" + x.n + " doğru · %" + Math.round(100 * x.ok / x.n)
+-        : x && x.done ? "Devam ediyor · " + x.done + "/" + x.n : "Henüz çözmedin";
+-      const pc = x ? Math.round(100 * (x.fin ? x.ok : x.done) / x.n) : 0;
+-      return '<a class="cxa" href="#/t/' + it.id + '">' + kindBox("test") + '<span class="tx"><b>Çöz · ' + it.n + ' soru</b><small class="' + (x && x.fin ? "sc" : x && x.done ? "ip" : "") + '">' + st + '</small><span class="pbar"><i class="' + (x && x.fin ? "ok" : "") + '" style="width:' + pc + '%"></i></span></span></a>';
+-    }).join("");
+-    const pdfs = r.pdfs.map(it => '<a class="cxa" href="#/d/' + it.id + '">' + kindBox("cikmis") + '<span class="tx"><b>Orijinal PDF</b><small>' + it.n + " sayfa · taranmış çıkmış</small></span></a>").join("")
+-      + r.pend.map(t => '<div class="cxa pend">' + kindBox("cikmis") + '<span class="tx"><b>Orijinal PDF</b><small>Drive’da, ' + Math.round((t.kb || 0) / 1024) + " MB; sohbete eklenince gelir</small></span></div>").join("");
+-    return '<div class="card cxc"><div class="cxh"><i class="cdot" style="background:' + ccol(r.c) + '"></i><b>' + esc(r.c) + "</b></div>"
+-      + '<div class="cxb">' + (tests || '<div class="cxa pend">' + kindBox("test") + '<span class="tx"><b>Çözülebilir test</b><small>Henüz hazırlanmadı</small></span></div>') + pdfs + "</div></div>";
++    r.tests.forEach((it, i) => L.push(testRow(it, i ? it.t : r.c, r.c, i ? "" : pdf)));
++    if (!L.length) L.push(row(r.c, r.c, pend || "test henüz hazırlanmadı", 0, 0, pdf));
++    return '<div class="cxc">' + L.join("") + "</div>";
+   };
+   main().innerHTML = bar({ title: "Çıkmışlar", crumb: crumbs([["Tıp", "#/lib"], [donemOf(currentKurul().id).name, "#/lib"]]), back: S.nav > 1 ? "#/lib" : "" })
+-    + '<div class="page">'
+-    + (G.length ? G.map(x => '<h2 class="sec" id="cx-' + x.g + '">' + esc(x.k ? (x.k.no ? "Kurul " + x.k.no + " · " + x.k.name : x.k.name) : x.g) + '</h2><div class="cxgrid">' + x.rows.map(r => card(r, x.g)).join("") + "</div>").join("")
++    + '<div class="page cxp">'
++    + (G.length ? '<div class="cxgrid">' + G.map(x => '<section><h2 class="sec" id="cx-' + x.g + '">' + esc(x.k ? (x.k.no ? "Kurul " + x.k.no + " · " + x.k.name : x.k.name) : x.g) + '</h2><div class="card cxl">' + x.rows.map(r => card(r, x.g)).join("") + "</div></section>").join("") + "</div>"
+       : '<div class="card empty">Henüz çıkmış eklenmedi.</div>')
+     + '<p class="note">Çözülebilir testte yalnız bu yılın slaytlarında karşılığı olan sorular var; her açıklama slayttan alıntı ve “Slayta git” içerir. Teste girmeyen sorular orijinal PDF’te duruyor.</p></div>';
+   $$("[data-cxall]").forEach(b => b.onclick = async () => { b.disabled = true; try { await cxAll(b.dataset.cxall); } catch (e) { toast("Sorular açılamadı; internet bağlantını denetle."); } b.disabled = false; });
+@@ -1298,7 +1415,9 @@ function kurulPrep(g) {
    const rd = PS.get("rd", {}), qh = PS.get("qh", {});
    const decks = S.cat.items.filter(i => i.g === g && i.k === "slayt"), read = decks.filter(d => rd[d.id] && rd[d.id].ok).length;
    const tests = S.cat.items.filter(i => i.g === g && i.k === "test" && !i.cx && !i.nb), nQ = tests.reduce((a, t) => a + (t.n || 0), 0), ids = new Set(tests.map(t => t.id));
@@ -738,7 +824,7 @@ index bfaa0eb..70a1b4a 100644
    return { decks: decks.length, read, nQ, solved };
  }
  const prepLine = (p, short) => [p.decks ? p.read + "/" + p.decks + " deste okundu" : "", p.nQ ? p.solved + "/" + p.nQ + " soru çözüldü" : short ? "" : "henüz test yok"].filter(Boolean).join(" · ");
-@@ -1314,50 +1432,232 @@ function syncHint() {
+@@ -1314,50 +1433,232 @@ function syncHint() {
    return '<div class="card tile synch" id="synch"><span class="big">' + icon("rep") + '</span><span class="txt"><b>Senkron kapalı</b><span class="muted small">İlerlemen yalnız bu cihazda. Başka cihazda da çalışıyorsan anahtarı Ayarlar’dan bir kez gir; aynı adla açtığın profil birleşir.</span></span>'
      + '<span class="row-btns"><a class="btn" href="#/ayarlar">Ayarlar</a><button class="btn ghost" id="syhx">Gerek yok</button></span></div>';
  }
@@ -982,7 +1068,7 @@ index bfaa0eb..70a1b4a 100644
    plBind(main(), () => { const sc = main().scrollTop; viewHome(); main().scrollTop = sc; });
    $$("[data-xp]").forEach(b => b.onclick = () => { const X = EXP[+b.dataset.xp]; if (!X) return; sheet("<h3>" + esc(X.t) + '</h3><div class="xbtns">' + X.h + '</div><div class="row-btns" style="margin-top:10px"><button class="btn ghost" data-close>Kapat</button></div>'); bindOff(); });
    const sx = $("#syhx"); if (sx) sx.onclick = () => { LS.set("ml.syh", 1); $("#synch").remove(); };
-@@ -1369,8 +1669,8 @@ function updCard() {
+@@ -1369,8 +1670,8 @@ function updCard() {
    const news = seen == null || vcmp(seen, VERSION) > 0 ? CHANGES.slice(0, 1) : CHANGES.filter(c => vcmp(c.v, seen) > 0);   // 14 Ara: 2.4–2.5.1 tek 2.3 notunda birleşti; onları görmüş cihaz 2.3 notunu yine görür   // ilk kez açan cihaz yalnız son sürümü görür
    if (!news.length) return "";
    return '<div class="card upd" id="updc"><div class="uh"><span class="k">Yeni sürüm</span><b>MedLock ' + VERSION + '</b><button class="ibtn" id="updx" aria-label="Kapat">' + icon("close") + "</button></div>"
@@ -993,7 +1079,7 @@ index bfaa0eb..70a1b4a 100644
  }
  function bindUpd() {
    const done = () => { LS.set("ml.seenv", VERSION); const c = $("#updc"); if (c) c.remove(); };
-@@ -1436,12 +1736,13 @@ function plDone(x) {
+@@ -1436,12 +1737,13 @@ function plDone(x) {
    return plQ(x.d, x.id) >= PL_Q;
  }
  function plRow(x, opt) {
@@ -1011,7 +1097,7 @@ index bfaa0eb..70a1b4a 100644
  function plBind(root, redraw) {
    $$("[data-plk]", root).forEach(b => b.onclick = () => {
      const X = PS.get("pl", {}), x = X[b.dataset.plk]; if (!x) return;
-@@ -1450,28 +1751,58 @@ function plBind(root, redraw) {
+@@ -1450,28 +1752,58 @@ function plBind(root, redraw) {
      if (done && !x.ok) return toast("Okudun ya da " + PL_Q + "+ soru çözdün, bitmiş sayılıyor");
      plSet(b.dataset.plk, Object.assign({}, x, { ok: x.ok ? 0 : 1, at: Date.now() })); redraw();
    });
@@ -1084,7 +1170,7 @@ index bfaa0eb..70a1b4a 100644
    const cp = $("#plcp"); if (cp) cp.onclick = () => {
      const X = Object.assign({}, PS.get("pl", {})), now = Date.now(); let i = 0;
      days.forEach(d => plDay(addDays(d, -7)).forEach(x => { X["p" + (now + i++).toString(36)] = { d, id: x.id, at: now, at0: now + i }; }));
-@@ -1481,12 +1812,12 @@ function viewPlan(q) {
+@@ -1481,12 +1813,12 @@ function viewPlan(q) {
  function planAddSheet(d, redraw) {
    const K = S.cat.kurullar.filter(k => S.cat.items.some(i => i.g === k.id && i.k === "slayt"));
    const gs = K.map(k => k.id).concat(specialGs().filter(g => S.cat.items.some(i => i.g === g && i.k === "slayt")));
@@ -1099,7 +1185,7 @@ index bfaa0eb..70a1b4a 100644
    const draw = () => {
      const decks = S.cat.items.filter(i => i.g === g && i.k === "slayt");
      const cs = Array.from(new Set(decks.map(i => i.c)));
-@@ -1494,10 +1825,12 @@ function planAddSheet(d, redraw) {
+@@ -1494,10 +1826,12 @@ function planAddSheet(d, redraw) {
      $("#plk", bg).innerHTML = gs.length > 1 ? '<div class="chips">' + gs.map(x => '<button class="chip' + (x === g ? " on" : "") + '" data-g="' + x + '">' + (kurulById(x).no ? "Kurul " + kurulById(x).no : "Ortak") + "</button>").join("") + "</div>" : "";
      $("#plc", bg).innerHTML = '<div class="chips">' + cs.map(x => '<button class="chip' + (x === c ? " on" : "") + '" data-c="' + esc(x) + '"><i class="cdot" style="background:' + ccol(x) + '"></i>' + esc(x) + "</button>").join("") + "</div>";
      const ds = decks.filter(i => i.c === c).sort((a, b) => (a.d || "").localeCompare(b.d || ""));
@@ -1114,7 +1200,7 @@ index bfaa0eb..70a1b4a 100644
    };
    draw();
    $("#plok", bg).onclick = () => {
-@@ -1509,10 +1842,10 @@ function planAddSheet(d, redraw) {
+@@ -1509,10 +1843,10 @@ function planAddSheet(d, redraw) {
  }
  // Ana sayfadaki Bugün kartı: bugünün planı ve dünden kalanlar
  function planToday() {
@@ -1129,7 +1215,7 @@ index bfaa0eb..70a1b4a 100644
      + (left.length ? '<a class="plleft" href="#/plan">' + left.length + " konu önceki günlerden kaldı ›</a>" : "") + "</div>";
  }
  
-@@ -1578,10 +1911,11 @@ function kurulSection(g, kind, title, id) {
+@@ -1578,10 +1912,11 @@ function kurulSection(g, kind, title, id) {
    return its.length ? '<h2 class="sec" id="sec-' + id + '">' + title + '</h2><div class="card list">' + its.map(it => itemRow(it, { prefix: 1, noHoca: 1 })).join("") + "</div>" : "";
  }
  // Okuma durumu: rd[id] = {p: son sayfa, m: en ileri sayfa, ok: okundu işareti}
@@ -1142,7 +1228,7 @@ index bfaa0eb..70a1b4a 100644
    o.at = Date.now(); R[id] = o; PS.set("rd", R); return o;
  }
  const cxDeckN = deck => S.cat.items.filter(t => t.k === "test" && t.cx).reduce((a, t) => a + ((t.dk || []).find(d => d[0] === deck) || [0, 0])[1], 0);
-@@ -1632,13 +1966,15 @@ function viewCourse(g, cs) {
+@@ -1632,13 +1967,15 @@ function viewCourse(g, cs) {
        + (pc ? '<span class="pbar"><i class="' + (o && o.ok ? "ok" : "") + '" style="width:' + pc + '%"></i></span>' : "")
        + '<div class="tc-a">' + btn(d) + others.map(btn).join("")
        + (n || (L && L.length) ? '<button type="button" class="tcb" style="--kc:' + KIND.test.c + '" data-bq="' + d.id + '">' + icon("test") + "Soru <small>" + (st && st.done ? st.done + "/" + st.n : L ? L.length : n) + "</small></button>" : "")
@@ -1159,7 +1245,7 @@ index bfaa0eb..70a1b4a 100644
          + grp("Hazır testler", multi) + grp(groups.length ? "Diğer notlar" : "Notlar ve dosyalar", loose) + grp("Çıkmışlar", cxs);
      } else if (F.by === "konu") {
        rows = groups.sort((a, b) => (b.d.d || "").localeCompare(a.d.d || "")).map(G => {
-@@ -1692,7 +2028,7 @@ function viewCourse(g, cs) {
+@@ -1692,7 +2029,7 @@ function viewCourse(g, cs) {
      const all = BK ? Array.from(BK.values()).reduce((a, L) => a.concat(L), []) : null;
      if (plain()) {
        const st = all ? bankStat(all) : null, pc = st && st.n ? Math.round(100 * st.done / st.n) : 0;
@@ -1168,7 +1254,7 @@ index bfaa0eb..70a1b4a 100644
          + (st ? '<span class="pbar"><i class="' + (st.done && st.ok === st.done ? "ok" : "") + '" style="width:' + pc + '%"></i></span>' : "") + "</div>" + icon("chev", "chev") + "</button></div></div>";
        return;
      }
-@@ -1800,6 +2136,159 @@ async function deckCxSheet(d) {
+@@ -1800,6 +2137,159 @@ async function deckCxSheet(d) {
  function hvSheet(it, p) {
    sheet("<h3>Hoca derste vurguladı</h3>" + hvRows(it, hvList(it, p)) + '<p class="muted small">Ders kaydının yapay zekâ dökümünden; döküm birebir değil, slaytla karşılaştırılarak yazıldı.</p><div class="row-btns" style="margin-top:10px"><button class="btn" data-close>Kapat</button></div>');
  }
@@ -1328,7 +1414,7 @@ index bfaa0eb..70a1b4a 100644
  function mountDoc(el, it, page, opts) {
    opts = opts || {};
    const hl = new Set(opts.highlight || []);
-@@ -1811,7 +2300,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1811,7 +2301,7 @@ function mountDoc(el, it, page, opts) {
      // sayfa numarası ve "soruyla ilgili" etiketi görselin üstüne değil altına yazılır
      html += '<figure class="pg' + ((it.r || 1.333) < 1 ? " portrait" : "") + (hl.has(p) ? " hl" : "") + '" data-p="' + p + '" style="--ar:' + (it.r || 1.333) + '"><div class="pgi"><div class="ph" style="--ar:' + (it.r || 1.333) + '">' + p + "</div>" + ((it.ln || {})[p] || []).map(l => '<button type="button" class="plk" data-go="' + l[4] + '" style="left:' + l[0] + "%;top:" + l[1] + "%;width:" + l[2] + "%;height:" + l[3] + '%" aria-label="Sayfa ' + l[4] + '"></button>').join("") + "</div>"
        + '<figcaption class="pn">' + p + " / " + it.n + (hl.has(p) ? ' <b class="hlt">' + (isEst(p) ? "tahmini sayfa" : "soruyla ilgili") + "</b>" : "") + hvBadge(it, p)
@@ -1337,7 +1423,7 @@ index bfaa0eb..70a1b4a 100644
    }
    el.innerHTML = html + (opts.foot || "");
    el.querySelectorAll("[data-hv]").forEach(b => b.onclick = e => { e.stopPropagation(); hvSheet(it, +b.dataset.hv); });
-@@ -1832,6 +2321,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1832,6 +2322,7 @@ function mountDoc(el, it, page, opts) {
        const img = new Image(); img.alt = "Sayfa " + fig.dataset.p; img.decoding = "async"; img.src = u;
        await img.decode().catch(() => {});
        const ph = fig.querySelector(".ph"); if (ph) ph.replaceWith(img); else fig.querySelector(".pgi").prepend(img);
@@ -1345,7 +1431,7 @@ index bfaa0eb..70a1b4a 100644
      } catch (e) { fig.dataset.l = ""; const ph = fig.querySelector(".ph"); if (ph) ph.textContent = "Yüklenemedi · tekrar kaydır"; }
    };
    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadP(e.target); }), { root: el, rootMargin: "120% 0px" });
-@@ -1842,8 +2332,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1842,8 +2333,8 @@ function mountDoc(el, it, page, opts) {
      raf = 0;
      let p = 1;
      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) p = it.n;
@@ -1356,7 +1442,7 @@ index bfaa0eb..70a1b4a 100644
      hlLbl();
    };
    const hlLbl = () => { const b = el.querySelector(".hli"); if (b) { const i = hls.filter(x => x <= curP).length; b.textContent = hls.includes(curP) || i ? String(i || 1) : "–"; } };
-@@ -1872,8 +2362,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1872,8 +2363,8 @@ function mountDoc(el, it, page, opts) {
    const onScroll = () => { ancTake(); if (!raf) raf = requestAnimationFrame(calc); };
    el.addEventListener("scroll", onScroll, { passive: true });
    figs.forEach(f => io.observe(f));
@@ -1367,7 +1453,7 @@ index bfaa0eb..70a1b4a 100644
    el.querySelectorAll("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.closest(".pg").dataset.p, t = +b.dataset.go; goto(t); toast("Sayfa " + t, "Listeye dön", () => goto(f), 6000); });
    el.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => {
      const d = +b.dataset.hn, t = d > 0 ? hls.find(x => x > curP) : hls.slice().reverse().find(x => x < curP);
-@@ -1882,9 +2372,13 @@ function mountDoc(el, it, page, opts) {
+@@ -1882,9 +2373,13 @@ function mountDoc(el, it, page, opts) {
    const reload = p => {
      const f = el.querySelector('[data-p="' + p + '"]'); if (!f) return;
      const img = f.querySelector("img"); if (img) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); img.replaceWith(ph); }
@@ -1383,7 +1469,7 @@ index bfaa0eb..70a1b4a 100644
  }
  /* ---------- sayfa notları (1.8): slayt/not sayfasına açıklayıcı not; "Arkadaşım da görsün" ise senkronla öbür profile gider ----------
     profilde sn {nid: {d, p, txt, vis: "acik"|"gizli", at, del?}}; arkadaşınkiler cihazda ml.osn (senkron yazar). Açık/kapalı durumu cihazda ml.sno. */
-@@ -1906,10 +2400,10 @@ function bindNotes(root, it, redraw) {
+@@ -1906,10 +2401,10 @@ function bindNotes(root, it, redraw) {
    $$(".pnote", root).forEach(d => d.ontoggle = () => { const S0 = new Set(LS.get("ml.sno", []) || []); if (d.open) S0.add(d.dataset.nid); else S0.delete(d.dataset.nid); LS.set("ml.sno", Array.from(S0).slice(-400)); });
    $$("[data-ne]", root).forEach(b => b.onclick = e => { e.stopPropagation(); const n = PS.get("sn", {})[b.dataset.ne]; if (n) noteSheet(it, n.p, b.dataset.ne, redraw); });
  }
@@ -1396,7 +1482,7 @@ index bfaa0eb..70a1b4a 100644
      + '<label class="chk"><input type="checkbox" id="nsh"' + (share ? " checked" : "") + "> Arkadaşım da görsün (senkronla gider)</label>"
      + '<div class="row-btns"><button class="btn primary" id="nok">' + icon("check") + "Kaydet</button>" + (cur ? '<button class="btn" id="ndel">Sil</button>' : "") + '<button class="btn ghost" data-close>Vazgeç</button></div>');
    const ta = $("#ntx", bg); setTimeout(() => ta.focus(), 60);
-@@ -1925,6 +2419,22 @@ function noteSheet(it, p, nid, redraw) {
+@@ -1925,6 +2420,22 @@ function noteSheet(it, p, nid, redraw) {
    const del = $("#ndel", bg);
    if (del) del.onclick = () => { const X = Object.assign({}, PS.get("sn", {})); X[nid] = { del: 1, at: Date.now() }; PS.set("sn", X); bg.close(); redraw && redraw(); toast("Not silindi"); };
  }
@@ -1419,7 +1505,7 @@ index bfaa0eb..70a1b4a 100644
  /* ---------- cihaza indir: sayfa görsellerinden PDF (cihazda yapılır, internete bir şey gitmez) ---------- */
  async function docPDF(it, prog) {
    const E = new TextEncoder(), parts = [], off = [];
-@@ -1973,14 +2483,14 @@ function viewDoc(id, page, q) {
+@@ -1973,14 +2484,14 @@ function viewDoc(id, page, q) {
    const it = S.byId[id];
    if (!it || it.k === "test" || it.k === "kart") return notFound();
    if (docRes) { if (decodeURIComponent(docRes) === id) { page = 0; q = new URLSearchParams(); } docRes = null; }
@@ -1437,7 +1523,7 @@ index bfaa0eb..70a1b4a 100644
    }) + '<div class="doc" id="doc" tabindex="-1"></div></div>';
    const rel = S.cat.items.filter(t => t.k === "test" && (t.dk || []).some(d => d[0] === it.id));
    const first = !PS.get("rd", {})[it.id], nq = deckQn(it.id), canRead = it.k !== "cikmis" && it.k !== "soru";
-@@ -1996,9 +2506,11 @@ function viewDoc(id, page, q) {
+@@ -1996,9 +2507,11 @@ function viewDoc(id, page, q) {
    const hl = hraw.map(x => +x.replace("~", "")).filter(Boolean), hest = new Set(hraw.filter(x => x[0] === "~").map(x => +x.slice(1)));
    // Sorudan/aramadan işaretli sayfaya gelindiyse (h=) kaldığın yer değişmesin; oradan okumaya devam edilirse (4. ayrı sayfa) yazılır
    const seenP = new Set([page]); let saveT = 0, pend = 0;
@@ -1450,7 +1536,7 @@ index bfaa0eb..70a1b4a 100644
      onNotes: N => {
        const box = $("#dnotes"); if (!box) return;
        const L = Object.keys(N).map(Number).sort((a, b) => a - b).flatMap(p => N[p]);
-@@ -2006,14 +2518,14 @@ function viewDoc(id, page, q) {
+@@ -2006,14 +2519,14 @@ function viewDoc(id, page, q) {
        $$("[data-nj]", box).forEach(b => b.onclick = () => { const p = +b.dataset.nj; V && V.goto(p, true); });
      },
      onPage: p => {
@@ -1468,7 +1554,7 @@ index bfaa0eb..70a1b4a 100644
    if (resumed > 1) toast("Kaldığın yerden: " + (it.k === "slayt" ? "slayt " : "sayfa ") + resumed, "Başa dön", () => V.goto(1), 5000);
    trkSet(it.c); S.cleanup.push(() => trkSet(""));
    // 1.8: bilgisayarda ok tuşlarıyla sayfa atlama (← → her zaman, PageUp/PageDown; slaytta ↑ ↓ da; Home/End)
-@@ -2023,8 +2535,8 @@ function viewDoc(id, page, q) {
+@@ -2023,8 +2536,8 @@ function viewDoc(id, page, q) {
      if ($(".sheet-bg")) return;
      const k = e.key, ud = it.k === "slayt" && (S.zoom || 1) === 1;
      let to = 0;
@@ -1479,7 +1565,7 @@ index bfaa0eb..70a1b4a 100644
      else if (k === "Home") to = 1; else if (k === "End") to = it.n;
      if (!to) return;
      e.preventDefault();
-@@ -2035,6 +2547,12 @@ function viewDoc(id, page, q) {
+@@ -2035,6 +2548,12 @@ function viewDoc(id, page, q) {
    S.cleanup.push(() => document.removeEventListener("keydown", onKey));
    fsBind();
    $("#dlb").onclick = () => docDownload(it, $("#dlb"));
@@ -1492,7 +1578,7 @@ index bfaa0eb..70a1b4a 100644
    $$("[data-hvp]").forEach(b => b.onclick = () => V.goto(+b.dataset.hvp, true));
    S.cleanup.push(() => { clearTimeout(saveT); if (pend) saveRd(pend); V.destroy(); });   // sayfa değişir değişmez çıkıldıysa da yaz
    // Okudum işareti ve deste testi (sayfaların sonunda)
-@@ -2119,7 +2637,7 @@ function openSlide(docId, pages, est, start, qid) {
+@@ -2119,7 +2638,7 @@ function openSlide(docId, pages, est, start, qid) {
    pane.innerHTML = '<div class="shead"><button class="ibtn" data-sclose aria-label="Kapat">' + icon(innerWidth < 900 ? "back" : "close") + '</button><div class="t">' + esc(it.t)
      + "<small>" + (est === true ? "Tahmini " : "") + (it.k === "slayt" ? "slayt " : "sayfa ") + esc(pages.length > 6 ? pages.length + " sayfa işaretli" : pages.map(p => (isEst(p) && est instanceof Set ? "~" : "") + p).join(", ")) + " · " + esc(it.c) + '</small></div><button type="button" class="ibtn" data-szoom title="Yakınlaştır" aria-label="Yakınlaştır">' + icon("zoom") + '</button><button type="button" class="ibtn" data-sfull title="Tam ekran">' + icon("expand") + '</button></div><div class="doc"></div>';
    const butun = () => {
@@ -1501,7 +1587,7 @@ index bfaa0eb..70a1b4a 100644
      paneZoom(pane, start, (it.qb || {})[qid], (PS.get("rot", {})[it.x + "/" + start] || {}).a);
    };
    if (kes) paneCrop(pane, it, start, kes, butun); else butun();
-@@ -2254,6 +2772,7 @@ function closeSlide(fromPop) {
+@@ -2254,6 +2773,7 @@ function closeSlide(fromPop) {
    if (!p || p.hidden) return;
    if (p._full) spFull(p, false, fromPop === true);
    if (p._v) { p._v.destroy(); p._v = null; }
@@ -1509,7 +1595,7 @@ index bfaa0eb..70a1b4a 100644
    if (p.dataset.float) p.remove(); else { p.hidden = true; p.innerHTML = ""; }
    if (fromPop !== true && slideTok) { const t = slideTok; slideTok = null; ovDone(t); }
  }
-@@ -2273,6 +2792,8 @@ function fsAnchor() {
+@@ -2273,6 +2793,8 @@ function fsAnchor() {
    const go = () => { const t2 = d.getBoundingClientRect().top, r2 = pg.getBoundingClientRect(); d.scrollTop += (r2.top + f * r2.height) - t2; };
    return () => { go(); requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 800); };
  }
@@ -1518,7 +1604,7 @@ index bfaa0eb..70a1b4a 100644
  function fsFrame(on) { const fr = $(".tpane iframe"); try { if (fr && fr.contentDocument) fr.contentDocument.documentElement.classList.toggle("mlfs", on); } catch (e) {} }
  function fsEnter() {
    if (FS) return;
-@@ -2306,6 +2827,7 @@ function fsExit(fromPop) {
+@@ -2306,6 +2828,7 @@ function fsExit(fromPop) {
    f.x.remove(); if (f.z) f.z.remove(); { const zp = document.getElementById("zmp"); if (zp) zp.remove(); } fsFrame(false);
    if (document.fullscreenElement) { try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
    if (!fromPop) ovDone(f.tok); else { const i = OV.indexOf(f.tok); if (i >= 0) OV.splice(i, 1); }
@@ -1526,7 +1612,7 @@ index bfaa0eb..70a1b4a 100644
  }
  function fsReq() { try { const de = document.documentElement, p = de.requestFullscreen && de.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
  // Başka uygulamaya geçince Android tam ekranı kendisi kapatır. Bu bir "çıkış" değil: görünüm tam ekran kalır,
-@@ -2315,9 +2837,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
+@@ -2315,9 +2838,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
  function fsRearm() {
    if (!FS || FS.arm || document.fullscreenElement) return;
    const f = FS, g = () => { fsDisarm(f); if (FS === f && !document.fullscreenElement) fsReq(); };
@@ -1537,7 +1623,7 @@ index bfaa0eb..70a1b4a 100644
  }
  document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (document.visibilityState === "visible" && FS && FS.lost) fsRearm(); });
  // 2.6.3: tam ekrandayken yanda Gemini açılıp kapanınca Android üstte (durum çubuğunun yerinde) gri şerit bırakıyor; pencere eski
-@@ -2327,8 +2847,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
+@@ -2327,8 +2848,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
  let FW = null, FWR = false;                                      // FW: tam ekranın asıl ölçüsü, FWR: tazeleme sürüyor
  function fwArm() {
    if (!FW || FW.arm || FWR) return;
@@ -1547,7 +1633,7 @@ index bfaa0eb..70a1b4a 100644
    let tx = 0, ty = 0, el = null;
    const ts = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; el = null; };
    const tm = e => {
-@@ -2402,8 +2921,14 @@ window.MLBridge = function (win) {
+@@ -2402,8 +2922,14 @@ window.MLBridge = function (win) {
    win.addEventListener("click", e => {
      const fz = e.target.closest && e.target.closest("[data-mlfz],[data-mlfs],[data-mlfsave],[data-mlfedit],[data-mlfgz]");
      if (fz) { e.preventDefault(); return fbClick(C, fz); }
@@ -1562,7 +1648,7 @@ index bfaa0eb..70a1b4a 100644
      const gb = e.target.closest && e.target.closest("[data-mlg]");
      if (gb) { e.preventDefault(); guessAdd(C, gb.dataset.mlg); gb.outerHTML = '<span class="ml-rep ml-gsd">Tekrar listesine eklendi · yarın sorulacak</span>'; return; }
      const ob = e.target.closest && e.target.closest("[data-mlo]");
-@@ -2412,7 +2937,7 @@ window.MLBridge = function (win) {
+@@ -2412,7 +2938,7 @@ window.MLBridge = function (win) {
      if (!b) return;
      e.preventDefault();
      if (b.dataset.mln) { const r = C.blob.refs[b.dataset.ml]; if (r) openNot(r[0], r[1], C.byQ[b.dataset.ml]); }
@@ -1571,7 +1657,7 @@ index bfaa0eb..70a1b4a 100644
      else if (b.dataset.mlh) {
        const h = b.dataset.mlh.split(",");
        openSlide(b.dataset.mld, h.map(x => +x.replace("~", "")), new Set(h.filter(x => x[0] === "~").map(x => +x.slice(1))), +b.dataset.mlp);
-@@ -2449,6 +2974,14 @@ window.MLBridge = function (win) {
+@@ -2449,6 +2975,14 @@ window.MLBridge = function (win) {
        }).join("");
        return '<div class="panel"><h2>Bakman gereken slaytlar</h2><div class="ml-decks">' + rows + '</div><p class="ml-note">Numaraya dokununca deste o sayfada açılır; bu destedeki bütün işaretli sayfalar vurgulu olur, üstteki ‹ › ile aralarında geçersin. Kesikli çerçeveli (~) numaralar tahminidir.</p></div>';
      },
@@ -1586,7 +1672,7 @@ index bfaa0eb..70a1b4a 100644
      rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
      fb(run, ok, n) { return fbPanel(C, run, ok, n); },
      save(state) { onEngineSave(C, state); },
-@@ -2523,10 +3056,12 @@ function onEngineSave(C, st) {
+@@ -2523,10 +3057,12 @@ function onEngineSave(C, st) {
      const key = C.src ? C.src[id] : C.it.id + "|" + id;
      if (r.mlc.indexOf(id) < 0) {
        r.mlc.push(id); nNew++; chq = true;
@@ -1600,7 +1686,7 @@ index bfaa0eb..70a1b4a 100644
        return;
      }
      const e = srs[key];
-@@ -2534,6 +3069,7 @@ function onEngineSave(C, st) {
+@@ -2534,6 +3070,7 @@ function onEngineSave(C, st) {
      srs[key] = { b: 0, due: addDays(td, 1), w: (e ? e.w : 0) + 1, r: r.mlid, t: Date.now(), u: Date.now() };
      ch = true;
    });
@@ -1608,7 +1694,7 @@ index bfaa0eb..70a1b4a 100644
    if (r.finished) r.srsd = 1;
    if (chq) { PS.set("qh", qh); PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), nNew)); }
    if (ch) { srsSave(srs); updateBadge(); }
-@@ -2544,6 +3080,7 @@ function onEngineSave(C, st) {
+@@ -2544,6 +3081,7 @@ function onEngineSave(C, st) {
      const M = PS.get("mix", null), x = M && (PS.get("mx", {}))[M.k];
      if (!x || x.del || !(r.re || x.r > r.mlid)) mxKeep(M, { ok, bad, done, n: r.ids.length, fin: !!r.finished, r: r.mlid });
    }
@@ -1616,7 +1702,7 @@ index bfaa0eb..70a1b4a 100644
  }
  /* 1.7: soru bankası, karma ve deste testlerinin sonuçları sen "Kaldır" diyene kadar saklanır (profilde mx) */
  const MX_MAX = 40;
-@@ -2583,10 +3120,10 @@ function mxMigrate() {
+@@ -2583,10 +3121,10 @@ function mxMigrate() {
  function mxListHTML(L, title) {
    if (!L.length) return "";
    return '<div class="mxl"><div class="flabel">' + esc(title || "Son çözdüklerin") + '<span class="muted small"> · sen kaldırana kadar durur</span></div>'
@@ -1629,7 +1715,7 @@ index bfaa0eb..70a1b4a 100644
  }
  function mxBind(root, redraw, closeFn) {
    $$("[data-mxo]", root).forEach(b => b.onclick = () => { const x = (PS.get("mx", {}))[b.dataset.mxo]; if (!x || !x.M) return; mixReplace(x.M); if (closeFn) closeFn(); navTo("#/t/mix?r=" + Date.now()); });   // ayrı adres: yığındaki eski deneme kaydına geri sarmasın
-@@ -2623,7 +3160,7 @@ async function viewTest(id) {
+@@ -2623,7 +3161,7 @@ async function viewTest(id) {
    }
    setNav("lib", true);
    main().innerHTML = '<div class="fill">' + bar({
@@ -1638,7 +1724,7 @@ index bfaa0eb..70a1b4a 100644
      actions: '<button class="ibtn" id="fsb" title="Tam ekran">' + icon("full") + "</button>" + (id === "mix" ? "" : '<button class="ibtn" id="tinfo" title="Testin kaynakları">' + icon("info") + "</button>"),
    }) + '<div class="tsplit"><div class="tpane"><div class="loading"><div><div class="spin"></div>Test açılıyor…</div></div></div><aside class="spane" id="spane" hidden></aside></div></div>';
    if (id === "mix") { const m = await mixBlob(PS.get("mix", null)); blob = m.blob; extra = { mix: 1, src: m.src, srcC: m.srcC }; }
-@@ -2631,6 +3168,7 @@ async function viewTest(id) {
+@@ -2631,6 +3169,7 @@ async function viewTest(id) {
      blob = await loadTest(it);
      blob = Object.assign({}, blob, { data: blob.data.map(q => { const t = tname(it.c, q.t); return t === q.t ? q : Object.assign({}, q, { t }); }) });
    }
@@ -1646,7 +1732,7 @@ index bfaa0eb..70a1b4a 100644
    const tpl = await engineTpl();
    if (parseHash().parts[1] !== id) return;
    const byQ = {}; blob.data.forEach(q => { byQ[q.id] = q; });
-@@ -2737,6 +3275,7 @@ function reportText() {
+@@ -2737,6 +3276,7 @@ function reportText() {
    const reps = openReps(), errs = LS.get("ml.errs", []);
    const L = ["MedLock hata bildirimleri · " + (P.name || "") + " · " + fdate(today(), true) + " · sürüm " + (APPV || "?"), ""];
    reps.forEach((r, i) => {
@@ -1654,7 +1740,7 @@ index bfaa0eb..70a1b4a 100644
      if (r.k === "fb") {
        L.push((i + 1) + ") Test yorumu · " + r.c + " · " + r.t + " [" + r.tid + "]" + (r.sc ? " · sonuç " + r.sc : ""));
        if (r.z) L.push("   Zorluk: " + r.z); if (r.s && r.s.length) L.push("   Sorular: " + r.s.join(", ")); if (r.n) L.push("   Not: " + r.n); L.push(""); return;
-@@ -2744,6 +3283,7 @@ function reportText() {
+@@ -2744,6 +3284,7 @@ function reportText() {
      L.push((i + 1) + ") " + r.c + " · " + r.t + " [" + r.tid + " / " + r.qid + (r.no > 0 ? ", " + r.no + ". soru" : "") + "]");
      L.push("   Neden: " + reasonLabel(r.r)); if (r.n) L.push("   Not: " + r.n); if (r.q) L.push("   Soru: " + r.q); L.push("");
    });
@@ -1662,7 +1748,7 @@ index bfaa0eb..70a1b4a 100644
    if (errs.length) { L.push("Uygulama hataları:"); errs.forEach(e => L.push("- " + new Date(e.at).toLocaleString("tr") + " · " + e.h + " · " + e.m + (e.n > 1 ? " (" + e.n + " kez)" : "") + " · " + (e.v || "?"))); L.push(""); }
    L.push("Cihaz: " + navigator.userAgent.replace(/\s+/g, " ").slice(0, 160));
    return L.join("\n");
-@@ -3009,11 +3549,10 @@ function viewReview() {
+@@ -3009,11 +3550,10 @@ function viewReview() {
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));
    const s = srsLoad(), t = today(), keys = Object.keys(s), X = upcomingExams(EXW), X7 = upcomingExams(7);
    const back = k => finalBack(s[k]) || !!examBackKey(k, s[k], X);
@@ -1676,7 +1762,7 @@ index bfaa0eb..70a1b4a 100644
    const learned = keys.filter(k => s[k].m).length;
    const exDue = X7.map(x => ({ x, n: due.filter(k => x.has(srsKeyItem(k))).length })).filter(o => o.n);
    const byC = new Map();
-@@ -3022,16 +3561,17 @@ function viewReview() {
+@@ -3022,16 +3562,17 @@ function viewReview() {
      + (fb ? '<div class="card fnote"><b>Final dönemi</b> · Daha önce öğrendiğin ' + fb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (xb ? '<div class="card fnote"><b>Sınav öncesi son tur</b> · ' + X.map(x => esc(x.label) + " (" + fdate(x.d) + ")").join(", ") + ": öğrendiğin " + xb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (exDue.length ? '<div class="card fnote">' + exDue.map(o => "<b>" + esc(o.x.label) + "</b> · " + fdate(o.x.d) + " · " + o.n + " sorusu önce gelir").join("<br>") + "</div>" : "")
@@ -1700,7 +1786,7 @@ index bfaa0eb..70a1b4a 100644
      + "Yaklaşan sınavın soruları önce gelir; sınavdan önceki " + EXW + " gün o sınavın öğrendiğin soruları bir kez daha sorulur. Şıkların yeri her seferinde karışır (“hepsi”, “I ve II” gibi şıklı sorular hariç). Kart tekrarı ayrı tutulur; aşağıdaki Kartlar bölümünden ya da Kartlar sayfasından çalışılır."
      + (finalInfo() ? " Final döneminde (" + fdate(finalInfo().start) + " – " + fdate(finalInfo().end, true) + ") öğrenilmiş sorular bir kez daha gelir." : "") + "</p>"
      + (active.length ? "" : '<div class="card empty" style="margin-top:14px">Listen boş. Bir test çöz; yanlışların burada birikir.</div>')
-@@ -3084,7 +3624,7 @@ function slideBtn(blob, qid) {
+@@ -3084,7 +3625,7 @@ function slideBtn(blob, qid) {
    GNQ.set(qid, { r, q });
    const cb = cx ? '<button class="goslide" data-gc="' + esc(qid) + '">' + icon("star") + "<span>Çıkmışın aslı<small>" + esc(cx.d.t) + " · sayfa " + cx.m[2] + "</small></span>→</button>" : "";
    if (!d) return cb;
@@ -1709,7 +1795,7 @@ index bfaa0eb..70a1b4a 100644
      + (notFor(d.id) ? '<button class="goslide gsn" data-gn="' + esc(qid) + '"><span>Notta oku<small>konu anlatımı</small></span></button>' : "") + "</div>" + cb;
  }
  const GNQ = new Map();
-@@ -3093,7 +3633,7 @@ document.addEventListener("click", e => {
+@@ -3093,7 +3634,7 @@ document.addEventListener("click", e => {
    if (n) { const g = GNQ.get(n.dataset.gn); if (g && g.r) openNot(g.r[0], g.r[1], g.q); return; }
    if (c) { const g = GNQ.get(c.dataset.gc), x = g && cxRef(g.q); if (x) openSlide(x.d.id, [+x.m[2]], false, 0, c.dataset.gc); return; }
    const b = e.target.closest("[data-gs]");
@@ -1718,7 +1804,7 @@ index bfaa0eb..70a1b4a 100644
  });
  // Şıkları birbirine dayanan sorular karıştırılmaz ("hepsi", "I ve II", "A ve B"...)
  const NOSHUF = /(hepsi|hiçbiri|hicbiri|tümü|tumu|yukarıdaki|yukaridaki|^\s*[IVX]+(\s*(,|ve|-|–)\s*[IVX]+)+\s*$|\b[A-E] ve [A-E]\b)/i;
-@@ -3152,11 +3692,14 @@ async function viewSession(q) {
+@@ -3152,11 +3693,14 @@ async function viewSession(q) {
    setNav("tekrar", true);
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));   // 2.2: tekrar oturumundaki süre de sayılır (eskiden yalnız liste sayfası sayılıyordu)
    const s = srsLoad(), t = today(), all = q.get("all") === "1", cf = q.get("c"), X = upcomingExams(EXW), X7 = upcomingExams(7);
@@ -1735,7 +1821,7 @@ index bfaa0eb..70a1b4a 100644
      + '<div class="doc" style="padding:16px 12px 60px"><div class="page narrow rvpage" id="rv" style="padding:0"><div class="loading"><div class="spin"></div></div></div></div></div>';
    fsBind();
    // 2.3: yazı boyutu (A−/A+), testle ortak (cihazda ml.fz)
-@@ -3167,6 +3710,7 @@ async function viewSession(q) {
+@@ -3167,6 +3711,7 @@ async function viewSession(q) {
    await Promise.all(items.map(loadTest));
    if (items.some(i => i.k === "lex")) S.lex = await loadLex();
    if (items.some(i => i.k === "lat")) S.lat = await loadLat();
@@ -1743,7 +1829,7 @@ index bfaa0eb..70a1b4a 100644
    const queue = keys.map(k => ({ k, again: false }));
    let pos = 0, nOk = 0, nBad = 0;
    const draw = () => {
-@@ -3174,10 +3718,12 @@ async function viewSession(q) {
+@@ -3174,10 +3719,12 @@ async function viewSession(q) {
      if (!box) return;
      if (pos >= queue.length) {
        const st2 = srsLoad(), tm1 = addDays(today(), 1), nTom = Object.keys(st2).filter(k => !st2[k].m && st2[k].due === tm1 && srsKeyItem(k)).length;
@@ -1759,7 +1845,7 @@ index bfaa0eb..70a1b4a 100644
      }
      const cur = queue[pos], [tid, qid] = cur.k.split("|"), it = srsKeyItem(cur.k), blob = tid === "lex" ? S.lex : tid === "lat" ? S.lat : S.tests[tid];
      const head = '<div class="qprog"><span>' + (pos + 1) + " / " + queue.length + '</span><div class="prog"><i style="width:' + Math.round(100 * pos / queue.length) + '%;background:var(--flame)"></i></div></div>';
-@@ -3196,13 +3742,13 @@ async function viewSession(q) {
+@@ -3196,13 +3743,13 @@ async function viewSession(q) {
        dc(); return;
      }
      const qq = blob.data.find(x => x.id === qid);
@@ -1775,7 +1861,7 @@ index bfaa0eb..70a1b4a 100644
      scrRv($("#rvscr", box), cur.k, qq);
      const paint = () => $$(".rvrow", box).forEach(li => { const i = +li.querySelector(".opt").dataset.i, m = om[i];
        li.querySelector(".opt").classList.toggle("elim", m === "x"); li.querySelector(".opt").classList.toggle("ounsure", m === "u");
-@@ -3216,10 +3762,20 @@ async function viewSession(q) {
+@@ -3216,10 +3763,20 @@ async function viewSession(q) {
        $$(".rvt", box).forEach(x => x.remove()); $$(".rvrow", box).forEach(x => x.classList.remove("hast"));
        const pre = $(".rvpre", box); if (pre) pre.innerHTML = '<button class="btn primary" id="nx">Sonraki</button>';
        $$(".opt", box).forEach((x, j) => { x.disabled = true; if (j === ca) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); else x.classList.add("dim"); });
@@ -1798,7 +1884,7 @@ index bfaa0eb..70a1b4a 100644
        const g = $("#gss"); if (g) { if (unsure) { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; } else g.onclick = () => { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; }; }
        $("#nx").onclick = () => { pos++; draw(); $("#rv").parentNode.scrollTop = 0; };
      };
-@@ -3228,28 +3784,29 @@ async function viewSession(q) {
+@@ -3228,28 +3785,29 @@ async function viewSession(q) {
      const cur = queue[pos], st = srsLoad(), e = Object.assign({ b: 0, w: 0 }, st[cur.k]);
      cur.prev = st[cur.k] ? JSON.parse(JSON.stringify(st[cur.k])) : null;
      if (meta && !cur.again) {                     // aynı oturumda yeniden sorulan (cevabı az önce görülmüş) soru sayılmaz
@@ -1832,7 +1918,7 @@ index bfaa0eb..70a1b4a 100644
    draw();
  }
  
-@@ -3280,9 +3837,9 @@ function topicTotals(gs) {
+@@ -3280,9 +3838,9 @@ function topicTotals(gs) {
    return T;
  }
  function mastery(gs) {
@@ -1844,7 +1930,7 @@ index bfaa0eb..70a1b4a 100644
      if (gs) { const it = S.byId[k.split("|")[0]]; if (!it || !gs.has(it.g)) return; }
      if (!M.has(h.c)) M.set(h.c, new Map());
      const m = M.get(h.c), t = tname(h.c, h.t), o = m.get(t) || { seen: 0, ok: 0, n: 0, k: 0 };
-@@ -3360,6 +3917,44 @@ function scoreBoxes() {
+@@ -3360,6 +3918,44 @@ function scoreBoxes() {
    if (!K.length && !kutu.length) return "";
    return '<h2 class="sec">Sınav puanların</h2><div class="scgrid">' + (K.length ? '<div class="card scbox"><div class="sch"><b>Kurul sınavları</b></div>' + K.map(x => row(x, x.label, x.g ? den(h => h.g === x.g) : "")).join("") + "</div>" : "") + kutu.join("") + "</div>";
  }
@@ -1889,7 +1975,7 @@ index bfaa0eb..70a1b4a 100644
  function viewProgress() {
    setNav("ilerleme");
    const days = PS.get("days", {}), t = today(), tm = PS.get("tm", {});
-@@ -3379,7 +3974,8 @@ function viewProgress() {
+@@ -3379,7 +3975,8 @@ function viewProgress() {
        const pc = r.o && r.o.seen ? Math.round(100 * r.o.ok / r.o.seen) : null, weak = r.o && r.o.seen >= 3 && pc < 60;
        return '<div class="mrow' + (weak ? " weak" : "") + (r.sub ? " sub" : "") + '"><span class="tn">' + esc(r.tp) + (weak ? ' <span class="wtag">zayıf</span>' : "") + '</span><span class="mb"><i style="width:' + (pc || 0) + '%"></i></span><span class="pc">' + (pc == null ? "–" : "%" + pc) + '</span><span class="cv">' + (r.o ? r.o.seen : 0) + "/" + r.n + "</span></div>";
      };
@@ -1899,7 +1985,7 @@ index bfaa0eb..70a1b4a 100644
        + topicGroups(c, mm.size ? shown : rows, r => r.tp).map(g => {
          if (g.items.length < 2) return g.items.map(mrow).join("");
          const sn = g.items.reduce((a, r) => a + (r.o ? r.o.seen : 0), 0), ok = g.items.reduce((a, r) => a + (r.o ? r.o.ok : 0), 0);
-@@ -3388,20 +3984,27 @@ function viewProgress() {
+@@ -3388,20 +3985,27 @@ function viewProgress() {
    }).join("");
    const H = PS.get("hist", []).slice().reverse().filter(h => !gs || gs.has(h.g));
    const W = weakTopics(gs);
@@ -1936,6 +2022,35 @@ index bfaa0eb..70a1b4a 100644
    $$("[data-pk]").forEach(b => b.onclick = () => { S.pk = b.dataset.pk; const y = main().scrollTop; viewProgress(); main().scrollTop = y; });
    $$("[data-sx]").forEach(b => b.onclick = () => scoreSheet(pastExams().find(x => x.key === b.dataset.sx), () => viewProgress()));
  }
+@@ -3565,9 +4169,7 @@ async function viewMix(q) {
+     const presets = (pn ? '<button class="card tile preset" id="prova"><span class="big">' + icon("test") + '</span><span class="txt"><b>Kurul ' + k.no + ' provası</b><span class="muted small">'
+       + (pn >= 100 ? "Gerçek biçimde 100 soru, 100 dakika" : "Sınav gibi soru başına 1 dakika; şimdilik " + pn + " soru (gerçeği 100)") + "; dersler " + (k.dag ? "gerçek sınavdaki soru sayılarına göre" : "ders saatine göre") + "</span></span>" + icon("chev", "chev") + "</button>" : "")
+       + (fin || (F && F.on) ? '<button class="card tile preset" id="finp"><span class="big">' + icon("mix") + '</span><span class="txt"><b>Final denemesi</b><span class="muted small">Bütün kurullardan 100 soru, 100 dakika</span></span>' + icon("chev", "chev") + "</button>" : "");
+-    main().innerHTML = bar({ title: fin ? "Final denemesi" : "Karma deneme", crumb: "Testlerdeki sorulardan yeni bir deneme" }) + '<div class="page narrow mixp">'
+-      + (presets ? '<div class="presets">' + presets + "</div>" : "")
+-      + mxListHTML(mxLive(), "Son denemelerin")
++    main().innerHTML = bar({ title: fin ? "Final denemesi" : "Karma deneme", crumb: "Testlerdeki sorulardan yeni bir deneme" }) + '<div class="page mixp"><div class="sol">'
+       + '<div class="flabel">Kurul</div>' + kchips(st.k, "data-k")
+       + '<div class="flabel" style="margin-top:14px">Dersler</div><div class="chips" style="flex-wrap:wrap">' + courses().map(c => '<button class="chip' + (st.c.has(c) ? " on" : "") + '" data-c="' + esc(c) + '"><i class="cdot" style="background:' + ccol(c) + '"></i>' + esc(c) + "</button>").join("") + "</div>"
+       + '<div class="flabel" style="margin-top:14px">Konular</div>'
+@@ -3581,13 +4183,14 @@ async function viewMix(q) {
+             GK.set(gk, keys);
+             return '<div class="tg"><label class="tl tgh"><input type="checkbox" data-tg="' + esc(gk) + '"' + (on === keys.length ? " checked" : "") + (on && on < keys.length ? ' data-ind="1"' : "") + '><span class="tn"><b>' + esc(g.t) + '</b></span><span class="muted small">' + keys.length + " konu · " + g.items.reduce((a, x) => a + x[1], 0) + " soru</span></label>" + rows + "</div>";
+           }).join("") + "</details>"; }).join("")
+-      + '<div class="flabel" style="margin-top:14px">Hangi sorular</div><div class="chips" style="flex-wrap:wrap">'
++      + '</div><div class="sag">' + (presets ? '<div class="presets">' + presets + "</div>" : "")
++      + '<div class="kur"><div class="flabel">Hangi sorular</div><div class="chips" style="flex-wrap:wrap">'
+       + [["all", "Hepsi"], ["new", "Hiç çözmediklerim"], ["wrong", "Yanlış yaptıklarım"]].map(([v, l]) => '<button class="chip' + (st.f === v ? " on" : "") + '" data-f="' + v + '">' + l + "</button>").join("") + "</div>"
+       + '<div class="flabel" style="margin-top:14px">Soru sayısı</div><div class="chips">' + [10, 20, 40, 80, 0].map(n => '<button class="chip' + (st.n === n ? " on" : "") + '" data-n="' + n + '">' + (n || "Hepsi") + "</button>").join("") + "</div>"
+       + '<div class="flabel" style="margin-top:14px">Nasıl çözeceksin</div><div class="chips">' + [["study", "Çalışma"], ["exam", "Sınav"], ["timed", "Zamana karşı"]].map(([v, l]) => '<button class="chip' + (st.mode === v ? " on" : "") + '" data-m="' + v + '">' + l + "</button>").join("") + "</div>"
+       + (st.mode === "timed" ? '<div class="minrow2"><input id="mmin" type="number" min="1" max="600" inputmode="numeric" value="' + (st.min || take || 20) + '"><span>dakika · sınavdaki gibi soru başına 1 dakika</span></div>' : "")
+-      + '<p class="note">' + (st.mode === "study" ? "Çalışma: her cevaptan sonra doğru şık ve açıklama görünür." : st.mode === "exam" ? "Sınav: cevaplar en sonda değerlendirilir; işaretini değiştirebilirsin." : "Zamana karşı: süre bitince deneme kendiliğinden biter.") + " Kaynak, “Slayta git” ve tekrar listesi aynen çalışır.</p>"
+-      + '<div class="gobar"><span class="muted small">' + (loaded ? "Seçimde " + avail + " soru" : "Sorular hazırlanıyor…") + '</span><button class="btn primary go" id="mk"' + (take ? "" : " disabled") + ">" + icon("mix") + "Başla · " + take + " soru</button></div></div>";
++      + '<p class="note">' + (st.mode === "study" ? "Çalışma: her cevaptan sonra doğru şık ve açıklama görünür." : st.mode === "exam" ? "Sınav: cevaplar en sonda değerlendirilir; işaretini değiştirebilirsin." : "Zamana karşı: süre bitince deneme kendiliğinden biter.") + " Kaynak, “Slayta git” ve tekrar listesi aynen çalışır.</p></div>"
++      + '<div class="gobar"><span class="muted small">' + (loaded ? "Seçimde " + avail + " soru" : "Sorular hazırlanıyor…") + '</span><button class="btn primary go" id="mk"' + (take ? "" : " disabled") + ">" + icon("mix") + "Başla · " + take + " soru</button></div>" + mxListHTML(mxLive(), "Son denemelerin") + "</div></div>";
+     main().scrollTop = sc;
+     $$("[data-k]").forEach(b => b.onclick = () => { st.k = b.dataset.k; resetSel(); draw(); });
+     $$("[data-c]").forEach(b => b.onclick = () => { const c = b.dataset.c; if (st.c.has(c)) st.c.delete(c); else { st.c.add(c); (TT.get(c) || new Map()).forEach((n, t) => st.t.add(c + "|" + t)); } draw(); });
 @@ -3706,7 +4309,8 @@ function latDecodeHTML(D, input, opts) {
    const norm = dec.toks.map(t => t.w).join(" "), ei = D.exBy[norm];
    const read = ei != null ? D.ex[ei][1] : latReading(D, dec);
@@ -3023,12 +3138,25 @@ index bfaa0eb..70a1b4a 100644
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -4030,14 +5690,15 @@ function searchHits(I, qv, keep) {
+@@ -4020,6 +5680,12 @@ function stemQ(Q) {
+   const T = Q.terms.map(t => t.length > 5 ? t.slice(0, 5) : t);
+   return T.some((x, i) => x !== Q.terms[i]) ? Object.assign({}, Q, { terms: T, adj: null }) : null;
+ }
++// 3.0: adı eşleşen belge önce (slayt, özet, not), sonra içinde geçenler; "Tüm Dersler" derlemeleri arkada, taranmış çıkmış (OCR'ı bozuk) en sonda
++function belgeSira(L, Q) {
++  const tur = { slayt: 0, ozet: 1, not: 2 }, T = Q.terms;
++  L.forEach(d => { const it = S.byId[d.id], f = fold(it.t); d.r = it.k === "cikmis" ? 2 : T.length && !Q.P.length && T.every(t => f.includes(t)) || Q.P.length && scoreQ(Q, f) > 0 ? 0 : 1; d.w = d.sc * (it.k === "slayt" ? 1.5 : it.dz && it.c === "Tüm Dersler" ? .4 : 1); d.o2 = d.r ? 0 : tur[it.k] || 0; });
++  return L.sort((a, b) => a.r - b.r || a.o2 - b.o2 || (a.r ? 0 : b.pages.length - a.pages.length) || b.w - a.w);
++}
+ function searchHits(I, qv, keep) {
+   const Q = parseQuery(qv);
+   if (!Q.ok) return { Q, docs: [], qs: [], np: 0 };
+@@ -4030,20 +5696,21 @@ function searchHits(I, qv, keep) {
    ph.sort((a, b) => b[0] - a[0]); qh.sort((a, b) => b[0] - a[0]);
    const D = new Map();                              // sayfalar belgeye göre toplanır: bir deste bir satır
    ph.forEach(([sc, o, st]) => { if (!D.has(o.id)) D.set(o.id, { id: o.id, sc, pages: [], o, st }); D.get(o.id).pages.push(o.p); });
 -  return { Q, Q2, docs: Array.from(D.values()).sort((a, b) => b.sc - a.sc), qs: qh, np: ph.length };
-+  return { Q, Q2, qv, docs: Array.from(D.values()).sort((a, b) => b.sc - a.sc), qs: qh, np: ph.length };
++  return { Q, Q2, qv, docs: belgeSira(Array.from(D.values()), Q), qs: qh, np: ph.length };
  }
  function docHitsHTML(H, max) {
 +  const f = "&f=" + encodeURIComponent(String(H.qv || "").replace(/["“”]/g, "").slice(0, 60));
@@ -3043,7 +3171,72 @@ index bfaa0eb..70a1b4a 100644
        + "</div>";
    }).join("") + "</div>";
  }
-@@ -4458,11 +6119,11 @@ async function viewSettings() {
+ function viewSearch(q0) {
+   setNav("ara");
+-  main().innerHTML = bar({ title: "Ara", crumb: "Slaytlar, notlar, sorular ve kartlar" }) + '<div class="page narrow">'
++  main().innerHTML = bar({ title: "Ara", crumb: "Slaytlar, notlar, sorular ve kartlar" }) + '<div class="page arap">'
+     + '<div class="sbox">' + icon("search") + '<input id="sq" type="search" placeholder="Örn. Henderson, peptid bağı, &quot;sodyum pompası&quot;" autocomplete="off" value="' + esc(q0) + '"></div><div id="sr"></div></div>';
+   const inp = $("#sq"), out = $("#sr");
+   let tm = 0;
+@@ -4054,14 +5721,52 @@ function viewSearch(q0) {
+     if (!S.index) out.innerHTML = '<div class="loading"><div><div class="spin"></div>Arama dizini hazırlanıyor…</div></div>';
+     const I = await loadIndex();
+     if (inp.value.trim() !== qv) return;
+-    const H = searchHits(I, qv);
+-    const qr = H.qs.slice(0, 40).map(([, o, st]) => { const it = S.byId[o.id]; return '<div class="hit" data-qi="' + esc(o.id) + '" data-qq="' + esc(o.qid) + '"><div class="h"><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(ct(it.c, it.t)) + '</div><div class="s">' + snippet(o, st ? H.Q2 : H.Q) + "</div></div>"; }).join("");
+-    out.innerHTML = (H.docs.length ? '<h2 class="sec">Slayt ve notlar · ' + H.docs.length + " belge, " + H.np + " sayfa</h2>" + docHitsHTML(H, 30) : "")
+-      + (qr ? '<h2 class="sec">Sorular ve kartlar · ' + H.qs.length + '</h2><div class="card list">' + qr + "</div>" : "")
+-      + (!H.docs.length && !qr ? '<div class="card empty">“' + esc(qv.replace(/"/g, "")) + "” için sonuç yok." + (H.Q.P.length ? " Tırnağı kaldırırsan kelimeler ayrı ayrı da aranır." : "") + "</div>" : "");
++    HA = searchHits(I, qv); sec = 0; ciz();
++  };
++  // Süzgeç: tür seçilince yalnız o türün sonuçları. Geniş ekranda solda liste, sağda seçilen belgenin geçtiği sayfa.
++  const TUR = [["", "Hepsi"], ["slayt", "Slaytlar"], ["not", "Notlar"], ["soru", "Sorular"], ["kart", "Kartlar"], ["cikmis", "Çıkmış PDF"]];
++  const turu = it => it.k === "slayt" ? "slayt" : it.k === "cikmis" ? "cikmis" : "not", genis = matchMedia("(min-width:1100px)");
++  let HA = null, sec = 0, tur = "", DL = [], sy = 0;
++  const ciz = () => {
++    const H = HA; if (!H || !out.isConnected) return;
++    const n = { "": 1, slayt: 0, not: 0, soru: 0, kart: 0, cikmis: 0 };
++    H.docs.forEach(d => n[turu(S.byId[d.id])]++); H.qs.forEach(q => n[S.byId[q[1].id].k === "kart" ? "kart" : "soru"]++);
++    if (!n[tur]) tur = "";
++    const Q = H.qs.filter(q => !tur || (S.byId[q[1].id].k === "kart" ? "kart" : "soru") === tur);
++    const DT = H.docs.filter(d => !tur || turu(S.byId[d.id]) === tur); DL = DT.slice(0, 40);
++    const np = DT.reduce((a, d) => a + d.pages.length, 0), W = genis.matches && DL.length;
++    const qr = Q.slice(0, 40).map(([, o, st]) => { const it = S.byId[o.id]; return '<div class="hit" data-qi="' + esc(o.id) + '" data-qq="' + esc(o.qid) + '"><div class="h"><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(ct(it.c, it.t)) + '</div><div class="s">' + snippet(o, st ? H.Q2 : H.Q) + "</div></div>"; }).join("");
++    const docs = !DL.length ? "" : '<h2 class="sec">' + ({ slayt: "Slaytlar", not: "Notlar", cikmis: "Çıkmış PDF’leri" }[tur] || "Slayt ve notlar") + " · " + DT.length + " belge, " + np + " sayfa" + (DT.length > 40 ? " (ilk 40)" : "") + "</h2>" + (W
++      ? '<div class="card list arl">' + DL.map((d, i) => { const it = S.byId[d.id]; return '<button type="button" class="hit arr" data-ai="' + i + '"><b>' + esc(it.t) + '</b><small><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(it.c) + " · " + d.pages.length + (it.k === "slayt" ? " slaytta" : " sayfada") + " geçiyor</small></button>"; }).join("") + "</div>"
++      : docHitsHTML(Object.assign({}, H, { docs: DL }), 40));
++    const qs = qr ? '<h2 class="sec">' + (tur === "kart" ? "Kartlar" : tur === "soru" ? "Sorular" : "Sorular ve kartlar") + " · " + Q.length + '</h2><div class="card list">' + qr + "</div>" : "";
++    out.innerHTML = (DL.length || qr ? '<div class="chips arf">' + TUR.filter(t => n[t[0]]).map(([v, l]) => '<button type="button" class="chip' + (v === tur ? " on" : "") + '" data-tur="' + v + '">' + l + "</button>").join("") + "</div>" : "")
++      + (W ? '<div class="arg"><div>' + docs + qs + '</div><div class="arp" id="arp"></div></div>' : docs + qs)
++      + (!DL.length && !qr ? '<div class="card empty">“' + esc(H.qv.replace(/"/g, "")) + "” için sonuç yok." + (H.Q.P.length ? " Tırnağı kaldırırsan kelimeler ayrı ayrı da aranır." : "") + "</div>" : "");
++    if (W) onizle(Math.min(sec, DL.length - 1));
++  };
++  // sağdaki önizleme: belgenin geçtiği sayfalar arasında ‹ ›; "Aç" o sayfada açar
++  const onizle = async (i, p) => {
++    const d = DL[i], box = $("#arp"); if (!d || !box) return;
++    sec = i; $$(".arr", out).forEach((b, j) => b.classList.toggle("on", j === i));
++    const it = S.byId[d.id], L = d.pages.slice().sort((a, b) => a - b), pg = p || d.o.p, x = L.indexOf(pg), H = HA, ad = it.k === "slayt" ? "slayt" : "sayfa";
++    const f = "&f=" + encodeURIComponent(String(H.qv || "").replace(/["“”]/g, "").slice(0, 60)), o = S.index.pages.find(y => y.id === d.id && y.p === pg) || d.o;
++    box.innerHTML = '<a class="arim" href="#/d/' + d.id + "/" + pg + "?h=" + pg + f + '" style="aspect-ratio:' + (it.ar || (it.k === "slayt" ? 1.6 : .71)) + '"></a><p class="ars">' + snippet(o, d.st ? H.Q2 : H.Q) + '</p><div class="arb"><button type="button" class="btn sm" data-ap="' + (L[x - 1] || "") + '"' + (x > 0 ? "" : " disabled") + '>‹ Önceki</button><button type="button" class="btn sm" data-ap="' + (L[x + 1] || "") + '"' + (x < L.length - 1 ? "" : " disabled") + '>Sonraki ›</button><span class="muted small">' + ad + " " + pg + (L.length > 1 ? " · " + (x + 1) + " / " + L.length : "") + '</span><a class="btn sm primary" href="#/d/' + d.id + "/" + pg + "?h=" + pg + f + '">' + (it.k === "slayt" ? "Slaytı aç" : "Sayfayı aç") + "</a></div>";
++    const s0 = ++sy;
++    try {
++      let u = await pageURL(it, pg); const a = (PS.get("rot", {})[it.x + "/" + pg] || {}).a || 0;
++      if (a) u = await rotURL(u, a, it.x + "/" + pg + "@" + a);
++      const im = new Image(); im.alt = it.t + ", " + ad + " " + pg; im.src = u; await im.decode();
++      if (s0 === sy && box.isConnected) { const k = $(".arim", box); k.style.aspectRatio = ""; k.replaceChildren(im); }
++    } catch (e) { if (s0 === sy && box.isConnected) $(".arim", box).innerHTML = '<span class="muted small">Sayfa görseli yüklenemedi; yazısı altta.</span>'; }
+   };
++  genis.onchange = () => { if (out.isConnected) ciz(); else genis.onchange = null; };
+   inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(run, 220); });
+   out.addEventListener("click", async e => {
++    const tb = e.target.closest("[data-tur]"), ab = e.target.closest("[data-ai]"), pb2 = e.target.closest("[data-ap]");
++    if (tb) { tur = tb.dataset.tur; sec = 0; ciz(); return; }
++    if (ab) { onizle(+ab.dataset.ai); return; }
++    if (pb2) { if (pb2.dataset.ap) onizle(sec, +pb2.dataset.ap); return; }
+     const h = e.target.closest("[data-qi]");
+     if (!h) return;
+     const it = S.byId[h.dataset.qi], blob = await loadTest(it);
+@@ -4458,11 +6163,11 @@ async function viewSettings() {
        : '<form class="row" id="ghf"><div class="txt"><b>Bu cihazdan dosya ekle</b><span>GitHub’da yalnız MedLock deposu için “Contents: Read and write” izinli bir anahtar (fine-grained token) oluşturup bir kez gir. Anahtar yalnız bu cihazda durur.</span>'
          + '<input id="ghin" type="password" autocomplete="off" placeholder="github_pat_…" class="stin"></div><button class="btn primary">Kaydet</button></form>')
      + "</div>"
@@ -3057,7 +3250,7 @@ index bfaa0eb..70a1b4a 100644
    const ib = $("#inst"); if (ib) ib.onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewSettings(); };
    bindOff();
    $("#psw").onclick = () => { saveProfile(); LS.del("ml.prof"); location.hash = ""; location.reload(); };
-@@ -4512,21 +6173,21 @@ async function viewSettings() {
+@@ -4512,21 +6217,21 @@ async function viewSettings() {
        const j = JSON.parse(await e.target.files[0].text());
        if (j.medlock !== 2 || !j.profile) throw 0;
        P = mergeP(P, Object.assign({}, j.profile, { id: P.id, name: P.name }));
@@ -3082,7 +3275,7 @@ index bfaa0eb..70a1b4a 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4561,7 +6222,7 @@ function offUrls(g) {
+@@ -4561,7 +6266,7 @@ function offUrls(g) {
    const urls = [];
    S.cat.items.filter(i => i.g === g && i.k !== "video").forEach(it => {
      if (it.k === "test" || it.k === "kart") urls.push("d/" + it.x + "?v=" + it.v);
@@ -3091,7 +3284,7 @@ index bfaa0eb..70a1b4a 100644
    });
    urls.push("d/s?v=" + S.cat.v);                         // arama ve Anatomi Latincesi de çevrimdışı çalışsın
    ["lat", "lex"].forEach(k => { if (S.cat[k]) urls.push("d/" + S.cat[k].x + "?v=" + S.cat[k].v); });
-@@ -4656,13 +6317,16 @@ async function pruneCache() {
+@@ -4656,13 +6361,16 @@ async function pruneCache() {
    try {
      const c = await caches.open("ml-data-1"), keys = await c.keys();
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
@@ -3110,7 +3303,7 @@ index bfaa0eb..70a1b4a 100644
      }
      return n;
    } catch (e) { return 0; }
-@@ -4682,7 +6346,7 @@ async function checkUpdate2(manual) {
+@@ -4682,7 +6390,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
@@ -3119,7 +3312,7 @@ index bfaa0eb..70a1b4a 100644
        LS.set("ml.v", j);
        const added = cat.items.filter(i => !old.has(i.id));
        toast(added.length ? "Yeni: " + added.slice(0, 2).map(i => i.t).join(", ") + (added.length > 2 ? " ve " + (added.length - 2) + " öğe daha" : "") : "İçerik güncellendi", null, null, 5000);
-@@ -4722,7 +6386,7 @@ async function start() {
+@@ -4722,7 +6430,7 @@ async function start() {
    // ağ işleri ekranı bekletmez: senkron ve sürüm denetimi arka planda (senkron değişiklik getirirse ekran yenilenir)
    if (syncOn()) syncNow();
    setTimeout(() => checkUpdate(false), 300);
@@ -4749,6 +4942,36 @@ index 551b81a..f241dd0 100755
 -exit $(( R1 || R2 ))
 +NODE_PATH="$(npm root -g 2>/dev/null)" node tools/yeni3.js "http://127.0.0.1:$PORT/" "${1:-}"; R3=$?      # 3.0: canlı slayt, Çalış, yardımcıyla konuşma
 +exit $(( R1 || R2 || R3 ))
+diff --git a/tools/e2e.js b/tools/e2e.js
+index 886e946..0e415f0 100644
+--- a/tools/e2e.js
++++ b/tools/e2e.js
+@@ -144,20 +144,20 @@ async function openTest(pg, href) {
+       } else notes.push(name + ": test bulunamadı");
+       // çıkmışlar
+       await pg.goto(BASE + "#/cikmis"); await pg.waitForSelector(".cxc", { timeout: 10000 });
+-      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".cxa").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // "Tüm Dersler" kutusunda PDF olmayabilir
+-      ok(cx.length && cx.every(n => n >= 2), name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
++      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".bt .btn").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // karışık satırında PDF, Tıp Tarihi'nde test olmayabilir
++      ok(cx.length && cx.filter(n => n >= 2).length >= cx.length - 1, name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
+       await shot("8-cikmislar");
+       // karma deneme: altta Başla çubuğu
+       await pg.goto(BASE + "#/karma"); await pg.waitForSelector(".gobar .go:not([disabled])", { timeout: 20000 });
+-      const mk = await pg.$eval(".gobar", g => { const r = g.getBoundingClientRect(); return { b: r.bottom, vh: document.querySelector("#main").getBoundingClientRect().bottom, t: g.textContent }; });
+-      ok(Math.abs(mk.vh - mk.b) < 4 && /Başla · \d+ soru/.test(mk.t), name + ": karma denemede Başla çubuğu altta değil: " + JSON.stringify(mk));
++      const mk = await pg.$eval(".gobar", g => { const r = g.getBoundingClientRect(); return { w: innerWidth, b: r.bottom, vh: document.querySelector("#main").getBoundingClientRect().bottom, t: g.textContent }; });
++      ok((mk.w >= 1100 ? mk.b < mk.vh : Math.abs(mk.vh - mk.b) < 4) && /Başla · \d+ soru/.test(mk.t), name + ": karma denemede Başla çubuğu altta değil: " + JSON.stringify(mk));
+       await shot("9-karma");
+       await pg.click(".gobar .go"); await pg.waitForSelector(".tpane iframe", { timeout: 20000 });
+       await pg.goto(BASE + "#/tekrar"); await pg.waitForSelector(".stat3");
+       // arama: tırnaklı ifade yalnız yan yana geçenleri bulur
+       const count = async q => { await pg.goto(BASE + "#/ara?q=" + encodeURIComponent(q)); await pg.waitForSelector(".hit, .empty, .note", { timeout: 30000 }); await sleep(300); return pg.$$eval(".hit", x => x.length); };
+       const loose = await count("peptid bağı"), exact = await count('"peptid bağı"');
+-      const marks = await pg.$$eval(".hit mark", ms => ms.slice(0, 8).map(m => m.textContent.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")));
++      const marks = await pg.$$eval(".hit mark, .arp mark", ms => ms.slice(0, 8).map(m => m.textContent.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")));
+       ok(exact > 0 && exact <= loose, name + ": tırnaklı arama beklenen gibi değil (" + exact + " / " + loose + ")");
+       ok(marks.length && marks.every(m => /peptid[\s-]+bag/.test(m)), name + ": tırnaklı aramada vurgular ifadeyi kapsamıyor: " + marks.join(" | "));
+       notes.push(name + ": arama peptid bağı " + loose + " sonuç, tırnaklı " + exact);
 diff --git a/tools/katman.py b/tools/katman.py
 new file mode 100644
 index 0000000..b11448c
