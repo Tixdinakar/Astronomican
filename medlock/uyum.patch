@@ -421,7 +421,7 @@ index 147ebe8..96766da 100644
 +
 +@media (max-width:430px){.pnb span{display:none}.pnb{padding-left:12px;padding-right:12px}}
 diff --git a/app.js b/app.js
-index bfaa0eb..d499ca7 100644
+index bfaa0eb..ca4b846 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,20 @@
@@ -451,7 +451,7 @@ index bfaa0eb..d499ca7 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "81d7379688";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "a0555bee04";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "725c69b123";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -2983,7 +2983,7 @@ index bfaa0eb..d499ca7 100644
        if (j.medlock !== 2 || !j.profile) throw 0;
        P = mergeP(P, Object.assign({}, j.profile, { id: P.id, name: P.name }));
 -      saveProfile(); syncSoon(); toast("Yedek bu profile eklendi"); updateBadge();
-+      saveProfile(); syncSoon(); toast("Yedek bu profile eklendi"); updateBadge(); LS.del("ml.gdl." + PID); LS.del("ml.tko." + PID); hhKurtar().then(() => { tkOnar(); updateBadge(); }).catch(e => logErr(e, "geçmiş"));
++      saveProfile(); syncSoon(); ["gdl", "tko", "tky"].forEach(k => LS.del("ml." + k + "." + PID)); hhKurtar().then(() => { tkOnar(); return tkYok(); }).then(updateBadge).catch(e => logErr(e, "yedek")); toast("Yedek bu profile eklendi"); updateBadge(); LS.del("ml.gdl." + PID); LS.del("ml.tko." + PID); hhKurtar().then(() => { tkOnar(); updateBadge(); }).catch(e => logErr(e, "geçmiş"));
      } catch (err) { toast("Bu dosya bir MedLock yedeği değil."); }
    };
    let sure = false;
