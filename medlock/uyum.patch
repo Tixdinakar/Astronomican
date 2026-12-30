@@ -1,7 +1,7 @@
-# MedLock 3.0 yaması · 2026-12-26 · taban: MedLock ec59f37 Bakım notları: kalıcı cevap kaydı ve kapalı yardımcı listede, 3.0 yayını kararı bekliyor
+# MedLock 3.0 yaması · 2026-12-30 · taban: MedLock 0c3ca7c Drive denetimi: bekleyen büyük slayt kaydı, ses kaydı eşlemesi
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 9419242..c87fe2a 100644
+index 30c8db8..a7e54c9 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -21,7 +21,7 @@ index 9419242..c87fe2a 100644
  git config core.hooksPath tools/hooks                      # commit öncesi şifresiz içerik denetimi
  export MEDLOCK_PASS='...'                                  # sahibinden ya da onun izin verdiği kayıttan
  python3 tools/medlock.py cat | head                        # şifre doğru mu
-@@ -76,6 +77,7 @@ Ders adları: "Tıbbi Biyoloji ve Genetik", "Biyokimya", "Biyofizik", "Tıp Tari
+@@ -78,6 +79,7 @@ Ders adları: "Tıbbi Biyoloji ve Genetik", "Biyokimya", "Biyofizik", "Tıp Tari
  
  ## Gelen kutusu (1.9, Buğra ve arkadaşının isteği)
  Uygulamada Kütüphane ve ders sayfasında sağ üstte + (`uploadSheet`): dosya cihazda uygulama anahtarıyla şifrelenir, GitHub Git Data API ile tek commit'te `d/in/<id>` (dosya) ve `d/in/<id>.j` (JSON: name, size, g, c, k, note, by = profil adı, at) olarak depoya gider ("Gelen kutusu: yeni dosya"). Yazma anahtarı (yalnız MedLock deposu, Contents read/write, fine-grained) Ayarlar › Dosya ekleme'den girilir, yalnız o cihazda (`ml.ghw`); orada bekleyenler listelenir, gönderen kendi dosyasını geri alabilir. Anahtar repoya/kataloğa asla konmaz.
@@ -29,7 +29,7 @@ index 9419242..c87fe2a 100644
  İşleme (her Drive denetiminde önce, ya da Buğra "ekledim" deyince): `git pull`, `python3 tools/medlock.py inbox --get /tmp/inbox` (çözer, listeler) → her dosyayı Drive dosyası gibi işle: `add-doc` (tür/kurul/ders bilgisi gönderenin seçimi; yanlış görünüyorsa içeriğe göre düzelt ve bildir; hoca PDF'ten; `--by <gönderen>` kendi notlarında ve Buğra dışındaki birinin gönderdiği hoca slaytlarında), kart destesi, ses dökümü vurguları, `takvim-es` gerekirse → `python3 tools/medlock.py inbox-done <id>` → `check`, commit, push. PDF değilse (pptx/docx/görsel) PDF'e çevir; çevrilemiyorsa Buğra'ya sor. Raporda kimin ne gönderdiğini yaz.
  
  ## Drive denetimi
-@@ -184,29 +186,56 @@ Bir dersin akışı:
+@@ -214,34 +216,63 @@ Bir dersin akışı:
  6. `lede`'deki soru sayılarını düzelt, `test-load`, çıkmış değiştiyse `build_cx.py <kod> --src`, `check`, commit, push. Şifresiz scratchpad dosyalarını sil.
  7. Buğra'ya kısa sonuç: test başına önce/sonra soru sayısı, kaç çevrildi/düzeltildi, bilerek bırakılanlar. Ayrıntılı rapor belgesi istemiyor.
  
@@ -91,15 +91,29 @@ index 9419242..c87fe2a 100644
 -- [ ] Ocak sonu: düzeltmeler, bütün dersler
 -- [ ] Şubat: B (önce takip, sonra yorum) ve Claude'a rapor
 -- 1–15 Mart: K3 sınavı öncesi yeni özellik yok
- 
- ## Tekrar ve hesap geliştirmeleri (25 Ara 2026, Buğra listeye alınmasını onayladı; arayüze henüz bir şey eklenmedi)
+-
+-## Tekrar ve hesap geliştirmeleri (25 Ara 2026, Buğra listeye alınmasını onayladı; arayüze henüz bir şey eklenmedi)
++
++## Tekrar ve hesap geliştirmeleri (25 Ara 2026, Buğra listeye alınmasını onayladı; 30 Ara'da hepsi 3.0 geliştirme dalında)
  **Yayın: canlıya ayrı ara sürüm çıkmaz, 3.0 ile birlikte yayınlanır (25 Ara, Buğra); 3.0 geliştirme dalında yapılır.** **3.0'ın ne zaman ve nasıl yayınlanacağına Buğra henüz karar vermedi (25 Ara: "düşünmem lazım"); açık onayı olmadan yayınlama.** Ortak ölçü: yeni menü yok, var olan ekran iyileşir; elle veri girişi istenmez; sunucu ve yapay zekâ gerekmez. Sırayla:
 -- [ ] 1. Günlük tekrar payı: Tekrar'da (`viewReview`, `srsDue`) birikmiş liste yerine o günün 25 sorusu; öncelik yaklaşan sınavın dersi, sonra çok kez yanlış yapılanlar. Kalan sorular silinmez, "bekleyen N" küçük yazıyla görünür; isteyen "Hepsini çalış"la devam eder. Sınavdan önceki son tur (`examBackKey`) ve final dönemi bu paya takılmasın. Ölçü: bekleyen sayı azalıyor mu.
+-- [ ] 2. Sayıları değişen hesap soruları: `cz`li soruya şablon (değişkenler, aralıklar, formül); her açılışta yeni sayı, şıklar ve `cz`/`ct` adımları da formülden kurulur, çeldiriciler tipik hatalardan (ters sıra, birim, unutulan adım). Sayılar hesap makinesi istemesin, şıklar çakışmasın, her şablon çok sayıda denemeyle kodla doğrulansın. "Kurul 2 sınavından çıkan ölçüler" 3. maddeyle birlikte ele al; hocanın "sormam" dediği hesaplara şablon yazma. Önce Biyoistatistik ve Biyofizik. Ölçü: yeni sayıyla ilk cevapta doğru oranı.
+-- [ ] 3. Tekrarlanan yanlışa benzer soru: 3+ kez yanlış yapılan soruda, açıklamadan sonra aynı bilgiyi başka açıdan soran havuzdaki bir soru (`sib`; yoksa aynı deste ve konu); altta seçilen şıkkın neden yanlış olduğunu tek satırla söyle. Soru uydurulmaz. Ölçü: bu soruların sonraki tekrarda doğru oranı.
+-- [ ] 4. Boş bırakılan hesap sorusunda ipucu (25 Ara, Buğra): çalışma modunda doğru şıktan önce `cz` satırları tek tek açılır (önce Formül, sonra Birim), kullanıcı devam eder; sınav ve zamana karşı modunda çıkmaz. İpucuyla bulunan doğru, ilk denemede doğru sayılmasın. Ölçü: boş bırakılan hesap sorusu oranı.
+-- [ ] 5. Kalıcı kayıt (25 Ara, Buğra): her cevapta seçilen şık ve soru başına süre soru geçmişine (`qh`) yazılsın; ekranda bir şey değişmez. Hata türü analizinin ön işi, geriye dönük doldurulamaz. Şık, karıştırılmış sırasıyla değil asıl sırasıyla kaydedilsin; "Ara ver" süresi sayılmasın; profil ve senkron boyutunu ölç.
+-- [ ] 6. 3.0'da yapay zekâ yardımcısı kapalı gelsin (25 Ara, Buğra listeye aldırdı): gerçek kullanımda az denendi, slayt metni dış servise gidiyor. Kapalıyken öbür 3.0 özellikleri eksiksiz çalışsın.
 +- [x] 1. Günlük tekrar payı (25 Ara, geliştirme dalında; Buğra'nın yedeğindeki 4.477 cevaba göre kuruldu, "en iyi olacağını düşündüğünü yap"): günde 25 (`TP`, `srsBugun`, `tkSec`, `tkGrup`). Öncelik: yakın sınav; sırası gelen aralıklı tekrar (≤10); 2+ kez görüp hiç doğru yapmadığı (≤10); `?` ile doğru; son cevabı yanlış; en sonda emin doğru. Final dönemi ve son tur pay dışı. İşaretsiz doğru iki adım atlar (1 → 7 → 30 → öğrenildi, `tkIler`): işaretsiz doğrudan sonra 2–14 gün arayla başarı değişmiyordu; `?` ile doğru ertesi gün gelir. 15 günden uzun ara için veri az: Kurul 3 sonunda yeniden bak. Testte emin yapılan doğru da sayılır; geçmiştekiler `tkOnar`, silinmiş sorular `tkYok` ile bir kez düzeltilir. Listenin tamamen boşalması hedef değil: günde 5 yeni yanlışa kadar dengede kalır (benzetim), fazlasında sıralama en gerekliyi öne alır. GPT eleştirisinden sonra (25 Ara): bir dersten en çok 10 (`TPD`, yumuşak: aynı sırada başka soru kalmadıysa aşılır); grup sınırları sınav haftasında da geçerli (yoksa hiç doğru yapamadıkları listeye giremiyordu); işaret kaydı olmayan eski doğrular tek adım (geçmişteki 3.620 doğrunun 1.429'unda kayıt yok). Yeni benzetim: yeni yanlış yoksa 7–8 haftada, günde 3 ise 3,5 ayda 25'in altına iner; 5'te yavaş azalır, 8 ve üstünde büyür. 30 gün için ölçü: işaretsiz doğrudan sonra 15+ gün arayla 68/78 (%87), 8–14 günde %94; kesin sınır değil, bakma zamanı: 40 yeni uzun aralıklı cevapta doğru 30 ya da azsa beklemeden son adım 14 gün; değilse 100 cevapta ve Kurul 3 sonunda ders ders, hiç yanlış yapılmamış / önce yanlış yapılmış ayrı ayrı bakılıp karar verilir (GPT itirazı, 25 Ara). Ertelenen soru silinmez, "sırada" sayısı görünür. "Unuttum" sandığı yanlışların bir kısmı `?` ile doğru yapılmış, tam oturmamış bilgiler.
- - [ ] 2. Sayıları değişen hesap soruları: `cz`li soruya şablon (değişkenler, aralıklar, formül); her açılışta yeni sayı, şıklar ve `cz`/`ct` adımları da formülden kurulur, çeldiriciler tipik hatalardan (ters sıra, birim, unutulan adım). Sayılar hesap makinesi istemesin, şıklar çakışmasın, her şablon çok sayıda denemeyle kodla doğrulansın. "Kurul 2 sınavından çıkan ölçüler" 3. maddeyle birlikte ele al; hocanın "sormam" dediği hesaplara şablon yazma. Önce Biyoistatistik ve Biyofizik. Ölçü: yeni sayıyla ilk cevapta doğru oranı.
- - [ ] 3. Tekrarlanan yanlışa benzer soru: 3+ kez yanlış yapılan soruda, açıklamadan sonra aynı bilgiyi başka açıdan soran havuzdaki bir soru (`sib`; yoksa aynı deste ve konu); altta seçilen şıkkın neden yanlış olduğunu tek satırla söyle. Soru uydurulmaz. Ölçü: bu soruların sonraki tekrarda doğru oranı.
- - [ ] 4. Boş bırakılan hesap sorusunda ipucu (25 Ara, Buğra): çalışma modunda doğru şıktan önce `cz` satırları tek tek açılır (önce Formül, sonra Birim), kullanıcı devam eder; sınav ve zamana karşı modunda çıkmaz. İpucuyla bulunan doğru, ilk denemede doğru sayılmasın. Ölçü: boş bırakılan hesap sorusu oranı.
-@@ -238,10 +267,11 @@ Tekrardan çıkarılan dersler (1.6.2): Tekrar sayfasında her dersin satırınd
++- [x] 2. Sayıları değişen hesap soruları (30 Ara, geliştirme dalında; Buğra "bunları 3.0'a ekle dememiş miydim" diye hatırlattı): `cz`li 116 K2 hesap sorusunun 100'ünde şablon, 712 çeşit (Biyoistatistik 41, Biyofizik 38, Biyokimya 18, Tıbbi Biyoloji 3 soru). **Şablonlar soru içeriğidir, şifreli `d/sb`de**; `tools/sablon.py` yalnız hesaplayıcı (`al x.json` → düzenle → `dene x.json --ornek` → `yaz x.json`; biçim dosyanın başında). Kurallar: asıl değerlerle kurulunca asıl kökü ve şıkları birebir üretmeyen şablon reddedilir (soru sonradan değişirse çeşitleri kendiliğinden düşer, `write_test` her yazışta `sablon.koy` ile yeniden kurar); şık sırası ve doğru şıkkın yeri asıl soruyla aynı, yani i. şık hep aynı hatadan çıkar; `kt` sonucu başka yoldan doğrular; en az 3, en çok 8 çeşit, aynı cevap en çok iki kez. Yeni `cz`li soru yazınca şablonunu da yaz; hocanın "sormam" dediği hesaba yazma. Şablonsuz 16: kavram ağırlıklı ya da tek anlamlı sayısı olanlar (rx_mini-016/018, bf2cx-046, bk2cx-050/070, bfsb-vk-037/040, bfsb-cs-t002, bfsb-bp-t026, bfvd-014, bksb-ez-t004, bksb-ext-2157, tbsb-gv-007/t008, tb2den1-033, bssb-nh-003).
++  Uygulamada (`vrNo`, `vrQ`; motorda `r.vs[id]`, `qv`): ilk görüşte asıl sayılar, sonra her seferinde sıradaki çeşit, "Yeni sayılar" etiketiyle; çıkmış testi ve Çıkmışlar'daki karışık test açılınca **hep asıl sayılar**; deneme bitince eski sonuç kendi sayılarıyla durur; işlem alanının çizimi çeşide göre ayrı. Kayıt: `hh`nin 7. alanı çeşit no (1'den; boş = asıl). Ölçü: İlerleme › Rapor'da "Yeni sayılarla hesap".
++- [x] 3. Benzer soru (30 Ara): aynı soru 3. kez ve sonrasında yanlış yapılınca (`BZ`, `srs.w`) açıklamanın altında bir soru daha; çalışma modunda ve Tekrar'da (aynı oturumdaki ikinci sorulmada çıkmaz). Hesapta aynı soru yeni sayılarla; yoksa `sib` kardeşi; yoksa aynı desteden, aynı slayta bağlı ve metni en yakın soru (`bzBul`: IDF ağırlıklı Jaccard; aynı slaytta ≥ .13, değilse ≥ .24). Uygunu yoksa bir şey çıkmaz, soru uydurulmaz: 290 soruluk örnekte yaklaşık üçte birinde bulundu (havuzda yakın kopyalar ayıklandığı için); örneklerin çoğu isabetli, bir kısmı yalnız yakın konu. Cevap kendi kaydına yazılır; asıl sorunun o günkü kaydına `B` (doğru) / `b` (yanlış). Ölçü: bu soruların sonraki tekrarda doğru oranı.
++- [x] 4. İpucu (30 Ara): `ipucu(q)` çözümün satırlarını tek tek açar (motorda ve Tekrar'da `.ipb`); sonuç satırı hiç, öbür satırlarda da doğru şıkkın değerini veren "= …" kısmı gösterilmez; yalnız çalışma modu ve Tekrar. İpucuyla doğru: `qh`de doğru sayılmaz (`[gün, 0, sn, null, "i"]`, `ipDogru`), yarın yeniden gelir, yanlış sayısı artmaz. `cz` satırı yazarken ara satıra cevabı yazma; ilk satır Formül/Kural olsun ki ipucu işe yarasın.
++- [x] 5. Kalıcı kayıt (25 Ara): `hh` = [gün, doğru mu, sn, seçilen yanlış şık (asıl sıra), işaretler, neden, çeşit]; işaretler `1u3x*!iBb` (app.js › `hhYaz` üstündeki açıklama).
++- [x] 6. Yardımcı 3.0'da kapalı gelir (25 Ara): anahtar girilmeden hiçbir yerde görünmez (`sorVar`), yalnız Ayarlar › Yardımcı'dan açılır.
++Hepsi `tools/yeni3.js` › "hesap soruları" adımında denenir (tablet ve telefon). Geliştirme dalı 30 Ara'da ana dalın içeriğiyle birleştirildi: `d/c`, çakışan test ve `lat` ana daldan alınır, katman alanları (`kv kt pw on yl`, `yrd`, `atlas`) geri taşınır, yeni öğelere `katman.py yeni`, sonra `sablon.py yaz` ve `index`.
+ Elenen: günlük soru üst sınırı (sorun çok çözmek değil, geç başlamak). Yerine uzun süredir açılmamış ders için uyarı düşünülebilir; Buğra'ya ayrıca sorulmadı.
+ 
+ ## Tekrar, sınav öncesi ve final dönemi
+@@ -286,10 +317,11 @@ Hoca Mustafa Sarıkaya bütün slaytlarını WhatsApp'tan toplu gönderdi; Buğr
  `tools/anatomi.py`: genel anatomi Latincesi (ders kaynağı değil, uygulamada böyle yazıyor; Buğra bunu açıkça istedi): kelimeler (isim/sıfat, kategori, Türkçe anlam ve -in/iyelik biçimleri), örnek terimler (`EX`, Latince + doğru Türkçe adı), dilbilgisi dersleri. `python3 tools/anatomi.py` örneklerin hepsi çözülüyor mu diye bakar.
  - Blob `d/<hid("anatomi")>`, katalogda `lat`. `index`/`add-doc` her seferinde yeniden kurar ve slaytlardaki Latince terimleri tarar (`sl`, sayfa dizini `pg`; slayt görünümünde sözlük düğmesi çıkar).
  - Anatomi/Histoloji slaytları gelince: slaytta geçen ama çözülemeyen kelimeleri (`anatomi.py` içinde N/A listelerine) ekle; testlerde yine yalnız slayt kaynak olur. 24 Kas: Deniz Ay'ın 5 destesindeki 78 kelime eklendi (anlamlar slayttan). Slaytlarda cins hataları var (os "Masc.", systema "Fem.", funiculus "Fem."); sözlük ve kartlar doğrusunu kullanır (slayt 155: os neutrum). latinceye-giris s. 84'te "Crus (Fem)" yanlış, crus neutrum. 4 Ara taramasında da: foramen "Fem." (anatomide-sik-kullanilan-terimler s. 4), systema "Fem." (latince-sifatlar s. 48), "Corpus cavernosus" (latince-sifatlar s. 70; doğrusu cavernosum).
@@ -112,7 +126,7 @@ index 9419242..c87fe2a 100644
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -283,7 +313,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -331,7 +363,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -121,7 +135,7 @@ index 9419242..c87fe2a 100644
  - Sayım: her cevap bir kez (`days`): motorda sayılan soru id'leri `run.mlc`'de; tekrarda aynı oturumda yeniden sorulan sayılmaz. Konu hakimiyeti ve "ilk denemede doğru" yalnız o günün ilk cevabından (`qhRecord`). Seri: en az 1 soru ya da 15 dk çalışma (Saat ya da kendiliğinden sayılan); Pazartesi–Pazar haftasında 1 gün ara serbest (`STREAK_TXT`).
  - Senkron: `syncNow` sürerken yeniden çağrılırsa aynı sözü (`SY.p`) döndürür; GitHub istekleri `fetchT` ile 20 sn'de keser. (Eskiden meşgulken hemen dönüyordu ve Düello'nun "senkron bekleniyor" yeniden çizimi sonsuz döngüye girip uygulamayı donduruyordu.) Düello ilk açılışta yalnız bir kez kendiliğinden eşitler (`SY.dt`).
  - Denetim betiği api.github.com isteklerini engeller; gerçek senkron verisine dokunmaz.
-@@ -292,3 +322,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -340,3 +372,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Boyut
  GitHub Pages sitesi 1 GB'ı geçmemeli. Yatay slaytlar 1100 px WebP q52 (~40 KB/sayfa); dikey A4 sayfalar (not, özet, çıkmış) küçük yazı yüzünden 1800 px q62 (~60–250 KB/sayfa). Ne kadar yer kaldığını izle (`du -sh d`).
  Videolar Drive'da durur (`add-video`), yer tutmaz. Yer biterse (~800 MB): Buğra yeni boş bir depo açar (ör. `MedLock-2`) ve Pages'i açar. Bütün Pages siteleri aynı kökte (tixdinakar.github.io) olduğu için uygulama oradaki blobları doğrudan okuyabilir; aynı anahtarla şifrelenir, şifre tek kalır. O zaman katalog öğelerine depo alanı (`r`) eklenip uygulama ve `medlock.py` buna göre güncellenecek. Eski Astronomican depoları kullanılmaz. Video ve ses GitHub'a uygun değil (dosya başına 100 MB sınırı); gerekirse Drive'da durur, MedLock bağlantı verir. Yalnız görselleri yenilemek için `add_doc(..., keep_text=True)` eski OCR metnini korur.
@@ -139,7 +153,7 @@ index 9419242..c87fe2a 100644
 +## Yardımcının aklı (3.0)
 +`app.js` › "yardımcının aklı" bölümü; düşünen kısım `YRK.ajan` (Tixdinakar/Astronomican- › `konus.js`: araç tanımları `ARAC`, kurallar `AJAN`, kendiliğinden uyanma `OLAY`). Karar modelde, sınır kodda: `yrDurum` her istekte kayıtlardan durum özeti çıkarır (adı göndermez), `YRA` araçları çalıştırır. Slayt/test sormadan hazırlanır; plan ve tekrar yalnız "Evet" düğmesiyle değişir; soru, cevap ve not değiştiren araç yok, ekleme; çözülmemiş sorunun yanıtı modele verilmez; `sinavda()` iken konuşmaz ve uyanmaz. Kod yalnız ne zaman bakılacağını bilir (`yrTest`, `yrCevap`: aynı konudan 3. yanlış ya da aynı soruda 3. yanlış, `yrGun`), günde en çok 12; konuşup konuşmayacağını model seçer (SUS). Profilde `yz` (hatırladıkları), `cn` (Claude'a notlar). Sayfası `#/yardimci`. `tools/yeni3.js` sahte Google ile dener.
 diff --git a/app.css b/app.css
-index 147ebe8..59b728f 100644
+index 147ebe8..2e7753c 100644
 --- a/app.css
 +++ b/app.css
 @@ -102,7 +102,10 @@ img{display:block;max-width:100%}
@@ -431,7 +445,7 @@ index 147ebe8..59b728f 100644
  /* 2.4.1: yakınlaştırma sürgüsü */
  .zmp{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(440px,calc(100vw - 24px))}
  .zmp input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
-@@ -898,3 +1059,96 @@ body:has(>.fsx) #spane .shead{padding-right:58px}
+@@ -898,3 +1059,106 @@ body:has(>.fsx) #spane .shead{padding-right:58px}
  .qcv{padding:14px;overflow:auto;text-align:center}
  .qcrop{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px;min-height:80px}
  .qcrop canvas{display:block;margin:0 auto}
@@ -528,11 +542,21 @@ index 147ebe8..59b728f 100644
 +.page.krtp,.page.satp{max-width:1080px}.krtg{columns:2;column-gap:20px;margin-top:22px}.krtg section{break-inside:avoid;padding-bottom:22px}.krtg h2.sec{margin-top:0}
 +.satp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}.sats h2.sec:first-child{margin-top:4px}
 +}
++/* 3.0: yeni sayılar etiketi, ipucu, benzer soru (app.js: vrNo, ipHTML, bzHTML) */
++.vrc{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--flame-soft,var(--k1-soft));color:var(--flame,var(--k1));font:600 12px/1.5 var(--f-ui,system-ui);white-space:nowrap}
++.ipk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
++.ipk .cz{flex:1 0 100%;margin:0;box-sizing:border-box}
++.ipb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}
++.ipb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.ipn{font-size:13px;line-height:1.4;color:var(--muted)}
++.bz{margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
++.bzh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px}
++.bzh b{font-size:16px}.bzh span{font-size:13px;color:var(--muted)}
 diff --git a/app.js b/app.js
-index bfaa0eb..b8a7d29 100644
+index bfaa0eb..d6e90ea 100644
 --- a/app.js
 +++ b/app.js
-@@ -4,8 +4,24 @@
+@@ -4,8 +4,27 @@
  
  const NAME = "MedLock";
  // Sürüm: büyük güncelleme +0.1 (1.1 → 1.2), küçük düzeltme +0.0.1 (1.1.1 → 1.1.2). Her arayüz değişikliğinde CHANGES'in başına kısa not ekle.
@@ -552,22 +576,25 @@ index bfaa0eb..b8a7d29 100644
 +    "Çıkmışlar tek satırda, Ara’da adı eşleşen slayt önce gelir ve sayfası yanda görünür, Karma’da ayarlar ve Başla üstte",
 +    "Kurul sayfasındaki çözülen soru sayısı düzeldi; ana sayfadaki tekrar satırı kaçının Çalış’ın içinde olduğunu söyler",
 +    "İlerleme › Rapor: bugün, dün ve son 7 gün; hangi konularda yükseldin, hangilerinde zorlandın",
++    "Hesap sorusu yeniden gelince sayıları değişiyor (100 soru); çıkmışlarda kendi sayılarıyla duruyor",
++    "Hesap sorusunda İpucu: çözümün adımları sonuca varmadan tek tek açılır (çalışma modunda ve Tekrar’da). İpucuyla yaptığın soru yarın yeniden gelir",
++    "Aynı soruyu üçüncü kez kaçırınca açıklamanın altında aynı bilgiyi soran başka bir soru çıkıyor",
 +    "Soruya koyduğun ? ve ✕ işaretleri, süren ve seçtiğin yanlış şık artık soru geçmişinde saklanıyor",
 +    "3D atlas: Kurul 3 kemikleri için adım adım dersler, “Sağ mı, sol mu?” ve test. Yanlışların Tekrar’a gelir"
 +  ] },
    { v: "2.8", d: "2026-12-24", l: [
      "Çıkmışın aslı artık bütün sayfayı değil, yalnız o soruyu gösteriyor; istersen altındaki “Bütün sayfayı gör”",
      "Slayt kısa ya da yetersizse yanında “Notta oku”: konunun anlatıldığı not sayfasını testten çıkmadan açar",
-@@ -292,7 +308,7 @@ const CHANGES = [
+@@ -292,7 +311,7 @@ const CHANGES = [
    { v: "1.0", l: ["İlk sürüm: kütüphane, slaytlar, testler ve “Slayta git”, tekrar listesi, arama, Anatomi Latincesi, cihazlar arası senkron"] },
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "81d7379688";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "288ca08a16";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "1c16b257cc";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
-@@ -302,12 +318,16 @@ const strip = s => String(s || "").replace(/<\/?[a-z!][^>]*>/gi, " ").replace(/\
+@@ -302,12 +321,16 @@ const strip = s => String(s || "").replace(/<\/?[a-z!][^>]*>/gi, " ").replace(/\
  const exE = (e, o, ok) => { let n = 0; return String(e || "").replace(/<span class="ct" data-o="(\d)">[\s\S]*?<\/span>/g, (m, i) => ok ? "" : o == null || o < 0 ? (n++ ? "" : m) : +i === +o ? m : ""); };
  const LS = {
    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -585,7 +612,7 @@ index bfaa0eb..b8a7d29 100644
    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
    unfull: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
-@@ -317,6 +337,10 @@ const ICONS = {
+@@ -317,6 +340,10 @@ const ICONS = {
    set: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
    back: '<path d="m15 5-7 7 7 7"/>',
    close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -596,7 +623,7 @@ index bfaa0eb..b8a7d29 100644
    chev: '<path d="m9 6 6 6-6 6"/>',
    plus: '<path d="M12 5v14M5 12h14"/>',
    edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
-@@ -341,6 +365,7 @@ const ICONS = {
+@@ -341,6 +368,7 @@ const ICONS = {
    lex: '<path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8h6M9 11h4"/>',
    bm: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',
    bmf: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor"/>',
@@ -604,7 +631,7 @@ index bfaa0eb..b8a7d29 100644
    play: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
    flag: '<path d="M5.5 21V4.5"/><path d="M5.5 5h11l-2 4 2 4h-11"/>',
    more: '<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',
-@@ -595,7 +620,51 @@ function asleep(it) {
+@@ -595,7 +623,51 @@ function asleep(it) {
  }
  function srsDue(all) {
    const s = srsLoad(), t = today(), X = upcomingExams(EXW);
@@ -657,19 +684,21 @@ index bfaa0eb..b8a7d29 100644
  }
  function srsKeyItem(k) { const id = k.split("|")[0]; return id === "lex" ? (S.cat.lex ? LEXITEM : null) : id === "lat" ? (S.cat.lat ? LATITEM : null) : S.byId[id]; }
  const testRes = () => Object.assign({}, PS.get("tres", {}));
-@@ -612,11 +681,46 @@ function setLast(k, v) { const L = Object.assign({}, PS.get("last", {})); L[k] =
+@@ -612,13 +684,126 @@ function setLast(k, v) { const L = Object.assign({}, PS.get("last", {})); L[k] =
  const dayN = (days, d) => Object.values(days[d] || {}).reduce((a, b) => a + b, 0);
  function addDayAnswers(days, n) { const d = today(); days[d] = Object.assign({}, days[d]); days[d][DEV] = (days[d][DEV] || 0) + n; return days; }
  // Konu hakimiyeti yalnız ilk denemeden: aynı soru aynı gün ikinci kez (tekrarda yeniden sorulduğunda, yanlışları yeniden çözerken) sayılmaz
 +// hh kaydı: [gün, doğru mu, süre (sn; 0 = bilinmiyor), seçilen yanlış şık (asıl sırası, -1 bilmiyorum, yoksa null), işaretler, neden]; sondaki boşlar yazılmaz
 +// işaretler: "1u3x" = 1. sıradaki şıkta ?, 3. sıradakinde ✕ (asıl sıra) · "*" soru için "emin değilim" · "!" doğru şıkkı elemiş
-+// neden: öğrencinin kendi söylediği (NDN)
++// neden: öğrencinin kendi söylediği (NDN) · 7. alan: hesap sorusunda çözdüğü çeşit (1'den; boş = asıl sayılar)
++// işaretlere ayrıca: "i" ipucu aldı (ipucuyla doğru, doğru sayılmaz: [.., 0, sn, null, "i"]) · "B"/"b" ardından gelen benzer soruyu doğru/yanlış yaptı
 +const hhYaz = x => { x = x.slice(); while (x.length > 3 && (x[x.length - 1] == null || x[x.length - 1] === "")) x.pop(); return x; };
-+const isYaz = (om, uns, a) => { om = om || {}; return Object.keys(om).filter(i => om[i] === "u" || om[i] === "x").sort().map(i => i + om[i]).join("") + (uns ? "*" : "") + (om[a] === "x" ? "!" : ""); };
++const isYaz = (om, uns, a, ip) => { om = om || {}; return Object.keys(om).filter(i => om[i] === "u" || om[i] === "x").sort().map(i => i + om[i]).join("") + (uns ? "*" : "") + (om[a] === "x" ? "!" : "") + (ip ? "i" : ""); };
++const ipDogru = x => !!x && !x[1] && x[3] == null && /i/.test(x[4] || "");       // ipucu alarak doğru yaptı
 +const emindeg = m => /u|\*/.test(m || "");
 +const NDN = { b: "Bilmiyordum", u: "Unuttum", k: "Karıştırdım", o: "Yanlış okudum", h: "Hesap hatası" };      // kararsızlık zaten ? işaretinden belli
 +// unutma kayıttan görülür: i. cevap yanlış, aynı soruyu daha önce doğru yapmış → kaç gün önce (yoksa 0)
-+const unutGun = (L, i) => { if (!L[i] || L[i][1]) return 0; for (let j = i - 1; j >= 0; j--) if (L[j][1]) return Math.max(1, dayDiff(L[j][0], L[i][0])); return 0; };
++const unutGun = (L, i) => { if (!L[i] || L[i][1] || ipDogru(L[i])) return 0; for (let j = i - 1; j >= 0; j--) if (L[j][1]) return Math.max(1, dayDiff(L[j][0], L[i][0])); return 0; };
 +// "neden?" yardımcı açıkken sorulur (ml.nd ile ayrıca açılıp kapanır)
 +const ndAcik = () => !!LS.get("ml.nd", aiOn() ? 1 : 0);
 +const ndSon = key => { const h = PS.get("qh", {})[key], L = h && h.hh; return L && L.length ? L[L.length - 1] : null; };
@@ -679,7 +708,7 @@ index bfaa0eb..b8a7d29 100644
 +}
 +function ndTap(b) {                                            // aynı düğmeye ikinci dokunuş siler
 +  const box = b.closest("[data-ndk]"), key = box.dataset.ndk, qh = Object.assign({}, PS.get("qh", {})), h = qh[key], L = h && h.hh; if (!L || !L.length || L[L.length - 1][1]) return toast("Kaydedilemedi; bu soru bugün daha önce doğru sayılmış");
-+  const x = L[L.length - 1].concat([null, "", ""]).slice(0, 6); x[3] = L[L.length - 1][3] == null ? null : L[L.length - 1][3]; x[4] = L[L.length - 1][4] || ""; const v = L[L.length - 1][5] === b.dataset.nd ? "" : b.dataset.nd; x[5] = v;
++  const x = L[L.length - 1].concat([null, "", "", ""]).slice(0, 7); x[3] = L[L.length - 1][3] == null ? null : L[L.length - 1][3]; x[4] = L[L.length - 1][4] || ""; x[6] = L[L.length - 1][6] || ""; const v = L[L.length - 1][5] === b.dataset.nd ? "" : b.dataset.nd; x[5] = v;
 +  qh[key] = Object.assign({}, h, { hh: L.slice(0, -1).concat([hhYaz(x)]), at: Date.now() }); PS.set("qh", qh);
 +  box.querySelectorAll("[data-nd]").forEach(y => y.setAttribute("aria-pressed", String(y.dataset.nd === v)));
 +}
@@ -688,7 +717,7 @@ index bfaa0eb..b8a7d29 100644
 +  if (LS.get("ml.gdl." + PID, 0)) return 0; const eng = PS.get("eng", {}), qh = Object.assign({}, PS.get("qh", {})); let n = 0;
 +  const isle = (r, byQ, kk) => { if (!r || !r.ids || !r.ans) return; const g = isoDay(new Date(r.mlid || r.t0 || 0)); r.ids.forEach(id => {
 +    const q = byQ[id], a = r.ans[id], h = qh[kk(id)]; if (!q || a === undefined || !h || !h.hh) return; const ok = a === q.a ? 1 : 0, i = h.hh.findIndex(x => (x[0] === g || x[0] === addDays(g, 1)) && x[1] === ok && x[3] == null && !x[4]); if (i < 0) return;
-+    const x = h.hh[i], y = hhYaz([x[0], x[1], x[2] || (r.sn && r.sn[id]) || 0, ok ? null : a, isYaz(r.om && r.om[id], r.uns && r.uns[id], q.a), x[5] || ""]); if (JSON.stringify(x) === JSON.stringify(y)) return;
++    const x = h.hh[i], y = hhYaz([x[0], x[1], x[2] || (r.sn && r.sn[id]) || 0, ok ? null : a, isYaz(r.om && r.om[id], r.uns && r.uns[id], q.a), x[5] || "", x[6] || ""]); if (JSON.stringify(x) === JSON.stringify(y)) return;
 +    qh[kk(id)] = Object.assign({}, h, { hh: h.hh.map((z, j) => j === i ? y : z) }); n++; }); };
 +  const say = e => e && e.s ? [e.s.run].concat(e.s.old || []) : [], esle = D => { const o = {}; D.forEach(q => { o[q.id] = q; }); return o; };
 +  for (const id of Object.keys(PS.get("tres", {}))) { const it = S.byId[id]; if (!it || it.k !== "test") continue; const b = await loadTest(it).catch(() => null); if (b) say(eng[engKey(b.cfg.key)]).forEach(r => isle(r, esle(b.data), q => id + "|" + q)); }
@@ -701,11 +730,89 @@ index bfaa0eb..b8a7d29 100644
    if (h.d === d) return false;
    h.d = d; h.n++; if (ok) h.k++; h.l = ok ? 1 : 0; h.t = meta.t; h.c = meta.c; h.at = Date.now();
 -  h.hh = (h.hh || []).concat([[d, ok ? 1 : 0]]).slice(-6);
-+  h.hh = (h.hh || []).concat([hhYaz([d, ok ? 1 : 0, meta.s || 0, ok || meta.y == null ? null : meta.y, meta.m || ""])]).slice(-6);
++  h.hh = (h.hh || []).concat([hhYaz([d, ok ? 1 : 0, meta.s || 0, ok || meta.y == null ? null : meta.y, meta.m || "", "", meta.v || ""])]).slice(-6);
    return true;
  }
++/* ---------- 3.0: sayıları değişen hesap soruları, ipucu, benzer soru (Buğra, 25 ve 30 Ara) ----------
++   Çeşitler: q.vr = [{q, o, e}, …] (tools/sablon.py). Şık sırası ve doğru şıkkın yeri aslıyla aynı: i. şık her çeşitte aynı hatadan çıkar.
++   İlk görüşte asıl sayılar, sonra her seferinde sıradaki çeşit. */
++const VRS = {};                                                 // bu açılışta en son çözülen çeşit (gün içinde yeniden sorulunca sayılar yine değişsin)
++function vrNo(qid, q, gor) {
++  const n = q && q.vr ? q.vr.length : 0; if (!n) return -1; let son = VRS[qid];
++  if (son === undefined) {                                      // aynı soru birkaç testte olabilir: en son çözüldüğü yer
++    let z = null; const qh = PS.get("qh", {}), s = "|" + qid; for (const k in qh) if (k.endsWith(s) && qh[k] && qh[k].n && (!z || (qh[k].at || 0) > (z.at || 0))) z = qh[k];
++    if (!z && !gor) return -1; const x = ((z && z.hh) || []).slice(-1)[0]; son = x && x[6] ? x[6] - 1 : -1;
++  }
++  if (son >= 0) return (son + 1) % n; let h = 0; for (let i = 0; i < qid.length; i++) h = (h * 31 + qid.charCodeAt(i)) >>> 0; return h % n;
++}
++const vrQ = (q, i) => (i >= 0 && q && q.vr && q.vr[i] ? Object.assign({}, q, q.vr[i]) : q);
++/* İpucu: çözümün satırları (.cr) tek tek. Sonuç satırı hiç, öbür satırlarda da doğru şıkkın değerini veren "= …" kısmı gösterilmez;
++   çözüm tek satırsa o satır sonuçsuz. "I doğru" gibi öncül satırları ipucu olmaz. */
++const sayilar = t => (strip(t).replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, "$1").replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").match(/\d+(?:,\d+)?/g) || []).map(x => parseFloat(x.replace(",", ".")));
++function ipucu(q) {
++  const R = [...String((q && q.e) || "").matchAll(/<span class="cr( son)?"><i><span>([\s\S]*?)<\/span><\/i> <b>([\s\S]*?)<\/b><br><\/span>/g)]; if (!R.length) return [];
++  const kok = new Set(sayilar([q.p, q.q, (q.l || []).join(" "), q.q2].join(" "))), dg = strip(q.o[q.a]), dm = tnorm(dg), D = sayilar(dg), yz = /%/.test(dg), KAT = [1].concat(yz ? [100, .01] : []), KAT2 = KAT.concat([1000, .001, 1e6]), kural = /^(Formül|Kural|Tanım|Birim|İşaret|Dağılım|Değerler)/;
++  // "= 1368 N" gibi tek sayılık sonuç parçası (işlem içermez); doğru şıktaki bir sayıysa ya da yuvarlanınca o çıkıyorsa cevabı verir. "→ yaşam boyu prevalans" gibi doğru şıkta geçen söz de
++  const tek = t => { const x = strip(t), L = sayilar(x); return L.length === 1 && !/ [×+−/·÷] |√/.test(x) ? L : null; };
++  const ele = t => { const L = tek(t), m = tnorm(strip(t)); return L ? D.some(d => (L[0] !== 1 && d !== 1 ? KAT2 : KAT).some(k => Math.abs(L[0] - d * k) < 1e-9 * Math.max(1, L[0])) || (d > 1 && Number.isInteger(d) && !Number.isInteger(L[0]) && Math.abs(L[0] - d) < .5)) : !/\d/.test(m) && m.length > 4 && dm.includes(m); };
++  const kes = (h, ad) => {
++    const P = h.split(/([ \u00a0]+[=≈→][ \u00a0]+)/); let i = !kural.test(ad) ? P.findIndex((x, j) => !(j % 2) && ele(x)) : /^(Formül|Kural)/.test(ad) && P.length > 2 && (tek(P[P.length - 1]) || []).some(x => D.includes(x) && !kok.has(x)) ? P.length - 1 : -1;
++    if (i < 0 && !D.length && !kural.test(ad)) { if (P.length > 2 && tek(P[P.length - 1])) i = P.length - 1; else if (!/\d/.test(strip(P[P.length - 1]))) i = P.length > 2 ? P.length - 1 : 0; }      // cevabı sözle olan soru: işlem kalır, sonucu gider
++    if (i < 0) return [h, 0]; let K = P.slice(0, Math.max(0, i - 1)); while (K.length > 2 && /→/.test(K[K.length - 2]) && !/\d/.test(strip(K[K.length - 1]))) K = K.slice(0, -2); return [K.join(""), 1];
++  };
++  const L = R.filter(r => !r[1] && !/^[IVX]+ (doğru|yanlış)/.test(strip(r[2]))).map(r => [r[2], kes(r[3], strip(r[2]))[0]]).filter(r => /[=×+−±/·√,]|\p{L}{3}/u.test(strip(r[1])));
++  if (L.length || !R[0][1]) return L;
++  const [h, kesildi] = kes(R[0][3], ""); return kesildi && /[=×+−/]/.test(strip(h)) ? [[R[0][2], h]] : [];
++}
++function ipHTML(q, n) {                                          // n: açılan satır
++  const L = ipucu(q); if (!L.length) return ""; n = Math.min(n || 0, L.length);
++  return '<div class="ipk">' + (n ? '<span class="cz">' + L.slice(0, n).map(([a, b]) => '<span class="cr"><i><span>' + a + "</span></i> <b>" + b + "</b></span>").join("") + "</span>" : "")
++    + (n < L.length ? '<button type="button" class="ipb" data-act="ipucu">' + icon("bulb") + (n ? "Bir ipucu daha" : "İpucu") + "</button>" : "")
++    + (n ? '<span class="ipn">' + (n < L.length ? "" : "Gerisi sende. ") + "İpucuyla yaptığın soru yarın yeniden sorulur.</span>" : "") + "</div>";
++}
++/* Benzer soru: aynı soruyu BZ. kez ve sonrasında yanlış yapınca açıklamanın altında aynı bilgiyi soran başka bir soru.
++   Hesapta aynı soru yeni sayılarla; yoksa kardeşi (katalogda sib); yoksa aynı desteden metni en yakın soru. Uygunu yoksa bir şey çıkmaz, soru uydurulmaz. */
++const BZ = 3, BZDUR = new Set("asagid hangis hangi dogrud dogru yanlis degild degil olarak olarakt verile verilm bulunu bulunm ilgili ifade ifadel soyled soylen seklin nedir nedeni icinde sonra birlik kaynak slayt slaytt cunku yalniz bunlar digerl digeri farkli ayni sadece ancak neden gibi daha icin olan olur eden edilir vardir yoktur".split(" "));
++const bzKok = t => new Set((fold(strip(t)).match(/[a-z0-9]{4,}/g) || []).map(w => w.slice(0, 6)).filter(w => !BZDUR.has(w)));
++const bzMetin = q => [q.q, q.q2, (q.l || []).join(" "), q.o[q.a], exE(q.e, null, true)].join(" ");
++async function bzBul(key, atla) {
++  const i = key.indexOf("|"), tid = key.slice(0, i), qid = key.slice(i + 1), it = S.byId[tid], b = it && it.k === "test" && await loadTest(it).catch(() => null), q = b && b.data.find(x => x.id === qid); if (!q) return null;
++  const r = (b.refs || {})[qid]; if (q.vr && q.vr.length) { const v = vrNo(qid, q, 1); return { key, tid, qid, v, q: vrQ(q, v), it, r, sayi: 1, p: 9 }; }
++  const qh = PS.get("qh", {}), sib = S.cat.sib || {}, g = sib[key], T = S.cat.items.filter(x => x.k === "test" && !x.nb && x.c === it.c && (g || (r && (x.dk || []).some(d => d[0] === r[0])))), A = [], gor = new Set([qid]), df = new Map();
++  for (const t of T) { const B = await loadTest(t).catch(() => null); if (B) B.data.forEach(x => {
++    const k = t.id + "|" + x.id, r2 = (B.refs || {})[x.id], kr = g && sib[k] === g; if (gor.has(x.id) || !(kr || (r && r2 && r2[0] === r[0]))) return; gor.add(x.id);
++    const W = bzKok(bzMetin(x)); W.forEach(w => df.set(w, (df.get(w) || 0) + 1)); if (!(atla && atla.has(k)) && (qh[k] || {}).d !== today()) A.push({ key: k, tid: t.id, qid: x.id, q0: x, it: t, r: r2, kr, W }); }); }
++  const W0 = bzKok(bzMetin(q)), N = gor.size, w = x => Math.log((N + 1) / ((df.get(x) || 0) + .5)), top = X => { let a = 0; X.forEach(x => { a += w(x); }); return a; }, t0 = top(W0);
++  A.forEach(a => { let o = 0; a.W.forEach(x => { if (W0.has(x)) o += w(x); }); a.b = o / Math.max(1e-9, t0 + top(a.W) - o); a.s = !!(r && a.r && r[1].some(p => a.r[1].includes(p))); a.p = (a.kr ? 2 : 0) + a.b + (a.s ? .2 : 0) + (tname(it.c, a.q0.t) === tname(it.c, q.t) ? .05 : 0) + (qh[a.key] ? 0 : .02); });
++  const x = A.filter(a => a.kr || (a.s && a.b >= .13) || a.b >= .24).sort((a, c) => c.p - a.p)[0]; if (!x) return null;
++  const v = vrNo(x.qid, x.q0); return Object.assign(x, { v, q: vrQ(x.q0, v) });
++}
++const bzHazir = (B, w, asil) => Object.assign(B, { w, asil, t0: Date.now(), ord: optOrder(B.q) });
++function bzHTML(B, motor) {
++  const q = B.q, s = B.sec, bit = s !== undefined, ok = s === q.a, L = "ABCDE", d = B.r && S.byId[B.r[0]], et = d ? "<span" + (motor ? ' class="ml-t"' : "") + ">Slayta git<small>" + esc(d.t) + " · " + (B.r[2] ? "tahmini " : "") + pagesLabel(d, B.r[1]) + "</small></span>" : "";
++  return '<div class="bz"><div class="bzh"><b>' + (B.sayi ? "Aynı soru, yeni sayılar" : "Benzer bir soru") + "</b><span>Üstteki soruyu " + B.w + ". kez kaçırdın; bir de bunu dene.</span></div>" + qHTML(q)
++    + '<ul class="opts">' + B.ord.map((o, i) => '<li><button type="button" class="opt' + (!bit ? "" : o === q.a ? " ok" : o === s ? " bad" : " dim") + '" data-bz="' + o + '"' + (bit ? " disabled" : "") + '><span class="bub">' + L[i] + "</span><span>" + q.o[o] + "</span></button></li>").join("") + "</ul>"
++    + (bit ? '<div class="fb ' + (ok ? "ok" : "bad") + '"><h4>' + (ok ? "Doğru." : "Yanlış. Doğru cevap: " + L[B.ord.indexOf(q.a)]) + "</h4><p>" + exE(q.e, s, ok) + '</p><div class="src">Kaynak: ' + esc(q.s) + "</div></div>"
++      + (!d ? "" : motor ? '<button type="button" class="ml-go" data-mld="' + esc(B.r[0]) + '" data-mlp="' + B.r[1].join(",") + '" data-est="' + (B.r[2] ? 1 : 0) + '">' + icon("slide", "ml-ic") + et + '<span class="ml-arrow">→</span></button>'
++        : '<button class="goslide" data-gs="' + esc(B.r[0]) + '" data-p="' + B.r[1].join(",") + '" data-e="' + (B.r[2] ? 1 : 0) + '">' + icon("slide") + et + "→</button>") : "") + "</div>";
++}
++// benzer sorunun cevabı kendi kaydına yazılır (yeni sayılı aynı soruda yazılmaz: o soru bugün zaten sayıldı); asıl sorunun son kaydına B/b
++function bzCevap(B, o) {
++  if (B.sec !== undefined) return; B.sec = o; const ok = o === B.q.a, t = today(); if (B.v >= 0) VRS[B.qid] = B.v;
++  const qh = Object.assign({}, PS.get("qh", {}));
++  if (!B.sayi) {
++    qhRecord(qh, B.key, ok, { t: B.q.t, c: B.it.c, s: Math.min(900, Math.round((Date.now() - B.t0) / 1000)), y: o, v: B.v + 1 }); PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), 1));
++    const st = srsLoad(), e = st[B.key], y = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { u: Date.now() });
++    if (!ok) { y.b = Math.max(0, (y.b || 0) - 1); y.w = (y.w || 0) + 1; y.m = 0; y.due = addDays(t, 1); st[B.key] = y; } else if (e && !e.m && e.due <= t) { tkIler(y, t); st[B.key] = y; } srsSave(st); updateBadge();
++  }
++  const h = qh[B.asil], L = h && h.hh, x = L && L[L.length - 1];
++  if (x && x[0] === t) { const y = [x[0], x[1], x[2] || 0, x[3] == null ? null : x[3], String(x[4] || "").replace(/b/gi, "") + (ok ? "B" : "b"), x[5] || "", x[6] || ""]; qh[B.asil] = Object.assign({}, h, { hh: L.slice(0, -1).concat([hhYaz(y)]), at: Date.now() }); }
++  PS.set("qh", qh);
++}
  // Bütün ekranlarda aynı konu adı: (ders, konu) için testlerde en çok geçen yazılış; katalogdaki "ta" eşlemesi
-@@ -686,7 +790,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
+ // (medlock.py konu-ad) aynı konunun farklı adlarını birleştirir, eski adla kaydedilmiş geçmiş de yeni adla görünür
+ let TN = null, TNc = null, TA = null;
+@@ -686,7 +871,16 @@ let PID = LS.get("ml.prof", null), P = null, saveT2 = 0;
  const PKEY = id => "ml.p." + id;
  const engKey = k => "ml.e." + PID + "." + k;
  const blankProfile = (id, name) => ({ v: 1, id, name, at: Date.now(), srs: {}, tres: {}, hist: [], qh: {}, days: {}, bm: {}, real: {}, eng: {}, rot: {}, last: {}, rep: {}, rd: {}, tm: {}, dz: null, mix: null });
@@ -723,7 +830,7 @@ index bfaa0eb..b8a7d29 100644
  const PS = {
    get(k, d) { const v = P ? P[k] : undefined; return v === undefined || v === null ? d : v; },
    set(k, v) { if (!P) return; P[k] = v; P.at = Date.now(); clearTimeout(saveT2); saveT2 = setTimeout(saveProfile, 300); syncSoon(); },
-@@ -721,7 +834,7 @@ function mergeP(a, b) {
+@@ -721,7 +915,7 @@ function mergeP(a, b) {
    const o = Object.assign({}, a);
    o.name = (b.at > a.at ? b.name : a.name) || a.name || b.name;
    o.srs = mergeMap(a.srs, b.srs, "u");
@@ -732,7 +839,7 @@ index bfaa0eb..b8a7d29 100644
    o.cs = mergeMap(a.cs, b.cs, "u");
    const newer = (x, y) => !x ? y : !y ? x : (y.at || 0) > (x.at || 0) ? y : x;
    o.mix = newer(a.mix, b.mix); o.dz = newer(a.dz, b.dz);
-@@ -925,11 +1038,12 @@ function shell() {
+@@ -925,11 +1119,12 @@ function shell() {
      + '<a data-nav="duello" href="#/duello">' + icon("duel") + 'Düello</a>'
      + '<a data-nav="karma" href="#/karma">' + icon("mix") + 'Karma deneme</a>'
      + (S.cat.lex || S.cat.lat ? '<a data-nav="sozluk" href="#/sozluk">' + icon("lex") + 'Anatomi Latincesi</a>' : "")
@@ -747,7 +854,7 @@ index bfaa0eb..b8a7d29 100644
      + '<nav class="tabs">'
      + '<a data-nav="home" href="#/">' + icon("home") + 'Ana sayfa</a>'
      + '<a data-nav="lib" href="#/lib">' + icon("lib") + 'Kütüphane</a>'
-@@ -940,13 +1054,14 @@ function shell() {
+@@ -940,13 +1135,14 @@ function shell() {
    $("#morebtn").onclick = openMore;
    updateBadge();
    footNote();
@@ -765,7 +872,7 @@ index bfaa0eb..b8a7d29 100644
      ["plan", "#/plan", "today", "Plan", "Haftalık çalışma planın"],
      ["ilerleme", "#/ilerleme", "chart", "İlerleme", "Seri, konu hakimiyeti, deneme geçmişi"],
      ["saat", "#/saat", "clock", "Saat", "Kronometre ve çalışma turu"],
-@@ -972,7 +1087,7 @@ function footNote() {
+@@ -972,7 +1168,7 @@ function footNote() {
  }
  const stampIso = v => v ? v.slice(0, 4) + "-" + v.slice(4, 6) + "-" + v.slice(6, 8) : "";
  function updateBadge() {
@@ -774,7 +881,7 @@ index bfaa0eb..b8a7d29 100644
    $$("[data-badge]").forEach(b => { b.hidden = !n; b.textContent = n > 99 ? "99+" : n; });
    cardBadge();
  }
-@@ -985,7 +1100,8 @@ function setNav(key, immersive) {
+@@ -985,7 +1181,8 @@ function setNav(key, immersive) {
    tabH();
  }
  // testten açılan slayt paneli telefonda alttaki çubuğun üstünde biter
@@ -784,7 +891,7 @@ index bfaa0eb..b8a7d29 100644
  addEventListener("resize", () => tabH());
  function bar(o) {
    const back = o.back ? '<a class="ibtn bk" href="' + o.back + '" data-back aria-label="Geri">' + icon("back") + "</a>" : "";
-@@ -1015,6 +1131,7 @@ function navDepth() {
+@@ -1015,6 +1212,7 @@ function navDepth() {
  }
  const keepState = () => history.state;
  function replaceHash(h) {                                        // adresi değiştir, geçmişe kayıt ekleme
@@ -792,7 +899,7 @@ index bfaa0eb..b8a7d29 100644
    if (FS) FS.h = h;                                              // tam ekrandayken sayfa değişti: çıkınca geri dönülen eski kayıt değil bu geçerli
    history.replaceState(keepState(), "", h);
    const A = navStack(); A[S.nav] = h; navSave(A);
-@@ -1036,7 +1153,7 @@ function navKey(h) {
+@@ -1036,7 +1234,7 @@ function navKey(h) {
    return "/" + a.join("/");
  }
  function findUp(href) {                                          // geride, yığında aynı ekran var mı
@@ -801,7 +908,7 @@ index bfaa0eb..b8a7d29 100644
    for (let k = S.nav - 1; k >= 1; k--) {
      const h = A[k];
      if (h && (h === href || (!exact && navKey(h) === navKey(href)))) return k;
-@@ -1124,10 +1241,10 @@ async function routeView() {
+@@ -1124,10 +1322,10 @@ async function routeView() {
    m.scrollTop = 0;
    requestAnimationFrame(fitCrumbs);
    const tt = $("#toast"); if (tt && Date.now() - toastAt > 600) tt.classList.remove("show");   // önceki ekranın bildirimi yeni ekranda kalmasın
@@ -814,7 +921,7 @@ index bfaa0eb..b8a7d29 100644
      if (a === "d") return viewDoc(b, parseInt(c, 10) || 0, q);
      if (a === "t") return viewTest(b);
      if (a === "c") return viewCards(b);
-@@ -1145,6 +1262,8 @@ async function routeView() {
+@@ -1145,6 +1343,8 @@ async function routeView() {
      if (a === "kurulum") return viewInstall(true);
      if (a === "saat") return viewClock();
      if (a === "plan") return viewPlan(q);
@@ -823,7 +930,7 @@ index bfaa0eb..b8a7d29 100644
      if (a === "duello") return viewDuel();
      if (a === "kartlar") return viewKartlar(parts, q);
      viewHome();
-@@ -1213,28 +1332,29 @@ function cxCount() { let n = 0; cxGroups().forEach(G => { n += G.rows.length; })
+@@ -1213,28 +1413,29 @@ function cxCount() { let n = 0; cxGroups().forEach(G => { n += G.rows.length; })
  function viewCikmis(q) {
    setNav("cikmis");
    const G = cxGroups(), R = testRes();
@@ -869,7 +976,7 @@ index bfaa0eb..b8a7d29 100644
        : '<div class="card empty">Henüz çıkmış eklenmedi.</div>')
      + '<p class="note">Çözülebilir testte yalnız bu yılın slaytlarında karşılığı olan sorular var; her açıklama slayttan alıntı ve “Slayta git” içerir. Teste girmeyen sorular orijinal PDF’te duruyor.</p></div>';
    $$("[data-cxall]").forEach(b => b.onclick = async () => { b.disabled = true; try { await cxAll(b.dataset.cxall); } catch (e) { toast("Sorular açılamadı; internet bağlantını denetle."); } b.disabled = false; });
-@@ -1298,7 +1418,9 @@ function kurulPrep(g) {
+@@ -1298,7 +1499,9 @@ function kurulPrep(g) {
    const rd = PS.get("rd", {}), qh = PS.get("qh", {});
    const decks = S.cat.items.filter(i => i.g === g && i.k === "slayt"), read = decks.filter(d => rd[d.id] && rd[d.id].ok).length;
    const tests = S.cat.items.filter(i => i.g === g && i.k === "test" && !i.cx && !i.nb), nQ = tests.reduce((a, t) => a + (t.n || 0), 0), ids = new Set(tests.map(t => t.id));
@@ -880,7 +987,7 @@ index bfaa0eb..b8a7d29 100644
    return { decks: decks.length, read, nQ, solved };
  }
  const prepLine = (p, short) => [p.decks ? p.read + "/" + p.decks + " deste okundu" : "", p.nQ ? p.solved + "/" + p.nQ + " soru çözüldü" : short ? "" : "henüz test yok"].filter(Boolean).join(" · ");
-@@ -1314,50 +1436,232 @@ function syncHint() {
+@@ -1314,50 +1517,232 @@ function syncHint() {
    return '<div class="card tile synch" id="synch"><span class="big">' + icon("rep") + '</span><span class="txt"><b>Senkron kapalı</b><span class="muted small">İlerlemen yalnız bu cihazda. Başka cihazda da çalışıyorsan anahtarı Ayarlar’dan bir kez gir; aynı adla açtığın profil birleşir.</span></span>'
      + '<span class="row-btns"><a class="btn" href="#/ayarlar">Ayarlar</a><button class="btn ghost" id="syhx">Gerek yok</button></span></div>';
  }
@@ -1124,7 +1231,7 @@ index bfaa0eb..b8a7d29 100644
    plBind(main(), () => { const sc = main().scrollTop; viewHome(); main().scrollTop = sc; });
    $$("[data-xp]").forEach(b => b.onclick = () => { const X = EXP[+b.dataset.xp]; if (!X) return; sheet("<h3>" + esc(X.t) + '</h3><div class="xbtns">' + X.h + '</div><div class="row-btns" style="margin-top:10px"><button class="btn ghost" data-close>Kapat</button></div>'); bindOff(); });
    const sx = $("#syhx"); if (sx) sx.onclick = () => { LS.set("ml.syh", 1); $("#synch").remove(); };
-@@ -1369,8 +1673,8 @@ function updCard() {
+@@ -1369,8 +1754,8 @@ function updCard() {
    const news = seen == null || vcmp(seen, VERSION) > 0 ? CHANGES.slice(0, 1) : CHANGES.filter(c => vcmp(c.v, seen) > 0);   // 14 Ara: 2.4–2.5.1 tek 2.3 notunda birleşti; onları görmüş cihaz 2.3 notunu yine görür   // ilk kez açan cihaz yalnız son sürümü görür
    if (!news.length) return "";
    return '<div class="card upd" id="updc"><div class="uh"><span class="k">Yeni sürüm</span><b>MedLock ' + VERSION + '</b><button class="ibtn" id="updx" aria-label="Kapat">' + icon("close") + "</button></div>"
@@ -1135,7 +1242,7 @@ index bfaa0eb..b8a7d29 100644
  }
  function bindUpd() {
    const done = () => { LS.set("ml.seenv", VERSION); const c = $("#updc"); if (c) c.remove(); };
-@@ -1436,12 +1740,13 @@ function plDone(x) {
+@@ -1436,12 +1821,13 @@ function plDone(x) {
    return plQ(x.d, x.id) >= PL_Q;
  }
  function plRow(x, opt) {
@@ -1153,7 +1260,7 @@ index bfaa0eb..b8a7d29 100644
  function plBind(root, redraw) {
    $$("[data-plk]", root).forEach(b => b.onclick = () => {
      const X = PS.get("pl", {}), x = X[b.dataset.plk]; if (!x) return;
-@@ -1450,28 +1755,58 @@ function plBind(root, redraw) {
+@@ -1450,28 +1836,58 @@ function plBind(root, redraw) {
      if (done && !x.ok) return toast("Okudun ya da " + PL_Q + "+ soru çözdün, bitmiş sayılıyor");
      plSet(b.dataset.plk, Object.assign({}, x, { ok: x.ok ? 0 : 1, at: Date.now() })); redraw();
    });
@@ -1226,7 +1333,7 @@ index bfaa0eb..b8a7d29 100644
    const cp = $("#plcp"); if (cp) cp.onclick = () => {
      const X = Object.assign({}, PS.get("pl", {})), now = Date.now(); let i = 0;
      days.forEach(d => plDay(addDays(d, -7)).forEach(x => { X["p" + (now + i++).toString(36)] = { d, id: x.id, at: now, at0: now + i }; }));
-@@ -1481,12 +1816,12 @@ function viewPlan(q) {
+@@ -1481,12 +1897,12 @@ function viewPlan(q) {
  function planAddSheet(d, redraw) {
    const K = S.cat.kurullar.filter(k => S.cat.items.some(i => i.g === k.id && i.k === "slayt"));
    const gs = K.map(k => k.id).concat(specialGs().filter(g => S.cat.items.some(i => i.g === g && i.k === "slayt")));
@@ -1241,7 +1348,7 @@ index bfaa0eb..b8a7d29 100644
    const draw = () => {
      const decks = S.cat.items.filter(i => i.g === g && i.k === "slayt");
      const cs = Array.from(new Set(decks.map(i => i.c)));
-@@ -1494,10 +1829,12 @@ function planAddSheet(d, redraw) {
+@@ -1494,10 +1910,12 @@ function planAddSheet(d, redraw) {
      $("#plk", bg).innerHTML = gs.length > 1 ? '<div class="chips">' + gs.map(x => '<button class="chip' + (x === g ? " on" : "") + '" data-g="' + x + '">' + (kurulById(x).no ? "Kurul " + kurulById(x).no : "Ortak") + "</button>").join("") + "</div>" : "";
      $("#plc", bg).innerHTML = '<div class="chips">' + cs.map(x => '<button class="chip' + (x === c ? " on" : "") + '" data-c="' + esc(x) + '"><i class="cdot" style="background:' + ccol(x) + '"></i>' + esc(x) + "</button>").join("") + "</div>";
      const ds = decks.filter(i => i.c === c).sort((a, b) => (a.d || "").localeCompare(b.d || ""));
@@ -1256,7 +1363,7 @@ index bfaa0eb..b8a7d29 100644
    };
    draw();
    $("#plok", bg).onclick = () => {
-@@ -1509,10 +1846,10 @@ function planAddSheet(d, redraw) {
+@@ -1509,10 +1927,10 @@ function planAddSheet(d, redraw) {
  }
  // Ana sayfadaki Bugün kartı: bugünün planı ve dünden kalanlar
  function planToday() {
@@ -1271,7 +1378,7 @@ index bfaa0eb..b8a7d29 100644
      + (left.length ? '<a class="plleft" href="#/plan">' + left.length + " konu önceki günlerden kaldı ›</a>" : "") + "</div>";
  }
  
-@@ -1553,6 +1890,7 @@ function viewKurul(g) {
+@@ -1553,6 +1971,7 @@ function viewKurul(g) {
    if (!k) return notFound();
    setNav("k:" + g);
    const cs = coursesOf(g);
@@ -1279,7 +1386,7 @@ index bfaa0eb..b8a7d29 100644
    const cx = cxGroups().find(x => x.g === g);
    main().innerHTML = bar({ title: k.no ? "Kurul " + k.no + " · " + k.name : k.name, crumb: crumbFor(g, null, "dn"), back: "#/lib" })
      + '<div class="page">' + (k.start ? '<p class="muted small" style="margin:0 0 6px">' + fdate(k.start, true) + " – " + fdate(k.end, true) + (k.end >= today() ? " · kurul sınavına " + dayDiff(today(), k.end) + " gün" : "") + "</p>" : "")
-@@ -1564,8 +1902,9 @@ function viewKurul(g) {
+@@ -1564,8 +1983,9 @@ function viewKurul(g) {
        const rd = PS.get("rd", {}), dk = o.items.filter(i => i.k === "slayt"), rdn = dk.filter(d => rd[d.id] && rd[d.id].ok).length;
        const nq = o.items.filter(i => i.k === "test" && !i.cx && !i.nb).reduce((a, t) => a + (t.n || 0), 0);
        const cnt = (dk.length ? "<span><b>" + dk.length + "</b> konu</span>" : "<span><b>" + o.items.length + "</b> dosya</span>") + (nq ? "<span><b>" + nq + "</b> soru</span>" : "") + (rdn ? "<span>" + rdn + "/" + dk.length + " okundu</span>" : "");
@@ -1291,7 +1398,7 @@ index bfaa0eb..b8a7d29 100644
      }).join("") + "</div>" : '<div class="card empty">Bu kurula henüz içerik eklenmedi. Ders dosyaları Drive’a yüklendikçe burada görünecek.</div>')
      + (cx ? '<h2 class="sec" id="sec-cikmis">Çıkmışlar</h2><div class="card list"><a class="it" href="#/cikmis?g=' + g + '">' + kindBox("cikmis") + '<div class="txt"><div class="t">Kurul ' + esc(k.no) + ' çıkmışları</div><div class="m"><span>' + cx.rows.map(r => esc(r.c)).join(" · ") + "</span></div></div>" + icon("chev", "chev") + "</a></div>" : "")
      + "</div>";
-@@ -1578,10 +1917,11 @@ function kurulSection(g, kind, title, id) {
+@@ -1578,10 +1998,11 @@ function kurulSection(g, kind, title, id) {
    return its.length ? '<h2 class="sec" id="sec-' + id + '">' + title + '</h2><div class="card list">' + its.map(it => itemRow(it, { prefix: 1, noHoca: 1 })).join("") + "</div>" : "";
  }
  // Okuma durumu: rd[id] = {p: son sayfa, m: en ileri sayfa, ok: okundu işareti}
@@ -1304,7 +1411,7 @@ index bfaa0eb..b8a7d29 100644
    o.at = Date.now(); R[id] = o; PS.set("rd", R); return o;
  }
  const cxDeckN = deck => S.cat.items.filter(t => t.k === "test" && t.cx).reduce((a, t) => a + ((t.dk || []).find(d => d[0] === deck) || [0, 0])[1], 0);
-@@ -1589,7 +1929,7 @@ function rdTag(it) {
+@@ -1589,7 +2010,7 @@ function rdTag(it) {
    const o = PS.get("rd", {})[it.id];
    return o && o.ok ? '<span class="tag ok">' + icon("check") + "okundu</span>" : o && o.m > 1 ? '<span class="tag">' + (it.k === "slayt" ? "slayt " : "s. ") + o.m + "/" + it.n + "</span>" : "";
  }
@@ -1313,7 +1420,7 @@ index bfaa0eb..b8a7d29 100644
    const k = kurulById(g);
    const items = courseItems(g, cs);
    if (!k || !items.length) return notFound();
-@@ -1619,27 +1959,59 @@ function viewCourse(g, cs) {
+@@ -1619,27 +2040,59 @@ function viewCourse(g, cs) {
      return '<div class="kgrp"><div class="kh"><b>' + esc(title) + "</b>" + (extra || "") + '</div><div class="card list">' + vis.map(it => itemRow(it, { noHoca: !!F.h || plain(), tag: it.k === "slayt" || it.k === "not" || it.k === "ozet" ? rdTag(it) : "" })).join("") + "</div></div>";
    };
    const plain = () => F.by === "konu" && !qf() && !F.k && !F.h;   // süzgeç yoksa konu kartları
@@ -1390,7 +1497,7 @@ index bfaa0eb..b8a7d29 100644
      } else if (F.by === "konu") {
        rows = groups.sort((a, b) => (b.d.d || "").localeCompare(a.d.d || "")).map(G => {
          const n = deckQn(G.d.id), cx = cxDeckN(G.d.id);
-@@ -1660,10 +2032,11 @@ function viewCourse(g, cs) {
+@@ -1660,10 +2113,11 @@ function viewCourse(g, cs) {
        + (hocas.length > 1 ? '<div class="flabel">Hoca</div><div class="chips">' + chip("h", "", "Tümü", items.length) + hocas.map(h => chip("h", h, h, items.filter(i => i.h === h).length)).join("") + "</div>" : "")
        + (kinds.length > 1 ? '<div class="flabel">Tür</div><div class="chips">' + chip("k", "", "Tümü", null) + kinds.map(kk => chip("k", kk, KIND[kk].l, items.filter(i => i.k === kk && (!F.h || i.h === F.h)).length)).join("") + "</div>" : "");
      const pend = (S.cat.todo || []).filter(t => t.g === g && slug(t.c) === cs && (!F.k || t.kind === F.k) && (!F.h || t.h === F.h));
@@ -1403,7 +1510,7 @@ index bfaa0eb..b8a7d29 100644
    };
    // Ders içi arama: başlıkları süzer, slayt ve notların içinde geçen sayfaları da gösterir
    let tq = 0;
-@@ -1676,26 +2049,20 @@ function viewCourse(g, cs) {
+@@ -1676,26 +2130,20 @@ function viewCourse(g, cs) {
    };
    const chip = (f, v, l, n) => '<button class="chip' + (F[f] === v ? " on" : "") + '" data-f="' + f + '" data-v="' + esc(v) + '">' + esc(l) + (n != null ? '<span class="n">' + n + "</span>" : "") + "</button>";
    const toolsOn = () => F.t || !plain();
@@ -1435,7 +1542,7 @@ index bfaa0eb..b8a7d29 100644
      box.innerHTML = '<div class="kgrp bank"><div class="kh"><b>Soru bankası</b><span class="muted small">' + (all ? all.length + " soru, bütün testlerden" : "bütün testlerden") + '</span></div><div class="card list">'
        + R.sort((x, y) => (y[0].d || "").localeCompare(x[0].d || "")).map(([d, L, n]) => { const st = L ? bankStat(L) : null, pc = st && st.n ? Math.round(100 * st.done / st.n) : 0;
          return '<button type="button" class="it bkr" data-bq="' + d.id + '">' + kindBox("test") + '<div class="txt"><div class="t">' + esc(d.t) + '</div><div class="m"><span>' + (L ? L.length : n) + " soru</span>" + (st ? "<span>çözdüğün " + st.done + (st.done ? " · " + st.ok + " doğru" : "") + "</span>" : "") + "</div>"
-@@ -1713,13 +2080,19 @@ function viewCourse(g, cs) {
+@@ -1713,13 +2161,19 @@ function viewCourse(g, cs) {
    $("#bank").addEventListener("click", e => { const b = e.target.closest("[data-bq]"); if (b) openBank(b.dataset.bq); });
    $("#rows").addEventListener("click", e => {
      const h = e.target.closest("[data-hvs]"), x = e.target.closest("[data-cxs]"), bq = e.target.closest("[data-bq]");
@@ -1457,7 +1564,7 @@ index bfaa0eb..b8a7d29 100644
    bankPool(g, c).then(m => { BK = m; if ($("#rows")) render(); }).catch(() => {});
  }
  
-@@ -1800,6 +2173,159 @@ async function deckCxSheet(d) {
+@@ -1800,6 +2254,159 @@ async function deckCxSheet(d) {
  function hvSheet(it, p) {
    sheet("<h3>Hoca derste vurguladı</h3>" + hvRows(it, hvList(it, p)) + '<p class="muted small">Ders kaydının yapay zekâ dökümünden; döküm birebir değil, slaytla karşılaştırılarak yazıldı.</p><div class="row-btns" style="margin-top:10px"><button class="btn" data-close>Kapat</button></div>');
  }
@@ -1617,7 +1724,7 @@ index bfaa0eb..b8a7d29 100644
  function mountDoc(el, it, page, opts) {
    opts = opts || {};
    const hl = new Set(opts.highlight || []);
-@@ -1811,7 +2337,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1811,7 +2418,7 @@ function mountDoc(el, it, page, opts) {
      // sayfa numarası ve "soruyla ilgili" etiketi görselin üstüne değil altına yazılır
      html += '<figure class="pg' + ((it.r || 1.333) < 1 ? " portrait" : "") + (hl.has(p) ? " hl" : "") + '" data-p="' + p + '" style="--ar:' + (it.r || 1.333) + '"><div class="pgi"><div class="ph" style="--ar:' + (it.r || 1.333) + '">' + p + "</div>" + ((it.ln || {})[p] || []).map(l => '<button type="button" class="plk" data-go="' + l[4] + '" style="left:' + l[0] + "%;top:" + l[1] + "%;width:" + l[2] + "%;height:" + l[3] + '%" aria-label="Sayfa ' + l[4] + '"></button>').join("") + "</div>"
        + '<figcaption class="pn">' + p + " / " + it.n + (hl.has(p) ? ' <b class="hlt">' + (isEst(p) ? "tahmini sayfa" : "soruyla ilgili") + "</b>" : "") + hvBadge(it, p)
@@ -1626,7 +1733,7 @@ index bfaa0eb..b8a7d29 100644
    }
    el.innerHTML = html + (opts.foot || "");
    el.querySelectorAll("[data-hv]").forEach(b => b.onclick = e => { e.stopPropagation(); hvSheet(it, +b.dataset.hv); });
-@@ -1832,6 +2358,7 @@ function mountDoc(el, it, page, opts) {
+@@ -1832,6 +2439,7 @@ function mountDoc(el, it, page, opts) {
        const img = new Image(); img.alt = "Sayfa " + fig.dataset.p; img.decoding = "async"; img.src = u;
        await img.decode().catch(() => {});
        const ph = fig.querySelector(".ph"); if (ph) ph.replaceWith(img); else fig.querySelector(".pgi").prepend(img);
@@ -1634,7 +1741,7 @@ index bfaa0eb..b8a7d29 100644
      } catch (e) { fig.dataset.l = ""; const ph = fig.querySelector(".ph"); if (ph) ph.textContent = "Yüklenemedi · tekrar kaydır"; }
    };
    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadP(e.target); }), { root: el, rootMargin: "120% 0px" });
-@@ -1842,8 +2369,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1842,8 +2450,8 @@ function mountDoc(el, it, page, opts) {
      raf = 0;
      let p = 1;
      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2) p = it.n;
@@ -1645,7 +1752,7 @@ index bfaa0eb..b8a7d29 100644
      hlLbl();
    };
    const hlLbl = () => { const b = el.querySelector(".hli"); if (b) { const i = hls.filter(x => x <= curP).length; b.textContent = hls.includes(curP) || i ? String(i || 1) : "–"; } };
-@@ -1872,8 +2399,8 @@ function mountDoc(el, it, page, opts) {
+@@ -1872,8 +2480,8 @@ function mountDoc(el, it, page, opts) {
    const onScroll = () => { ancTake(); if (!raf) raf = requestAnimationFrame(calc); };
    el.addEventListener("scroll", onScroll, { passive: true });
    figs.forEach(f => io.observe(f));
@@ -1656,7 +1763,7 @@ index bfaa0eb..b8a7d29 100644
    el.querySelectorAll("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.closest(".pg").dataset.p, t = +b.dataset.go; goto(t); toast("Sayfa " + t, "Listeye dön", () => goto(f), 6000); });
    el.querySelectorAll("[data-hn]").forEach(b => b.onclick = () => {
      const d = +b.dataset.hn, t = d > 0 ? hls.find(x => x > curP) : hls.slice().reverse().find(x => x < curP);
-@@ -1882,9 +2409,13 @@ function mountDoc(el, it, page, opts) {
+@@ -1882,9 +2490,13 @@ function mountDoc(el, it, page, opts) {
    const reload = p => {
      const f = el.querySelector('[data-p="' + p + '"]'); if (!f) return;
      const img = f.querySelector("img"); if (img) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); img.replaceWith(ph); }
@@ -1672,7 +1779,7 @@ index bfaa0eb..b8a7d29 100644
  }
  /* ---------- sayfa notları (1.8): slayt/not sayfasına açıklayıcı not; "Arkadaşım da görsün" ise senkronla öbür profile gider ----------
     profilde sn {nid: {d, p, txt, vis: "acik"|"gizli", at, del?}}; arkadaşınkiler cihazda ml.osn (senkron yazar). Açık/kapalı durumu cihazda ml.sno. */
-@@ -1906,10 +2437,10 @@ function bindNotes(root, it, redraw) {
+@@ -1906,10 +2518,10 @@ function bindNotes(root, it, redraw) {
    $$(".pnote", root).forEach(d => d.ontoggle = () => { const S0 = new Set(LS.get("ml.sno", []) || []); if (d.open) S0.add(d.dataset.nid); else S0.delete(d.dataset.nid); LS.set("ml.sno", Array.from(S0).slice(-400)); });
    $$("[data-ne]", root).forEach(b => b.onclick = e => { e.stopPropagation(); const n = PS.get("sn", {})[b.dataset.ne]; if (n) noteSheet(it, n.p, b.dataset.ne, redraw); });
  }
@@ -1685,7 +1792,7 @@ index bfaa0eb..b8a7d29 100644
      + '<label class="chk"><input type="checkbox" id="nsh"' + (share ? " checked" : "") + "> Arkadaşım da görsün (senkronla gider)</label>"
      + '<div class="row-btns"><button class="btn primary" id="nok">' + icon("check") + "Kaydet</button>" + (cur ? '<button class="btn" id="ndel">Sil</button>' : "") + '<button class="btn ghost" data-close>Vazgeç</button></div>');
    const ta = $("#ntx", bg); setTimeout(() => ta.focus(), 60);
-@@ -1925,6 +2456,22 @@ function noteSheet(it, p, nid, redraw) {
+@@ -1925,6 +2537,22 @@ function noteSheet(it, p, nid, redraw) {
    const del = $("#ndel", bg);
    if (del) del.onclick = () => { const X = Object.assign({}, PS.get("sn", {})); X[nid] = { del: 1, at: Date.now() }; PS.set("sn", X); bg.close(); redraw && redraw(); toast("Not silindi"); };
  }
@@ -1708,7 +1815,7 @@ index bfaa0eb..b8a7d29 100644
  /* ---------- cihaza indir: sayfa görsellerinden PDF (cihazda yapılır, internete bir şey gitmez) ---------- */
  async function docPDF(it, prog) {
    const E = new TextEncoder(), parts = [], off = [];
-@@ -1973,14 +2520,14 @@ function viewDoc(id, page, q) {
+@@ -1973,14 +2601,14 @@ function viewDoc(id, page, q) {
    const it = S.byId[id];
    if (!it || it.k === "test" || it.k === "kart") return notFound();
    if (docRes) { if (decodeURIComponent(docRes) === id) { page = 0; q = new URLSearchParams(); } docRes = null; }
@@ -1726,7 +1833,7 @@ index bfaa0eb..b8a7d29 100644
    }) + '<div class="doc" id="doc" tabindex="-1"></div></div>';
    const rel = S.cat.items.filter(t => t.k === "test" && (t.dk || []).some(d => d[0] === it.id));
    const first = !PS.get("rd", {})[it.id], nq = deckQn(it.id), canRead = it.k !== "cikmis" && it.k !== "soru";
-@@ -1996,9 +2543,11 @@ function viewDoc(id, page, q) {
+@@ -1996,9 +2624,11 @@ function viewDoc(id, page, q) {
    const hl = hraw.map(x => +x.replace("~", "")).filter(Boolean), hest = new Set(hraw.filter(x => x[0] === "~").map(x => +x.slice(1)));
    // Sorudan/aramadan işaretli sayfaya gelindiyse (h=) kaldığın yer değişmesin; oradan okumaya devam edilirse (4. ayrı sayfa) yazılır
    const seenP = new Set([page]); let saveT = 0, pend = 0;
@@ -1739,7 +1846,7 @@ index bfaa0eb..b8a7d29 100644
      onNotes: N => {
        const box = $("#dnotes"); if (!box) return;
        const L = Object.keys(N).map(Number).sort((a, b) => a - b).flatMap(p => N[p]);
-@@ -2006,14 +2555,14 @@ function viewDoc(id, page, q) {
+@@ -2006,14 +2636,14 @@ function viewDoc(id, page, q) {
        $$("[data-nj]", box).forEach(b => b.onclick = () => { const p = +b.dataset.nj; V && V.goto(p, true); });
      },
      onPage: p => {
@@ -1757,7 +1864,7 @@ index bfaa0eb..b8a7d29 100644
    if (resumed > 1) toast("Kaldığın yerden: " + (it.k === "slayt" ? "slayt " : "sayfa ") + resumed, "Başa dön", () => V.goto(1), 5000);
    trkSet(it.c); S.cleanup.push(() => trkSet(""));
    // 1.8: bilgisayarda ok tuşlarıyla sayfa atlama (← → her zaman, PageUp/PageDown; slaytta ↑ ↓ da; Home/End)
-@@ -2023,8 +2572,8 @@ function viewDoc(id, page, q) {
+@@ -2023,8 +2653,8 @@ function viewDoc(id, page, q) {
      if ($(".sheet-bg")) return;
      const k = e.key, ud = it.k === "slayt" && (S.zoom || 1) === 1;
      let to = 0;
@@ -1768,7 +1875,7 @@ index bfaa0eb..b8a7d29 100644
      else if (k === "Home") to = 1; else if (k === "End") to = it.n;
      if (!to) return;
      e.preventDefault();
-@@ -2035,6 +2584,12 @@ function viewDoc(id, page, q) {
+@@ -2035,6 +2665,12 @@ function viewDoc(id, page, q) {
    S.cleanup.push(() => document.removeEventListener("keydown", onKey));
    fsBind();
    $("#dlb").onclick = () => docDownload(it, $("#dlb"));
@@ -1781,7 +1888,7 @@ index bfaa0eb..b8a7d29 100644
    $$("[data-hvp]").forEach(b => b.onclick = () => V.goto(+b.dataset.hvp, true));
    S.cleanup.push(() => { clearTimeout(saveT); if (pend) saveRd(pend); V.destroy(); });   // sayfa değişir değişmez çıkıldıysa da yaz
    // Okudum işareti ve deste testi (sayfaların sonunda)
-@@ -2119,7 +2674,7 @@ function openSlide(docId, pages, est, start, qid) {
+@@ -2119,7 +2755,7 @@ function openSlide(docId, pages, est, start, qid) {
    pane.innerHTML = '<div class="shead"><button class="ibtn" data-sclose aria-label="Kapat">' + icon(innerWidth < 900 ? "back" : "close") + '</button><div class="t">' + esc(it.t)
      + "<small>" + (est === true ? "Tahmini " : "") + (it.k === "slayt" ? "slayt " : "sayfa ") + esc(pages.length > 6 ? pages.length + " sayfa işaretli" : pages.map(p => (isEst(p) && est instanceof Set ? "~" : "") + p).join(", ")) + " · " + esc(it.c) + '</small></div><button type="button" class="ibtn" data-szoom title="Yakınlaştır" aria-label="Yakınlaştır">' + icon("zoom") + '</button><button type="button" class="ibtn" data-sfull title="Tam ekran">' + icon("expand") + '</button></div><div class="doc"></div>';
    const butun = () => {
@@ -1790,7 +1897,7 @@ index bfaa0eb..b8a7d29 100644
      paneZoom(pane, start, (it.qb || {})[qid], (PS.get("rot", {})[it.x + "/" + start] || {}).a);
    };
    if (kes) paneCrop(pane, it, start, kes, butun); else butun();
-@@ -2254,6 +2809,7 @@ function closeSlide(fromPop) {
+@@ -2254,6 +2890,7 @@ function closeSlide(fromPop) {
    if (!p || p.hidden) return;
    if (p._full) spFull(p, false, fromPop === true);
    if (p._v) { p._v.destroy(); p._v = null; }
@@ -1798,7 +1905,7 @@ index bfaa0eb..b8a7d29 100644
    if (p.dataset.float) p.remove(); else { p.hidden = true; p.innerHTML = ""; }
    if (fromPop !== true && slideTok) { const t = slideTok; slideTok = null; ovDone(t); }
  }
-@@ -2273,6 +2829,8 @@ function fsAnchor() {
+@@ -2273,6 +2910,8 @@ function fsAnchor() {
    const go = () => { const t2 = d.getBoundingClientRect().top, r2 = pg.getBoundingClientRect(); d.scrollTop += (r2.top + f * r2.height) - t2; };
    return () => { go(); requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 800); };
  }
@@ -1807,7 +1914,7 @@ index bfaa0eb..b8a7d29 100644
  function fsFrame(on) { const fr = $(".tpane iframe"); try { if (fr && fr.contentDocument) fr.contentDocument.documentElement.classList.toggle("mlfs", on); } catch (e) {} }
  function fsEnter() {
    if (FS) return;
-@@ -2306,6 +2864,7 @@ function fsExit(fromPop) {
+@@ -2306,6 +2945,7 @@ function fsExit(fromPop) {
    f.x.remove(); if (f.z) f.z.remove(); { const zp = document.getElementById("zmp"); if (zp) zp.remove(); } fsFrame(false);
    if (document.fullscreenElement) { try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
    if (!fromPop) ovDone(f.tok); else { const i = OV.indexOf(f.tok); if (i >= 0) OV.splice(i, 1); }
@@ -1815,7 +1922,7 @@ index bfaa0eb..b8a7d29 100644
  }
  function fsReq() { try { const de = document.documentElement, p = de.requestFullscreen && de.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
  // Başka uygulamaya geçince Android tam ekranı kendisi kapatır. Bu bir "çıkış" değil: görünüm tam ekran kalır,
-@@ -2315,9 +2874,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
+@@ -2315,9 +2955,7 @@ function fsDisarm(f) { if (f && f.arm) { f.arm.forEach(([d, g]) => { try { d.rem
  function fsRearm() {
    if (!FS || FS.arm || document.fullscreenElement) return;
    const f = FS, g = () => { fsDisarm(f); if (FS === f && !document.fullscreenElement) fsReq(); };
@@ -1826,7 +1933,7 @@ index bfaa0eb..b8a7d29 100644
  }
  document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (document.visibilityState === "visible" && FS && FS.lost) fsRearm(); });
  // 2.6.3: tam ekrandayken yanda Gemini açılıp kapanınca Android üstte (durum çubuğunun yerinde) gri şerit bırakıyor; pencere eski
-@@ -2327,8 +2884,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
+@@ -2327,8 +2965,7 @@ document.addEventListener("visibilitychange", () => { visAt = Date.now(); if (do
  let FW = null, FWR = false;                                      // FW: tam ekranın asıl ölçüsü, FWR: tazeleme sürüyor
  function fwArm() {
    if (!FW || FW.arm || FWR) return;
@@ -1836,22 +1943,26 @@ index bfaa0eb..b8a7d29 100644
    let tx = 0, ty = 0, el = null;
    const ts = e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; el = null; };
    const tm = e => {
-@@ -2402,8 +2958,14 @@ window.MLBridge = function (win) {
+@@ -2402,9 +3039,17 @@ window.MLBridge = function (win) {
    win.addEventListener("click", e => {
      const fz = e.target.closest && e.target.closest("[data-mlfz],[data-mlfs],[data-mlfsave],[data-mlfedit],[data-mlfgz]");
      if (fz) { e.preventDefault(); return fbClick(C, fz); }
 +    const nb = e.target.closest && e.target.closest("[data-nd]");
 +    if (nb) { e.preventDefault(); return ndTap(nb); }
      const rb = e.target.closest && e.target.closest("[data-mlr]");
-     if (rb) { e.preventDefault(); return reportQ(C, rb.dataset.mlr); }
+-    if (rb) { e.preventDefault(); return reportQ(C, rb.dataset.mlr); }
++    if (rb) { e.preventDefault(); return reportQ(C, rb.dataset.mlr, rb.dataset.mlv === undefined ? -1 : +rb.dataset.mlv); }
 +    const a3 = e.target.closest && e.target.closest("[data-a3]");
 +    if (a3) { e.preventDefault(); return openAtlas(a3.dataset.a3, a3.dataset.a3t); }
 +    const yb = e.target.closest && e.target.closest("[data-yr]");
 +    if (yb) { e.preventDefault(); const box = yb.closest("[data-yk]"), Y = C.yr && C.yr[box.dataset.yk]; if (Y && yb.dataset.yr === "sor") return sorSoru(Y); if (Y && yrdTap(yb, "q|" + Y.qid, Y.ui, { t: Y.t, c: Y.c })) box.innerHTML = yrdQ(Y) + (sorVar() ? SORAC : ""); return; }
      const gb = e.target.closest && e.target.closest("[data-mlg]");
++    const zb = e.target.closest && e.target.closest("[data-bz]");
++    if (zb) { e.preventDefault(); const kt = zb.closest("[data-bzk]"), B = kt && C.bz && C.bz[kt.dataset.bzk]; if (B) { bzCevap(B, +zb.dataset.bz); kt.innerHTML = bzHTML(B, 1); } return; }
      if (gb) { e.preventDefault(); guessAdd(C, gb.dataset.mlg); gb.outerHTML = '<span class="ml-rep ml-gsd">Tekrar listesine eklendi · yarın sorulacak</span>'; return; }
      const ob = e.target.closest && e.target.closest("[data-mlo]");
-@@ -2412,7 +2974,7 @@ window.MLBridge = function (win) {
+     if (ob) { e.preventDefault(); return navTo("#/d/" + ob.dataset.mlo + "/" + (ob.dataset.mlp || 1) + "?h=" + (ob.dataset.mlp || 1)); }
+@@ -2412,7 +3057,7 @@ window.MLBridge = function (win) {
      if (!b) return;
      e.preventDefault();
      if (b.dataset.mln) { const r = C.blob.refs[b.dataset.ml]; if (r) openNot(r[0], r[1], C.byQ[b.dataset.ml]); }
@@ -1860,44 +1971,61 @@ index bfaa0eb..b8a7d29 100644
      else if (b.dataset.mlh) {
        const h = b.dataset.mlh.split(",");
        openSlide(b.dataset.mld, h.map(x => +x.replace("~", "")), new Set(h.filter(x => x[0] === "~").map(x => +x.slice(1))), +b.dataset.mlp);
-@@ -2449,6 +3011,14 @@ window.MLBridge = function (win) {
+@@ -2449,7 +3094,23 @@ window.MLBridge = function (win) {
        }).join("");
        return '<div class="panel"><h2>Bakman gereken slaytlar</h2><div class="ml-decks">' + rows + '</div><p class="ml-note">Numaraya dokununca deste o sayfada açılır; bu destedeki bütün işaretli sayfalar vurgulu olur, üstteki ‹ › ile aralarında geçersin. Kesikli çerçeveli (~) numaralar tahminidir.</p></div>';
      },
-+    // çalışma yardımcısı: a seçilen şık, om şık işaretleri (motor şıkları karıştırmaz: harf = asıl sıra)
-+    yrd(qid, a, om) {
+-    rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
++    // hesap sorusunda bu denemede kaçıncı çeşit (-1 = asıl sayılar). Çıkmışlar açılınca hep asıl sayılar
++    vr(qid) { return C.it.cx || C.it.cxl || /^#\/cikmis/.test(C.it.back || "") ? -1 : vrNo(C.src ? C.src[qid].slice(C.src[qid].indexOf("|") + 1) : qid, C.byQ[qid]); },
++    ip(q, n) { return ipHTML(q, n); },
++    benzer(qid) {
++      const w = C.bzw && C.bzw.get(qid); if (!w) return ""; const M = C.bz || (C.bz = {}), kk = x => (C.src ? C.src[x] : C.it.id + "|" + x);
++      if (M[qid] === undefined) { M[qid] = null; bzBul(kk(qid), new Set(Object.keys(C.byQ).map(kk))).then(B => { if (!B) return; M[qid] = bzHazir(B, w, kk(qid)); const e = Array.from(win.document.querySelectorAll("[data-bzk]")).find(x => x.dataset.bzk === qid); if (e) e.innerHTML = bzHTML(M[qid], 1); }).catch(e => logErr(e, "benzer soru")); }
++      return '<div data-bzk="' + esc(qid) + '">' + (M[qid] ? bzHTML(M[qid], 1) : "") + "</div>";
++    },
++    // çalışma yardımcısı: a seçilen şık, om şık işaretleri (motor şıkları karıştırmaz: harf = asıl sıra), v çeşit
++    yrd(qid, a, om, v) {
 +      const r = C.blob.refs[qid] || [""]; if (!YB[r[0]] && !sorVar()) return "";
 +      const [tid, id] = C.src && C.src[qid] ? C.src[qid].split("|") : [C.it.id, qid], M = C.yr || (C.yr = {}), it = S.byId[tid] || C.it;
-+      const Y = M[qid] = Object.assign(M[qid] || { ui: { acik: 0, ac: [] } }, { dk: r[0], qid: id, tid, q: C.byQ[qid], r: { sec: a === undefined ? null : a, om: om || {} }, harf: i => "ABCDE"[i], t: it.t, c: it.c });
++      const Y = M[qid] = Object.assign(M[qid] || { ui: { acik: 0, ac: [] } }, { dk: r[0], qid: id, tid, q: vrQ(C.byQ[qid], v), r: { sec: a === undefined ? null : a, om: om || {} }, harf: i => "ABCDE"[i], t: it.t, c: it.c });
 +      const h = yrdQ(Y) + (sorVar() ? SORAC : ""); return h ? '<div class="yrd" data-yk="' + esc(qid) + '">' + h + "</div>" : "";
 +    },
 +    neden(qid, a) { return ndHTML(C.src ? C.src[qid] : C.it.id + "|" + qid, a, C.byQ[qid]); },
-     rep(qid) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '">⚑ Hata bildir</button>'; },
++    rep(qid, v) { return '<button type="button" class="ml-rep" data-mlr="' + esc(qid) + '"' + (v >= 0 ? ' data-mlv="' + v + '"' : "") + ">⚑ Hata bildir</button>"; },
      fb(run, ok, n) { return fbPanel(C, run, ok, n); },
      save(state) { onEngineSave(C, state); },
-@@ -2523,10 +3093,12 @@ function onEngineSave(C, st) {
-     const key = C.src ? C.src[id] : C.it.id + "|" + id;
+   };
+@@ -2520,20 +3181,23 @@ function onEngineSave(C, st) {
+   if (!r.srsd) r.ids.forEach(id => {                // srsd: bitmiş deneme bir kez işlenir; sonradan açılınca tekrar listesine dokunmaz
+     const q = C.byQ[id], a = r.ans[id];
+     if (!q || a === undefined || !(r.finished || r.mode === "study")) return;
+-    const key = C.src ? C.src[id] : C.it.id + "|" + id;
++    const key = C.src ? C.src[id] : C.it.id + "|" + id, ip = !!(r.ip && r.ip[id]), v = r.vs && r.vs[id] >= 0 ? r.vs[id] : -1; let yeni = false;
      if (r.mlc.indexOf(id) < 0) {
-       r.mlc.push(id); nNew++; chq = true;
+-      r.mlc.push(id); nNew++; chq = true;
 -      qhRecord(qh, key, a === q.a, { t: q.t, c: C.srcC ? C.srcC[id] : C.it.c });
-+      qhRecord(qh, key, a === q.a, { t: q.t, c: C.srcC ? C.srcC[id] : C.it.c, s: r.sn && r.sn[id], y: a, m: isYaz(r.om && r.om[id], r.uns && r.uns[id], q.a) });
++      r.mlc.push(id); nNew++; chq = yeni = true; if (q.vr) VRS[key.slice(key.indexOf("|") + 1)] = v;
++      qhRecord(qh, key, a === q.a && !ip, { t: q.t, c: C.srcC ? C.srcC[id] : C.it.c, s: r.sn && r.sn[id], y: a === q.a ? null : a, m: isYaz(r.om && r.om[id], r.uns && r.uns[id], q.a, ip), v: v + 1 });
 +      if (r.mode === "study" && !r.finished && done < r.ids.length) { const k0 = key, ok0 = a === q.a, c0 = C.srcC ? C.srcC[id] : C.it.c; setTimeout(() => yrCevap(ok0, k0, q, c0), 400); }
      }
      if (a === q.a) {                             // doğrular tekrar listesine girmez; "emin değilim" dediysen girer (Tahmin ettim gibi, yarın)
-       if ((r.uns && r.uns[id]) || (r.om && r.om[id] && Object.values(r.om[id]).includes("u"))) { const e = srs[key]; if (!(e && e.r === r.mlid)) { srs[key] = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { m: 0, due: addDays(td, 1), u: Date.now(), r: r.mlid }); ch = true; } }
+-      if ((r.uns && r.uns[id]) || (r.om && r.om[id] && Object.values(r.om[id]).includes("u"))) { const e = srs[key]; if (!(e && e.r === r.mlid)) { srs[key] = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { m: 0, due: addDays(td, 1), u: Date.now(), r: r.mlid }); ch = true; } }
++      if (ip || (r.uns && r.uns[id]) || (r.om && r.om[id] && Object.values(r.om[id]).includes("u"))) { const e = srs[key]; if (!(e && e.r === r.mlid)) { srs[key] = Object.assign({ b: 0, w: 0, t: Date.now() }, e, { m: 0, due: addDays(td, 1), u: Date.now(), r: r.mlid }); ch = true; } }
 +      else { const e = srs[key]; if (e && !e.m && e.due <= td && e.r !== r.mlid) { const y = Object.assign({}, e, { u: Date.now() }); tkIler(y, td); srs[key] = y; ch = true; } }
        return;
      }
      const e = srs[key];
-@@ -2534,6 +3106,7 @@ function onEngineSave(C, st) {
+     if (e && e.r === r.mlid) return;
      srs[key] = { b: 0, due: addDays(td, 1), w: (e ? e.w : 0) + 1, r: r.mlid, t: Date.now(), u: Date.now() };
-     ch = true;
+-    ch = true;
++    ch = true; if (yeni && r.mode === "study" && !r.finished && srs[key].w >= BZ) (C.bzw || (C.bzw = new Map())).set(id, srs[key].w);
    });
 +  if ((r.finished || (r.mode === "study" && done >= r.ids.length)) && !r.yro) { const eski = r.srsd; r.yro = 1; if (!eski && !r.re) setTimeout(() => yrTest(C, r), 900); }
    if (r.finished) r.srsd = 1;
    if (chq) { PS.set("qh", qh); PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), nNew)); }
    if (ch) { srsSave(srs); updateBadge(); }
-@@ -2544,6 +3117,7 @@ function onEngineSave(C, st) {
+@@ -2544,6 +3208,7 @@ function onEngineSave(C, st) {
      const M = PS.get("mix", null), x = M && (PS.get("mx", {}))[M.k];
      if (!x || x.del || !(r.re || x.r > r.mlid)) mxKeep(M, { ok, bad, done, n: r.ids.length, fin: !!r.finished, r: r.mlid });
    }
@@ -1905,7 +2033,7 @@ index bfaa0eb..b8a7d29 100644
  }
  /* 1.7: soru bankası, karma ve deste testlerinin sonuçları sen "Kaldır" diyene kadar saklanır (profilde mx) */
  const MX_MAX = 40;
-@@ -2583,10 +3157,10 @@ function mxMigrate() {
+@@ -2583,10 +3248,10 @@ function mxMigrate() {
  function mxListHTML(L, title) {
    if (!L.length) return "";
    return '<div class="mxl"><div class="flabel">' + esc(title || "Son çözdüklerin") + '<span class="muted small"> · sen kaldırana kadar durur</span></div>'
@@ -1918,7 +2046,7 @@ index bfaa0eb..b8a7d29 100644
  }
  function mxBind(root, redraw, closeFn) {
    $$("[data-mxo]", root).forEach(b => b.onclick = () => { const x = (PS.get("mx", {}))[b.dataset.mxo]; if (!x || !x.M) return; mixReplace(x.M); if (closeFn) closeFn(); navTo("#/t/mix?r=" + Date.now()); });   // ayrı adres: yığındaki eski deneme kaydına geri sarmasın
-@@ -2623,7 +3197,7 @@ async function viewTest(id) {
+@@ -2623,7 +3288,7 @@ async function viewTest(id) {
    }
    setNav("lib", true);
    main().innerHTML = '<div class="fill">' + bar({
@@ -1927,7 +2055,7 @@ index bfaa0eb..b8a7d29 100644
      actions: '<button class="ibtn" id="fsb" title="Tam ekran">' + icon("full") + "</button>" + (id === "mix" ? "" : '<button class="ibtn" id="tinfo" title="Testin kaynakları">' + icon("info") + "</button>"),
    }) + '<div class="tsplit"><div class="tpane"><div class="loading"><div><div class="spin"></div>Test açılıyor…</div></div></div><aside class="spane" id="spane" hidden></aside></div></div>';
    if (id === "mix") { const m = await mixBlob(PS.get("mix", null)); blob = m.blob; extra = { mix: 1, src: m.src, srcC: m.srcC }; }
-@@ -2631,6 +3205,7 @@ async function viewTest(id) {
+@@ -2631,6 +3296,7 @@ async function viewTest(id) {
      blob = await loadTest(it);
      blob = Object.assign({}, blob, { data: blob.data.map(q => { const t = tname(it.c, q.t); return t === q.t ? q : Object.assign({}, q, { t }); }) });
    }
@@ -1935,7 +2063,23 @@ index bfaa0eb..b8a7d29 100644
    const tpl = await engineTpl();
    if (parseHash().parts[1] !== id) return;
    const byQ = {}; blob.data.forEach(q => { byQ[q.id] = q; });
-@@ -2737,6 +3312,7 @@ function reportText() {
+@@ -2713,12 +3379,13 @@ function fbClick(C, el) {
+ /* ---------- hata bildirimleri ---------- */
+ const REASONS = [["key", "Cevap anahtarı yanlış"], ["q", "Soru ya da şıklar hatalı / eksik"], ["e", "Açıklama yanlış ya da eksik"], ["s", "Slayt bağlantısı yanlış"], ["x", "Başka bir şey"]];
+ const reasonLabel = k => (REASONS.find(r => r[0] === k) || REASONS[4])[1];
+-function reportQ(C, qid) {
++function reportQ(C, qid, v) {
+   let tid = C.it.id, oq = qid;
+   if (C.src && C.src[qid]) [tid, oq] = C.src[qid].split("|");
+   const it = S.byId[tid] || C.it, blob = S.tests[tid] || C.blob, qq = C.byQ[qid] || {};
+-  reportSheet({ tid, qid: oq, t: it.t, c: it.c, no: (blob.data || []).findIndex(x => x.id === oq) + 1, q: strip(qq.q) });
++  reportSheet({ tid, qid: oq, t: it.t, c: it.c, no: (blob.data || []).findIndex(x => x.id === oq) + 1, q: vrAd(v) + strip(vrQ(qq, v).q) });
+ }
++const vrAd = v => (v >= 0 ? "[yeni sayılar, çeşit " + (v + 1) + "] " : "");
+ function reportSheet(R) {
+   const key = R.tid + "|" + R.qid, old = PS.get("rep", {})[key], cur = old && !old.x ? old : null;
+   const bg = sheet('<h3>Hata bildir</h3><p class="muted small">' + esc(R.c + " · " + R.t + (R.no > 0 ? " · " + R.no + ". soru" : "")) + '</p><p class="rq">' + esc((R.q || "").slice(0, 220)) + "</p>"
+@@ -2737,6 +3404,7 @@ function reportText() {
    const reps = openReps(), errs = LS.get("ml.errs", []);
    const L = ["MedLock hata bildirimleri · " + (P.name || "") + " · " + fdate(today(), true) + " · sürüm " + (APPV || "?"), ""];
    reps.forEach((r, i) => {
@@ -1943,7 +2087,7 @@ index bfaa0eb..b8a7d29 100644
      if (r.k === "fb") {
        L.push((i + 1) + ") Test yorumu · " + r.c + " · " + r.t + " [" + r.tid + "]" + (r.sc ? " · sonuç " + r.sc : ""));
        if (r.z) L.push("   Zorluk: " + r.z); if (r.s && r.s.length) L.push("   Sorular: " + r.s.join(", ")); if (r.n) L.push("   Not: " + r.n); L.push(""); return;
-@@ -2744,6 +3320,7 @@ function reportText() {
+@@ -2744,6 +3412,7 @@ function reportText() {
      L.push((i + 1) + ") " + r.c + " · " + r.t + " [" + r.tid + " / " + r.qid + (r.no > 0 ? ", " + r.no + ". soru" : "") + "]");
      L.push("   Neden: " + reasonLabel(r.r)); if (r.n) L.push("   Not: " + r.n); if (r.q) L.push("   Soru: " + r.q); L.push("");
    });
@@ -1951,7 +2095,7 @@ index bfaa0eb..b8a7d29 100644
    if (errs.length) { L.push("Uygulama hataları:"); errs.forEach(e => L.push("- " + new Date(e.at).toLocaleString("tr") + " · " + e.h + " · " + e.m + (e.n > 1 ? " (" + e.n + " kez)" : "") + " · " + (e.v || "?"))); L.push(""); }
    L.push("Cihaz: " + navigator.userAgent.replace(/\s+/g, " ").slice(0, 160));
    return L.join("\n");
-@@ -2843,13 +3420,13 @@ function viewKartlar(parts, q) {
+@@ -2843,13 +3512,13 @@ function viewKartlar(parts, q) {
    const gName = g => { const k = kl.find(x => x.id === g); return k ? "Kurul " + k.no : "Ortak dersler"; };
    const groups = Array.from(byG.entries()).sort((a, b) => (a[0] < b[0] ? 1 : -1));
    const mine = D.filter(d => d.kind === "u"), oth = D.filter(d => d.kind === "o");
@@ -1967,7 +2111,7 @@ index bfaa0eb..b8a7d29 100644
      + '<p class="note">Hazır kartlar slayttan hazırlandı; arka yüzdeki “Slayta git” kartın geldiği sayfayı açar. Kart tekrarı soru tekrarından ayrıdır.</p></div>';
  }
  
-@@ -3009,11 +3586,10 @@ function viewReview() {
+@@ -3009,11 +3678,10 @@ function viewReview() {
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));
    const s = srsLoad(), t = today(), keys = Object.keys(s), X = upcomingExams(EXW), X7 = upcomingExams(7);
    const back = k => finalBack(s[k]) || !!examBackKey(k, s[k], X);
@@ -1981,7 +2125,7 @@ index bfaa0eb..b8a7d29 100644
    const learned = keys.filter(k => s[k].m).length;
    const exDue = X7.map(x => ({ x, n: due.filter(k => x.has(srsKeyItem(k))).length })).filter(o => o.n);
    const byC = new Map();
-@@ -3022,16 +3598,17 @@ function viewReview() {
+@@ -3022,16 +3690,17 @@ function viewReview() {
      + (fb ? '<div class="card fnote"><b>Final dönemi</b> · Daha önce öğrendiğin ' + fb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (xb ? '<div class="card fnote"><b>Sınav öncesi son tur</b> · ' + X.map(x => esc(x.label) + " (" + fdate(x.d) + ")").join(", ") + ": öğrendiğin " + xb + " soru bir kez daha soruluyor. Doğru bilirsen yine öğrenildi sayılır.</div>" : "")
      + (exDue.length ? '<div class="card fnote">' + exDue.map(o => "<b>" + esc(o.x.label) + "</b> · " + fdate(o.x.d) + " · " + o.n + " sorusu önce gelir").join("<br>") + "</div>" : "")
@@ -2006,7 +2150,7 @@ index bfaa0eb..b8a7d29 100644
      + "Yaklaşan sınavın soruları önce gelir; sınavdan önceki " + EXW + " gün o sınavın öğrendiğin soruları bir kez daha sorulur. Şıkların yeri her seferinde karışır (“hepsi”, “I ve II” gibi şıklı sorular hariç). Kart tekrarı ayrı tutulur; aşağıdaki Kartlar bölümünden ya da Kartlar sayfasından çalışılır."
      + (finalInfo() ? " Final döneminde (" + fdate(finalInfo().start) + " – " + fdate(finalInfo().end, true) + ") öğrenilmiş sorular bir kez daha gelir." : "") + "</p>"
      + (active.length ? "" : '<div class="card empty" style="margin-top:14px">Listen boş. Bir test çöz; yanlışların burada birikir.</div>')
-@@ -3084,7 +3661,7 @@ function slideBtn(blob, qid) {
+@@ -3084,7 +3753,7 @@ function slideBtn(blob, qid) {
    GNQ.set(qid, { r, q });
    const cb = cx ? '<button class="goslide" data-gc="' + esc(qid) + '">' + icon("star") + "<span>Çıkmışın aslı<small>" + esc(cx.d.t) + " · sayfa " + cx.m[2] + "</small></span>→</button>" : "";
    if (!d) return cb;
@@ -2015,7 +2159,7 @@ index bfaa0eb..b8a7d29 100644
      + (notFor(d.id) ? '<button class="goslide gsn" data-gn="' + esc(qid) + '"><span>Notta oku<small>konu anlatımı</small></span></button>' : "") + "</div>" + cb;
  }
  const GNQ = new Map();
-@@ -3093,7 +3670,7 @@ document.addEventListener("click", e => {
+@@ -3093,7 +3762,7 @@ document.addEventListener("click", e => {
    if (n) { const g = GNQ.get(n.dataset.gn); if (g && g.r) openNot(g.r[0], g.r[1], g.q); return; }
    if (c) { const g = GNQ.get(c.dataset.gc), x = g && cxRef(g.q); if (x) openSlide(x.d.id, [+x.m[2]], false, 0, c.dataset.gc); return; }
    const b = e.target.closest("[data-gs]");
@@ -2024,7 +2168,7 @@ index bfaa0eb..b8a7d29 100644
  });
  // Şıkları birbirine dayanan sorular karıştırılmaz ("hepsi", "I ve II", "A ve B"...)
  const NOSHUF = /(hepsi|hiçbiri|hicbiri|tümü|tumu|yukarıdaki|yukaridaki|^\s*[IVX]+(\s*(,|ve|-|–)\s*[IVX]+)+\s*$|\b[A-E] ve [A-E]\b)/i;
-@@ -3152,11 +3729,14 @@ async function viewSession(q) {
+@@ -3152,11 +3821,14 @@ async function viewSession(q) {
    setNav("tekrar", true);
    trkSet("Tekrar"); S.cleanup.push(() => trkSet(""));   // 2.2: tekrar oturumundaki süre de sayılır (eskiden yalnız liste sayfası sayılıyordu)
    const s = srsLoad(), t = today(), all = q.get("all") === "1", cf = q.get("c"), X = upcomingExams(EXW), X7 = upcomingExams(7);
@@ -2041,7 +2185,7 @@ index bfaa0eb..b8a7d29 100644
      + '<div class="doc" style="padding:16px 12px 60px"><div class="page narrow rvpage" id="rv" style="padding:0"><div class="loading"><div class="spin"></div></div></div></div></div>';
    fsBind();
    // 2.3: yazı boyutu (A−/A+), testle ortak (cihazda ml.fz)
-@@ -3167,6 +3747,7 @@ async function viewSession(q) {
+@@ -3167,6 +3839,7 @@ async function viewSession(q) {
    await Promise.all(items.map(loadTest));
    if (items.some(i => i.k === "lex")) S.lex = await loadLex();
    if (items.some(i => i.k === "lat")) S.lat = await loadLat();
@@ -2049,7 +2193,7 @@ index bfaa0eb..b8a7d29 100644
    const queue = keys.map(k => ({ k, again: false }));
    let pos = 0, nOk = 0, nBad = 0;
    const draw = () => {
-@@ -3174,10 +3755,12 @@ async function viewSession(q) {
+@@ -3174,10 +3847,12 @@ async function viewSession(q) {
      if (!box) return;
      if (pos >= queue.length) {
        const st2 = srsLoad(), tm1 = addDays(today(), 1), nTom = Object.keys(st2).filter(k => !st2[k].m && st2[k].due === tm1 && srsKeyItem(k)).length;
@@ -2065,29 +2209,44 @@ index bfaa0eb..b8a7d29 100644
      }
      const cur = queue[pos], [tid, qid] = cur.k.split("|"), it = srsKeyItem(cur.k), blob = tid === "lex" ? S.lex : tid === "lat" ? S.lat : S.tests[tid];
      const head = '<div class="qprog"><span>' + (pos + 1) + " / " + queue.length + '</span><div class="prog"><i style="width:' + Math.round(100 * pos / queue.length) + '%;background:var(--flame)"></i></div></div>';
-@@ -3196,13 +3779,13 @@ async function viewSession(q) {
+@@ -3195,15 +3870,16 @@ async function viewSession(q) {
+       };
        dc(); return;
      }
-     const qq = blob.data.find(x => x.id === qid);
+-    const qq = blob.data.find(x => x.id === qid);
 -    if (!qq) { pos++; return draw(); }
++    const q0 = blob.data.find(x => x.id === qid); if (q0 && cur.v === undefined) cur.v = vrNo(qid, q0, 1); const qq = vrQ(q0, cur.v);
 +    if (!qq) { const st = srsLoad(); if (st[cur.k]) { st[cur.k] = Object.assign({}, st[cur.k], { yok: 1, u: Date.now() }); srsSave(st); } queue.splice(pos, 1); return draw(); }
      const L = ["A", "B", "C", "D", "E"], ord = optOrder(qq), ca = ord.indexOf(qq.a);
-     box.innerHTML = head + '<div class="card qcard"><div class="crumb"><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(ct(it.c, it.t)) + " · " + esc(tname(it.c, qq.t)) + (s[cur.k] && s[cur.k].w > 1 ? " · " + s[cur.k].w + ". kez" : "") + "</div>"
+-    box.innerHTML = head + '<div class="card qcard"><div class="crumb"><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(ct(it.c, it.t)) + " · " + esc(tname(it.c, qq.t)) + (s[cur.k] && s[cur.k].w > 1 ? " · " + s[cur.k].w + ". kez" : "") + "</div>"
++    box.innerHTML = head + '<div class="card qcard"><div class="crumb"><i class="cdot" style="background:' + ccol(it.c) + '"></i>' + esc(ct(it.c, it.t)) + " · " + esc(tname(it.c, qq.t)) + (s[cur.k] && s[cur.k].w > 1 ? " · " + s[cur.k].w + ". kez" : "") + (cur.v >= 0 ? '<span class="vrc">Yeni sayılar</span>' : "") + "</div>"
        + qHTML(qq) + '<ul class="opts rvopts">' + ord.map((oi, i) => '<li class="rvrow hast"><button class="opt" data-i="' + i + '"><span class="bub">' + L[i] + "</span><span>" + qq.o[oi] + '</span></button><span class="rvt"><button class="otool u" data-t="u" data-i="' + i + '" aria-label="' + L[i] + ' şıkkından emin değilim">?</button><button class="otool x" data-t="x" data-i="' + i + '" aria-label="' + L[i] + ' şıkkını ele">✕</button></span></li>').join("")
-       + '</ul><div id="fbx"></div></div><div id="rvscr"></div><div class="qnav rvpre"><button class="btn" id="rvskip" title="Bu soruyu oturumun sonuna at">Sona at</button><button class="btn" id="rvidk">Bilmiyorum</button></div>';
+-      + '</ul><div id="fbx"></div></div><div id="rvscr"></div><div class="qnav rvpre"><button class="btn" id="rvskip" title="Bu soruyu oturumun sonuna at">Sona at</button><button class="btn" id="rvidk">Bilmiyorum</button></div>';
++      + '</ul><div id="rvip"></div><div id="fbx"></div></div><div id="rvscr"></div><div class="qnav rvpre"><button class="btn" id="rvskip" title="Bu soruyu oturumun sonuna at">Sona at</button><button class="btn" id="rvidk">Bilmiyorum</button></div>';
      // 2.5 (14 Ara, Buğra): tekrarda da şık başına ? (emin değilim) ve ✕ (ele); elenen şık seçilemez; Bilmiyorum; Sona at
 -    const om = {};
+-    scrRv($("#rvscr", box), cur.k, qq);
 +    const om = {}, t0 = Date.now();
-     scrRv($("#rvscr", box), cur.k, qq);
++    scrRv($("#rvscr", box), cur.k + (cur.v >= 0 ? "#" + cur.v : ""), qq);
++    const ipCiz = () => { const e = $("#rvip", box); if (!e) return; e.innerHTML = ipHTML(qq, cur.ip); const b = $(".ipb", e); if (b) b.onclick = () => { cur.ip = (cur.ip || 0) + 1; ipCiz(); }; }; ipCiz();
      const paint = () => $$(".rvrow", box).forEach(li => { const i = +li.querySelector(".opt").dataset.i, m = om[i];
        li.querySelector(".opt").classList.toggle("elim", m === "x"); li.querySelector(".opt").classList.toggle("ounsure", m === "u");
-@@ -3216,10 +3799,20 @@ async function viewSession(q) {
+       li.querySelector(".otool.u").classList.toggle("on", m === "u"); li.querySelector(".otool.x").classList.toggle("on", m === "x"); });
+@@ -3212,14 +3888,25 @@ async function viewSession(q) {
+     $("#rvidk").onclick = () => answer(-1);
+     $$(".opt", box).forEach(b => b.onclick = () => { const i = +b.dataset.i; if (om[i] === "x") return toast("Bu şıkkı elemiştin; önce ✕'i kaldır."); answer(i); });
+     const answer = i => {
+-      const ok = i === ca, unsure = ok && Object.values(om).includes("u");
++      const ok = i === ca, ip = !!cur.ip, unsure = ok && (ip || Object.values(om).includes("u")), eski = cur.again; $("#rvip", box).innerHTML = ""; if (qq.vr) VRS[qid] = cur.v;
        $$(".rvt", box).forEach(x => x.remove()); $$(".rvrow", box).forEach(x => x.classList.remove("hast"));
        const pre = $(".rvpre", box); if (pre) pre.innerHTML = '<button class="btn primary" id="nx">Sonraki</button>';
        $$(".opt", box).forEach((x, j) => { x.disabled = true; if (j === ca) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); else x.classList.add("dim"); });
 -      $("#fbx").innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><h4>' + (ok ? (unsure ? "Doğru, ama bir şıktan emin değildin: yarın yeniden sorulacak." : "Doğru.") : (i < 0 ? "Doğru cevap: " : "Yanlış. Doğru cevap: ") + L[ca]) + "</h4><p>" + exE(qq.e, i < 0 ? -1 : ord[i], ok) + '</p><div class="src">Kaynak: ' + esc(qq.s) + "</div></div>"
-+      $("#fbx").innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><h4>' + (ok ? (unsure ? "Doğru, ama bir şıktan emin değildin: yarın yeniden sorulacak." : "Doğru.") : (i < 0 ? "Doğru cevap: " : "Yanlış. Doğru cevap: ") + L[ca]) + "</h4><p>" + exE(qq.e, i < 0 ? -1 : ord[i], ok) + '</p><div class="src">Kaynak: ' + esc(qq.s) + "</div>" + ndHTML(cur.k, i < 0 ? -1 : ord[i], qq) + '</div><div class="yrd" id="rvy"></div>'
-         + slideBtn(blob, qid) + '<div class="qnav"><button class="ml-rep" id="rqb">⚑ Hata bildir</button>' + (ok ? '<button class="btn ghost" id="gss" title="Doğru ama emin değildim: yarın yeniden sorulsun">Tahmin ettim</button>' : "") + '</div>';
+-        + slideBtn(blob, qid) + '<div class="qnav"><button class="ml-rep" id="rqb">⚑ Hata bildir</button>' + (ok ? '<button class="btn ghost" id="gss" title="Doğru ama emin değildim: yarın yeniden sorulsun">Tahmin ettim</button>' : "") + '</div>';
+-      $("#rqb").onclick = () => reportSheet({ tid, qid, t: it.t, c: it.c, no: blob.data.findIndex(x => x.id === qid) + 1, q: strip(qq.q) });
+-      gradeOnly(ok, { t: qq.t, c: it.c });
++      $("#fbx").innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><h4>' + (ok ? (ip ? "Doğru, ipucuyla: yarın yeniden sorulacak." : unsure ? "Doğru, ama bir şıktan emin değildin: yarın yeniden sorulacak." : "Doğru.") : (i < 0 ? "Doğru cevap: " : "Yanlış. Doğru cevap: ") + L[ca]) + "</h4><p>" + exE(qq.e, i < 0 ? -1 : ord[i], ok) + '</p><div class="src">Kaynak: ' + esc(qq.s) + "</div>" + ndHTML(cur.k, i < 0 ? -1 : ord[i], qq) + '</div><div class="yrd" id="rvy"></div>'
++        + slideBtn(blob, qid) + '<div class="qnav"><button class="ml-rep" id="rqb">⚑ Hata bildir</button>' + (ok ? '<button class="btn ghost" id="gss" title="Doğru ama emin değildim: yarın yeniden sorulsun">Tahmin ettim</button>' : "") + '</div><div id="rvbz"></div>';
 +      { // yardımcı: işaretler ekrandaki sırayla tutuluyor, anlatım asıl sırayı ister; harfler ekrandakiler
 +        const ref = blob.refs && blob.refs[qid], box = $("#rvy"), om2 = {}; Object.keys(om).forEach(j => { om2[ord[j]] = om[j]; });
 +        const Y = (ref && YB[ref[0]]) || sorVar() ? { dk: ref ? ref[0] : "", c: it.c, t: it.t, qid, tid, q: qq, r: { sec: i < 0 ? null : ord[i], om: om2, sn: Math.round((Date.now() - t0) / 1000) }, harf: o => L[ord.indexOf(o)], ui: { acik: 0, ac: [] } } : null, ciz = () => { box.innerHTML = yrdQ(Y) + (sorVar() ? SORAC : ""); box.hidden = !box.innerHTML; };
@@ -2098,18 +2257,18 @@ index bfaa0eb..b8a7d29 100644
 +        };
 +      }
 +      $$("[data-nd]", box).forEach(b => b.onclick = () => ndTap(b));
-       $("#rqb").onclick = () => reportSheet({ tid, qid, t: it.t, c: it.c, no: blob.data.findIndex(x => x.id === qid) + 1, q: strip(qq.q) });
--      gradeOnly(ok, { t: qq.t, c: it.c });
-+      gradeOnly(ok, { t: qq.t, c: it.c, s: Math.min(900, Math.round((Date.now() - t0) / 1000)), y: i < 0 ? -1 : ord[i], m: isYaz(Object.fromEntries(Object.keys(om).map(j => [ord[j], om[j]])), 0, qq.a) });
++      $("#rqb").onclick = () => reportSheet({ tid, qid, t: it.t, c: it.c, no: blob.data.findIndex(x => x.id === qid) + 1, q: vrAd(cur.v) + strip(qq.q) });
++      gradeOnly(ok, { t: qq.t, c: it.c, s: Math.min(900, Math.round((Date.now() - t0) / 1000)), y: ok ? null : i < 0 ? -1 : ord[i], m: isYaz(Object.fromEntries(Object.keys(om).map(j => [ord[j], om[j]])), 0, qq.a, ip), v: cur.v + 1, ip });
++      { const w = ok || eski ? 0 : (srsLoad()[cur.k] || {}).w || 0; if (w >= BZ) bzBul(cur.k, new Set(queue.map(x => x.k))).then(B => { const e = $("#rvbz"); if (!B || !e || queue[pos] !== cur) return; bzHazir(B, w, cur.k); const ciz = () => { e.innerHTML = bzHTML(B); $$("[data-bz]", e).forEach(b => b.onclick = () => { bzCevap(B, +b.dataset.bz); ciz(); }); }; ciz(); }).catch(e => logErr(e, "benzer soru")); }
        const g = $("#gss"); if (g) { if (unsure) { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; } else g.onclick = () => { guessed(); g.outerHTML = '<span class="muted small gsd">Yarın yeniden sorulacak</span>'; }; }
        $("#nx").onclick = () => { pos++; draw(); $("#rv").parentNode.scrollTop = 0; };
      };
-@@ -3228,28 +3821,29 @@ async function viewSession(q) {
+@@ -3228,28 +3915,29 @@ async function viewSession(q) {
      const cur = queue[pos], st = srsLoad(), e = Object.assign({ b: 0, w: 0 }, st[cur.k]);
      cur.prev = st[cur.k] ? JSON.parse(JSON.stringify(st[cur.k])) : null;
      if (meta && !cur.again) {                     // aynı oturumda yeniden sorulan (cevabı az önce görülmüş) soru sayılmaz
 -      const qh = Object.assign({}, PS.get("qh", {})); qhRecord(qh, cur.k, ok, meta); PS.set("qh", qh);
-+      const qh = Object.assign({}, PS.get("qh", {})); qhRecord(qh, cur.k, ok, meta); PS.set("qh", qh); { const k0 = cur.k; if (srsKeyItem(k0) && srsKeyItem(k0).k === "test") setTimeout(() => yrCevap(ok, k0, { t: meta.t }, meta.c), 600); }
++      const qh = Object.assign({}, PS.get("qh", {})); qhRecord(qh, cur.k, ok && !meta.ip, meta); PS.set("qh", qh); { const k0 = cur.k; if (srsKeyItem(k0) && srsKeyItem(k0).k === "test") setTimeout(() => yrCevap(ok, k0, { t: meta.t }, meta.c), 600); }
        PS.set("days", addDayAnswers(Object.assign({}, PS.get("days", {})), 1));
      }
      const F = finalInfo(), fb = finalBack(e), xk = !fb && examBackKey(cur.k, e, X);
@@ -2138,7 +2297,7 @@ index bfaa0eb..b8a7d29 100644
    draw();
  }
  
-@@ -3280,9 +3874,9 @@ function topicTotals(gs) {
+@@ -3280,9 +3968,9 @@ function topicTotals(gs) {
    return T;
  }
  function mastery(gs) {
@@ -2150,17 +2309,17 @@ index bfaa0eb..b8a7d29 100644
      if (gs) { const it = S.byId[k.split("|")[0]]; if (!it || !gs.has(it.g)) return; }
      if (!M.has(h.c)) M.set(h.c, new Map());
      const m = M.get(h.c), t = tname(h.c, h.t), o = m.get(t) || { seen: 0, ok: 0, n: 0, k: 0 };
-@@ -3360,6 +3954,44 @@ function scoreBoxes() {
+@@ -3360,6 +4048,45 @@ function scoreBoxes() {
    if (!K.length && !kutu.length) return "";
    return '<h2 class="sec">Sınav puanların</h2><div class="scgrid">' + (K.length ? '<div class="card scbox"><div class="sch"><b>Kurul sınavları</b></div>' + K.map(x => row(x, x.label, x.g ? den(h => h.g === x.g) : "")).join("") + "</div>" : "") + kutu.join("") + "</div>";
  }
 +/* Rapor: yalnız sayılar, yapay zekâsız. Oranlar her sorunun o günkü ilk cevabından; RP_EN'den az cevapta oran yazılmaz */
 +const RP_EN = 5;
 +function raporVeri(bas, son) {
-+  const R = { n: 0, ok: 0, ed: 0, el: 0, un: 0, nd: {}, ndn: 0, sn: [], K: new Map(), gun: new Set(), tq: 0, tm: 0 }, days = PS.get("days", {});
++  const R = { n: 0, ok: 0, ed: 0, el: 0, un: 0, ip: 0, vn: 0, vk: 0, bn: 0, bk: 0, nd: {}, ndn: 0, sn: [], K: new Map(), gun: new Set(), tq: 0, tm: 0 }, days = PS.get("days", {});
 +  Object.values(PS.get("qh", {})).forEach(h => ((h && h.hh) || []).forEach((x, i, L) => {
 +    if (x[0] < bas || x[0] > son) return; const t = tname(h.c, h.t || ""), dk = tdeck(h.c, t), ad = dk && S.byId[dk] ? S.byId[dk].t : t, k = h.c + "|" + ad, o = R.K.get(k) || { ad, c: h.c, d: dk, n: 0, ok: 0 };
-+    R.n++; o.n++; if (x[1]) { R.ok++; o.ok++; if (emindeg(x[4])) R.ed++; } if (/!/.test(x[4] || "")) R.el++; if (unutGun(L, i)) R.un++; if (x[5]) { R.nd[x[5]] = (R.nd[x[5]] || 0) + 1; R.ndn++; } if (x[2]) R.sn.push(x[2]); R.K.set(k, o); }));
++    R.n++; o.n++; if (x[1]) { R.ok++; o.ok++; if (emindeg(x[4])) R.ed++; } if (/!/.test(x[4] || "")) R.el++; if (ipDogru(x)) R.ip++; if (x[6]) { R.vn++; R.vk += x[1]; } if (/b/i.test(x[4] || "")) { R.bn++; if (/B/.test(x[4])) R.bk++; } if (unutGun(L, i)) R.un++; if (x[5]) { R.nd[x[5]] = (R.nd[x[5]] || 0) + 1; R.ndn++; } if (x[2]) R.sn.push(x[2]); R.K.set(k, o); }));
 +  for (let g = bas; g <= son; g = addDays(g, 1)) { const q = dayN(days, g), s = tmTot(P, g); R.tq += q; R.tm += s; if (q || s > 300) R.gun.add(g); }
 +  R.sn.sort((a, b) => a - b); R.ort = R.sn.length >= RP_EN ? R.sn[R.sn.length >> 1] : 0; return R;
 +}
@@ -2171,7 +2330,8 @@ index bfaa0eb..b8a7d29 100644
 +  if (!R.tq && R.tm < 300) return h + '<div class="card empty">' + (haf ? "Son 7 günde" : w === "0" ? "Bugün" : "Dün") + " kayıtlı çalışma yok.</div>";
 +  h += '<div class="card rp">' + satir("Çalışma", fmtDur(R.tm), haf ? R.gun.size + " gün · önceki 7 gün " + fmtDur(O.tm) : "") + satir("Çözülen soru", R.tq, haf ? "önceki 7 gün " + O.tq : "")
 +    + (R.n >= RP_EN ? satir("İlk cevapta doğru", "%" + yz(R), R.ok + "/" + R.n + (O && O.n >= RP_EN ? " · öncekine göre " + fark(yz(R), yz(O)) + (yz(R) === yz(O) ? "" : " puan") : "")) : R.n ? satir("İlk cevapta doğru", R.ok + "/" + R.n, "oran için az") : "")
-+    + (R.ort ? satir("Soru başına", R.ort + " sn", "ortanca" + (O && O.ort ? " · önceki " + O.ort + " sn" : "")) : "") + (R.ed ? satir("Doğru ama emin değildin", R.ed, "") : "") + (R.el ? satir("Doğru şıkkı elemişsin", R.el, "") : "") + (R.un ? satir("Önceden bildiğin, bu kez yanlış", R.un, (R.n - R.ok) + " yanlışın içinde") : "")
++    + (R.ort ? satir("Soru başına", R.ort + " sn", "ortanca" + (O && O.ort ? " · önceki " + O.ort + " sn" : "")) : "") + (R.ed ? satir("Doğru ama emin değildin", R.ed, "") : "") + (R.el ? satir("Doğru şıkkı elemişsin", R.el, "") : "") + (R.un ? satir("Önceden bildiğin, bu kez yanlış", R.un, (R.n - R.ok - R.ip) + " yanlışın içinde") : "")
++    + (R.ip ? satir("İpucuyla doğru", R.ip, "doğru sayılmadı") : "") + (R.vn ? satir("Yeni sayılarla hesap", R.vk + "/" + R.vn, "ilk cevapta doğru") : "") + (R.bn ? satir("Benzer soru", R.bk + "/" + R.bn, "üç kez kaçırdığın soruların ardından") : "")
 +    + (R.ndn ? satir("Yanlışlarına dediğin neden", R.ndn, Object.entries(R.nd).sort((a, b) => b[1] - a[1]).map(([k, v]) => NDN[k] + " " + v).join(" · ")) : "") + "</div>";
 +  const K = Array.from(R.K.values()), ks = (o, ek) => '<div class="crow"><i class="cdot" style="background:' + ccol(o.c) + '"></i><div class="txt"><b>' + esc(o.ad) + '</b><div class="muted small">' + esc(o.c) + (ek ? " · " + ek : "") + '</div></div><span class="n">' + o.ok + "/" + o.n + (o.n >= RP_EN ? " · %" + yz(o) : "") + "</span></div>", blok = (b, L) => (L.length ? '<h3 class="rph">' + b + '</h3><div class="card">' + L.join("") + "</div>" : "");
 +  if (!haf) return h + blok("Çalıştığın konular", K.sort((a, b) => b.n - a.n).slice(0, 8).map(o => ks(o)));
@@ -2195,7 +2355,7 @@ index bfaa0eb..b8a7d29 100644
  function viewProgress() {
    setNav("ilerleme");
    const days = PS.get("days", {}), t = today(), tm = PS.get("tm", {});
-@@ -3379,7 +4011,8 @@ function viewProgress() {
+@@ -3379,7 +4106,8 @@ function viewProgress() {
        const pc = r.o && r.o.seen ? Math.round(100 * r.o.ok / r.o.seen) : null, weak = r.o && r.o.seen >= 3 && pc < 60;
        return '<div class="mrow' + (weak ? " weak" : "") + (r.sub ? " sub" : "") + '"><span class="tn">' + esc(r.tp) + (weak ? ' <span class="wtag">zayıf</span>' : "") + '</span><span class="mb"><i style="width:' + (pc || 0) + '%"></i></span><span class="pc">' + (pc == null ? "–" : "%" + pc) + '</span><span class="cv">' + (r.o ? r.o.seen : 0) + "/" + r.n + "</span></div>";
      };
@@ -2205,7 +2365,7 @@ index bfaa0eb..b8a7d29 100644
        + topicGroups(c, mm.size ? shown : rows, r => r.tp).map(g => {
          if (g.items.length < 2) return g.items.map(mrow).join("");
          const sn = g.items.reduce((a, r) => a + (r.o ? r.o.seen : 0), 0), ok = g.items.reduce((a, r) => a + (r.o ? r.o.ok : 0), 0);
-@@ -3388,20 +4021,27 @@ function viewProgress() {
+@@ -3388,20 +4116,27 @@ function viewProgress() {
    }).join("");
    const H = PS.get("hist", []).slice().reverse().filter(h => !gs || gs.has(h.g));
    const W = weakTopics(gs);
@@ -2242,7 +2402,7 @@ index bfaa0eb..b8a7d29 100644
    $$("[data-pk]").forEach(b => b.onclick = () => { S.pk = b.dataset.pk; const y = main().scrollTop; viewProgress(); main().scrollTop = y; });
    $$("[data-sx]").forEach(b => b.onclick = () => scoreSheet(pastExams().find(x => x.key === b.dataset.sx), () => viewProgress()));
  }
-@@ -3565,9 +4205,7 @@ async function viewMix(q) {
+@@ -3565,9 +4300,7 @@ async function viewMix(q) {
      const presets = (pn ? '<button class="card tile preset" id="prova"><span class="big">' + icon("test") + '</span><span class="txt"><b>Kurul ' + k.no + ' provası</b><span class="muted small">'
        + (pn >= 100 ? "Gerçek biçimde 100 soru, 100 dakika" : "Sınav gibi soru başına 1 dakika; şimdilik " + pn + " soru (gerçeği 100)") + "; dersler " + (k.dag ? "gerçek sınavdaki soru sayılarına göre" : "ders saatine göre") + "</span></span>" + icon("chev", "chev") + "</button>" : "")
        + (fin || (F && F.on) ? '<button class="card tile preset" id="finp"><span class="big">' + icon("mix") + '</span><span class="txt"><b>Final denemesi</b><span class="muted small">Bütün kurullardan 100 soru, 100 dakika</span></span>' + icon("chev", "chev") + "</button>" : "");
@@ -2253,7 +2413,7 @@ index bfaa0eb..b8a7d29 100644
        + '<div class="flabel">Kurul</div>' + kchips(st.k, "data-k")
        + '<div class="flabel" style="margin-top:14px">Dersler</div><div class="chips" style="flex-wrap:wrap">' + courses().map(c => '<button class="chip' + (st.c.has(c) ? " on" : "") + '" data-c="' + esc(c) + '"><i class="cdot" style="background:' + ccol(c) + '"></i>' + esc(c) + "</button>").join("") + "</div>"
        + '<div class="flabel" style="margin-top:14px">Konular</div>'
-@@ -3581,13 +4219,14 @@ async function viewMix(q) {
+@@ -3581,13 +4314,14 @@ async function viewMix(q) {
              GK.set(gk, keys);
              return '<div class="tg"><label class="tl tgh"><input type="checkbox" data-tg="' + esc(gk) + '"' + (on === keys.length ? " checked" : "") + (on && on < keys.length ? ' data-ind="1"' : "") + '><span class="tn"><b>' + esc(g.t) + '</b></span><span class="muted small">' + keys.length + " konu · " + g.items.reduce((a, x) => a + x[1], 0) + " soru</span></label>" + rows + "</div>";
            }).join("") + "</details>"; }).join("")
@@ -2271,7 +2431,7 @@ index bfaa0eb..b8a7d29 100644
      main().scrollTop = sc;
      $$("[data-k]").forEach(b => b.onclick = () => { st.k = b.dataset.k; resetSel(); draw(); });
      $$("[data-c]").forEach(b => b.onclick = () => { const c = b.dataset.c; if (st.c.has(c)) st.c.delete(c); else { st.c.add(c); (TT.get(c) || new Map()).forEach((n, t) => st.t.add(c + "|" + t)); } draw(); });
-@@ -3706,7 +4345,8 @@ function latDecodeHTML(D, input, opts) {
+@@ -3706,7 +4440,8 @@ function latDecodeHTML(D, input, opts) {
    const norm = dec.toks.map(t => t.w).join(" "), ei = D.exBy[norm];
    const read = ei != null ? D.ex[ei][1] : latReading(D, dec);
    const rows = dec.toks.map(t => latGloss(D, t));
@@ -2281,7 +2441,7 @@ index bfaa0eb..b8a7d29 100644
      + (read ? '<div class="lxread">' + (ei != null ? "" : '<span class="tag">kabaca</span>') + esc(read) + "</div>" : "")
      + '<div class="lxw">' + rows.map(r => '<div class="lxwr' + (r.miss ? " miss" : "") + '"><div class="a"><b>' + esc(r.lat) + "</b>"
        + (r.lem && r.lem !== r.lat ? '<span class="muted"> ← ' + esc(r.lem) + "</span>" : "") + (r.gram ? '<span class="gr">' + esc(r.gram) + "</span>" : "") + "</div>"
-@@ -3786,6 +4426,1061 @@ function latQuestion(D, mode) {
+@@ -3786,6 +4521,1061 @@ function latQuestion(D, mode) {
  }
  const LATMODES = [["lt", "Terimi çöz", "Latince terim → Türkçesi"], ["tl", "Terimi bul", "Türkçe → Latince terim"], ["kel", "Kelimeler", "Latince kelime → anlamı"], ["dil", "Çoğul ve -in hâli", "fossa → fossae, foramen → foramina"]];
  
@@ -2966,13 +3126,13 @@ index bfaa0eb..b8a7d29 100644
 +  const r = b.refs && b.refs[q.id], d = r && S.byId[r[0]]; return { key, it, q, d, P: d ? r[1].filter(p => p >= 1 && p <= d.n) : [], h: PS.get("qh", {})[key] };
 +}
 +const yrYer = x => (x.d && x.P.length ? " | slayt " + x.d.id + " s. " + x.P.slice(0, 4).join(", ") : "");
-+const yrIsaret = (q, m) => { const L = (m || "").match(/\d[ux]/g) || [], ad = z => L.filter(x => x[1] === z).map(x => yrKes(q.o[+x[0]] || "", 50)); const u = ad("u"), x = ad("x"); return (u.length ? " | ? koyduğu: " + u.join(" ; ") : "") + (x.length ? " | elediği: " + x.join(" ; ") : "") + (/!/.test(m || "") ? " | doğru şıkkı elemiş" : "") + (/\*/.test(m || "") ? " | sorudan emin değildi" : ""); };
++const yrIsaret = (q, m) => { const L = (m || "").match(/\d[ux]/g) || [], ad = z => L.filter(x => x[1] === z).map(x => yrKes(q.o[+x[0]] || "", 50)); const u = ad("u"), x = ad("x"); return (u.length ? " | ? koyduğu: " + u.join(" ; ") : "") + (x.length ? " | elediği: " + x.join(" ; ") : "") + (/!/.test(m || "") ? " | doğru şıkkı elemiş" : "") + (/\*/.test(m || "") ? " | sorudan emin değildi" : "") + (/i/.test(m || "") ? " | ipucu aldı" : "") + (/B/.test(m || "") ? " | hemen ardından benzerini doğru yaptı" : /b/.test(m || "") ? " | benzerini de yanlış yaptı" : ""); };
 +// öğrencinin kendi söylediği neden; model karşılaştırması sürerken modele gösterilmez (ml.dn)
 +const yrNeden = c => (c && NDN[c] && !LS.get("ml.dn", 0) ? " | kendi dediği neden: " + NDN[c] : "");
 +const yrDedi = (q, y) => (y == null ? "" : y < 0 ? "bilmiyorum dedi" : "dediği: " + yrKes(q.o[y] || "", 70));
 +function yrYanlis(x, T) {
 +  const h = x.h || {}, z = (h.hh || []).filter(a => !a[1]), s = z[z.length - 1] || [], un = unutGun(h.hh || [], (h.hh || []).lastIndexOf(s)), e = srsLoad()[x.key]; if (T && x.d) x.P.forEach(p => T.gor.add(x.d.id + "|" + p));
-+  return "- [" + x.key + "] " + (h.d ? fdate(h.d) + " · " : "") + (x.q.t || "") + ": " + yrKes((x.q.q || "") + " " + (x.q.q2 || ""), 150) + " | " + (yrDedi(x.q, s[3]) || "dediği kayıtlı değil") + " | doğrusu: " + yrKes(x.q.o[x.q.a], 70) + yrIsaret(x.q, s[4]) + (un ? " | " + un + " gün önce doğru yapmıştı" : "") + yrNeden(s[5]) + (s[2] ? " | " + s[2] + " sn" : "") + (e && e.w > 1 ? " | " + e.w + ". yanlışı" : "") + yrYer(x);
++  return "- [" + x.key + "] " + (h.d ? fdate(h.d) + " · " : "") + (x.q.t || "") + ": " + yrKes((x.q.q || "") + " " + (x.q.q2 || ""), 150) + " | " + (ipDogru(s) ? "ipucu alarak doğru yaptı" : yrDedi(vrQ(x.q, (s[6] || 0) - 1), s[3]) || "dediği kayıtlı değil") + (s[6] ? " (soru başka sayılarla geldi)" : "") + " | doğrusu: " + yrKes(x.q.o[x.q.a], 70) + yrIsaret(x.q, s[4]) + (un ? " | " + un + " gün önce doğru yapmıştı" : "") + yrNeden(s[5]) + (s[2] ? " | " + s[2] + " sn" : "") + (e && e.w > 1 ? " | " + e.w + ". yanlışı" : "") + yrYer(x);
 +}
 +// her istekte modele giden güncel durum; yalnız kayıtlardan, uydurma yok
 +async function yrDurum(T, kisa) {
@@ -3037,7 +3197,7 @@ index bfaa0eb..b8a7d29 100644
 +    const x = await yrSoru(String(a.id || "").replace(/^\[|\]$/g, "")); if (!x) return "Böyle bir soru yok."; const q = x.q, h = x.h; if (x.d) x.P.forEach(p => T.gor.add(x.d.id + "|" + p));
 +    const kok = (q.p ? yrKes(q.p, 700) + "\n" : "") + YRK.duz(q.q) + (q.l ? "\n" + q.l.map((l, i) => (i + 1) + ". " + YRK.duz(l)).join("\n") : "") + (q.q2 ? "\n" + YRK.duz(q.q2) : "") + "\n" + q.o.map((o, i) => "ABCDE"[i] + ") " + YRK.duz(o)).join("\n");
 +    if (!h) return kok + "\nÖğrenci bunu henüz çözmedi; doğru yanıtı sana verilmez."; 
-+    return kok + "\nDoğrusu: " + "ABCDE"[q.a] + "\nOnun çözüşleri: " + (h.hh || []).map(z => fdate(z[0]) + " " + (z[1] ? "doğru" : "yanlış" + (z[3] == null ? "" : z[3] < 0 ? " (bilmiyorum)" : " (" + "ABCDE"[z[3]] + " dedi)")) + (z[2] ? ", " + z[2] + " sn" : "") + yrIsaret(q, z[4]) + yrNeden(z[5])).join("; ") + "\nAçıklama: " + yrKes(q.e || "", 1200) + (x.d ? "\nKaynağı: " + x.d.t + yrYer(x) : "");
++    return kok + "\nDoğrusu: " + "ABCDE"[q.a] + "\nOnun çözüşleri: " + (h.hh || []).map(z => fdate(z[0]) + " " + (z[1] ? "doğru" : ipDogru(z) ? "ipucuyla doğru" : "yanlış" + (z[3] == null ? "" : z[3] < 0 ? " (bilmiyorum)" : " (" + "ABCDE"[z[3]] + " dedi)")) + (z[2] ? ", " + z[2] + " sn" : "") + yrIsaret(q, z[4]) + yrNeden(z[5])).join("; ") + "\nAçıklama: " + yrKes(q.e || "", 1200) + (x.d ? "\nKaynağı: " + x.d.t + yrYer(x) : "");
 +  },
 +  slayt_ac(a, T) {
 +    const it = yrDeste(a.deste); if (!it) return yrYok(a.deste); const P = yrSayfa(it, a.sayfalar).slice(0, 6); if (!P.length) return "Sayfa yok; bu belge " + it.n + " sayfa."; P.forEach(p => T.gor.add(it.id + "|" + p));
@@ -3343,7 +3503,7 @@ index bfaa0eb..b8a7d29 100644
  /* ---------- terimler sayfası ---------- */
  async function viewLexicon(q) {
    if (!S.cat.lex && !S.cat.lat) return notFound();
-@@ -3904,12 +5599,13 @@ function latSheet(title, html) {
+@@ -3904,12 +5694,13 @@ function latSheet(title, html) {
    let tok = null;
    const close = fromPop => { if (!bg.isConnected) return; bg.remove(); if (!fromPop) ovDone(tok); };
    bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) close(false); };
@@ -3354,11 +3514,11 @@ index bfaa0eb..b8a7d29 100644
  }
  // Yalnız yerel denetimde (tools/check_site.sh, 127.0.0.1) testlerin erişebilmesi için
 -if (location.hostname === "127.0.0.1") window.__ml = { loadLat: () => loadLat(), latQuestion: (D, m) => latQuestion(D, m), latDecodeHTML: (D, t) => latDecodeHTML(D, t), latSheet: (t, h) => latSheet(t, h), srs: () => srsLoad(), prune: () => pruneCache(), mergeP: (a, b) => mergeP(a, b), nav: () => S.nav };
-+if (location.hostname === "127.0.0.1") window.__ml = { srsBugun: () => srsBugun(), tkOnar: () => tkOnar(), tkYok: () => tkYok(), tkGrup: (k, e) => tkGrup(k, e), yukle: p => { P = mergeP(P, Object.assign({}, p, { id: P.id, name: P.name })); }, hhKurtar: () => hhKurtar(), yrDurum: () => yrDurum(), yrGun: () => yrGun(), cnMetin: () => cnMetin(), YRA: () => YRA, YRK: () => YRK, loadLat: () => loadLat(), latQuestion: (D, m) => latQuestion(D, m), latDecodeHTML: (D, t) => latDecodeHTML(D, t), latSheet: (t, h) => latSheet(t, h), srs: () => srsLoad(), prune: () => pruneCache(), mergeP: (a, b) => mergeP(a, b), nav: () => S.nav, PS, S, latNorm: s => latNorm(s), atlas: () => AT, loadTest: it => loadTest(it), tdeck: (c, t) => tdeck(c, tname(c, t)), today: () => today(), addDays: (d, n) => addDays(d, n), hazirlik: g => hazirlik(g), akis: dk => akisKur(dk), P: () => P, katman: it => loadKat(it) };
++if (location.hostname === "127.0.0.1") window.__ml = { bzBul: (k, a) => bzBul(k, a), ipucu: q => ipucu(q), vrQ: (q, i) => vrQ(q, i), vrNo: (a, b, c) => vrNo(a, b, c), VRS, strip: t => strip(t), raporVeri: (a, b) => raporVeri(a, b), srsBugun: () => srsBugun(), tkOnar: () => tkOnar(), tkYok: () => tkYok(), tkGrup: (k, e) => tkGrup(k, e), yukle: p => { P = mergeP(P, Object.assign({}, p, { id: P.id, name: P.name })); }, hhKurtar: () => hhKurtar(), yrDurum: () => yrDurum(), yrGun: () => yrGun(), cnMetin: () => cnMetin(), YRA: () => YRA, YRK: () => YRK, loadLat: () => loadLat(), latQuestion: (D, m) => latQuestion(D, m), latDecodeHTML: (D, t) => latDecodeHTML(D, t), latSheet: (t, h) => latSheet(t, h), srs: () => srsLoad(), prune: () => pruneCache(), mergeP: (a, b) => mergeP(a, b), nav: () => S.nav, PS, S, latNorm: s => latNorm(s), atlas: () => AT, loadTest: it => loadTest(it), tdeck: (c, t) => tdeck(c, tname(c, t)), today: () => today(), addDays: (d, n) => addDays(d, n), hazirlik: g => hazirlik(g), akis: dk => akisKur(dk), P: () => P, katman: it => loadKat(it) };
  async function latPageTerms(itId, page) {
    const D = await loadLat(), pg = (D.pg[itId] || {})[String(page)] || [];
    return { D, terms: pg.map(i => D.sl[i][0]) };
-@@ -4020,6 +5716,12 @@ function stemQ(Q) {
+@@ -4020,6 +5811,12 @@ function stemQ(Q) {
    const T = Q.terms.map(t => t.length > 5 ? t.slice(0, 5) : t);
    return T.some((x, i) => x !== Q.terms[i]) ? Object.assign({}, Q, { terms: T, adj: null }) : null;
  }
@@ -3371,7 +3531,7 @@ index bfaa0eb..b8a7d29 100644
  function searchHits(I, qv, keep) {
    const Q = parseQuery(qv);
    if (!Q.ok) return { Q, docs: [], qs: [], np: 0 };
-@@ -4030,20 +5732,21 @@ function searchHits(I, qv, keep) {
+@@ -4030,20 +5827,21 @@ function searchHits(I, qv, keep) {
    ph.sort((a, b) => b[0] - a[0]); qh.sort((a, b) => b[0] - a[0]);
    const D = new Map();                              // sayfalar belgeye göre toplanır: bir deste bir satır
    ph.forEach(([sc, o, st]) => { if (!D.has(o.id)) D.set(o.id, { id: o.id, sc, pages: [], o, st }); D.get(o.id).pages.push(o.p); });
@@ -3398,7 +3558,7 @@ index bfaa0eb..b8a7d29 100644
      + '<div class="sbox">' + icon("search") + '<input id="sq" type="search" placeholder="Örn. Henderson, peptid bağı, &quot;sodyum pompası&quot;" autocomplete="off" value="' + esc(q0) + '"></div><div id="sr"></div></div>';
    const inp = $("#sq"), out = $("#sr");
    let tm = 0;
-@@ -4054,14 +5757,52 @@ function viewSearch(q0) {
+@@ -4054,14 +5852,52 @@ function viewSearch(q0) {
      if (!S.index) out.innerHTML = '<div class="loading"><div><div class="spin"></div>Arama dizini hazırlanıyor…</div></div>';
      const I = await loadIndex();
      if (inp.value.trim() !== qv) return;
@@ -3456,7 +3616,7 @@ index bfaa0eb..b8a7d29 100644
      const h = e.target.closest("[data-qi]");
      if (!h) return;
      const it = S.byId[h.dataset.qi], blob = await loadTest(it);
-@@ -4275,14 +6016,14 @@ function viewClock() {
+@@ -4275,14 +6111,14 @@ function viewClock() {
    setNav("saat");
    const c = clkGet(), courses = clockCourses();
    if (!c.course || !courses.includes(c.course)) { c.course = courses[0]; clkSet(c); }
@@ -3474,7 +3634,7 @@ index bfaa0eb..b8a7d29 100644
    $$("[data-tech]").forEach(b => b.onclick = () => { const x = clkGet(); if (x.phase !== "idle") return; x.tech = b.dataset.tech; clkSet(x); viewClock(); });
    $("#csum").onclick = e => { const b = e.target.closest("[data-tfix]"); if (b) tmFixSheet(b.dataset.tfix); };
    $("#ccourse").onchange = e => { const x = clkGet(); clkFlush(x); x.course = e.target.value; x.fl = Math.floor(clkEl(x)); clkSet(x); };
-@@ -4458,11 +6199,11 @@ async function viewSettings() {
+@@ -4458,11 +6294,11 @@ async function viewSettings() {
        : '<form class="row" id="ghf"><div class="txt"><b>Bu cihazdan dosya ekle</b><span>GitHub’da yalnız MedLock deposu için “Contents: Read and write” izinli bir anahtar (fine-grained token) oluşturup bir kez gir. Anahtar yalnız bu cihazda durur.</span>'
          + '<input id="ghin" type="password" autocomplete="off" placeholder="github_pat_…" class="stin"></div><button class="btn primary">Kaydet</button></form>')
      + "</div>"
@@ -3488,7 +3648,7 @@ index bfaa0eb..b8a7d29 100644
    const ib = $("#inst"); if (ib) ib.onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewSettings(); };
    bindOff();
    $("#psw").onclick = () => { saveProfile(); LS.del("ml.prof"); location.hash = ""; location.reload(); };
-@@ -4512,21 +6253,21 @@ async function viewSettings() {
+@@ -4512,21 +6348,21 @@ async function viewSettings() {
        const j = JSON.parse(await e.target.files[0].text());
        if (j.medlock !== 2 || !j.profile) throw 0;
        P = mergeP(P, Object.assign({}, j.profile, { id: P.id, name: P.name }));
@@ -3513,7 +3673,7 @@ index bfaa0eb..b8a7d29 100644
        : '<div class="row"><div class="txt"><span>Bir sorunun açıklamasındaki “Hata bildir”e dokunduğunda ya da test sonundaki “Test nasıldı?”yı doldurduğunda burada birikir.</span></div></div>')
      + (errs.length ? '<div class="row"><div class="txt"><b>Uygulama hataları · ' + errs.length + "</b><span>" + esc(errs[errs.length - 1].m.slice(0, 90)) + "</span></div></div>" : "")
      + (reps.length || errs.length ? '<div class="row" style="justify-content:flex-end"><button class="btn primary" id="rcopy">' + icon("copy") + 'Kopyala</button><button class="btn" id="rclr">Temizle</button></div>' : "")
-@@ -4561,7 +6302,7 @@ function offUrls(g) {
+@@ -4561,7 +6397,7 @@ function offUrls(g) {
    const urls = [];
    S.cat.items.filter(i => i.g === g && i.k !== "video").forEach(it => {
      if (it.k === "test" || it.k === "kart") urls.push("d/" + it.x + "?v=" + it.v);
@@ -3522,7 +3682,7 @@ index bfaa0eb..b8a7d29 100644
    });
    urls.push("d/s?v=" + S.cat.v);                         // arama ve Anatomi Latincesi de çevrimdışı çalışsın
    ["lat", "lex"].forEach(k => { if (S.cat[k]) urls.push("d/" + S.cat[k].x + "?v=" + S.cat[k].v); });
-@@ -4656,13 +6397,16 @@ async function pruneCache() {
+@@ -4656,13 +6492,16 @@ async function pruneCache() {
    try {
      const c = await caches.open("ml-data-1"), keys = await c.keys();
      const want = new Map([["d/c", S.ver.c], ["d/s", S.cat.v]]);
@@ -3541,7 +3701,7 @@ index bfaa0eb..b8a7d29 100644
      }
      return n;
    } catch (e) { return 0; }
-@@ -4682,7 +6426,7 @@ async function checkUpdate2(manual) {
+@@ -4682,7 +6521,7 @@ async function checkUpdate2(manual) {
      const old = new Set(S.cat.items.map(i => i.id));
      try {
        const cat = await fetchJSON("d/c", j.c);
@@ -3550,7 +3710,7 @@ index bfaa0eb..b8a7d29 100644
        LS.set("ml.v", j);
        const added = cat.items.filter(i => !old.has(i.id));
        toast(added.length ? "Yeni: " + added.slice(0, 2).map(i => i.t).join(", ") + (added.length > 2 ? " ve " + (added.length - 2) + " öğe daha" : "") : "İçerik güncellendi", null, null, 5000);
-@@ -4722,7 +6466,7 @@ async function start() {
+@@ -4722,7 +6561,7 @@ async function start() {
    // ağ işleri ekranı bekletmez: senkron ve sürüm denetimi arka planda (senkron değişiklik getirirse ekran yenilenir)
    if (syncOn()) syncNow();
    setTimeout(() => checkUpdate(false), 300);
@@ -3560,7 +3720,7 @@ index bfaa0eb..b8a7d29 100644
    try { if (sessionStorage.getItem("ml.upd")) { sessionStorage.removeItem("ml.upd"); toast("Güncellendi"); } } catch (e) {}
    setInterval(() => checkUpdate(false), 15 * 60e3);
 diff --git a/engine.html b/engine.html
-index 3a536ec..205e488 100644
+index 3a536ec..8be7289 100644
 --- a/engine.html
 +++ b/engine.html
 @@ -1,6 +1,30 @@
@@ -3610,7 +3770,63 @@ index 3a536ec..205e488 100644
  .ml-gsd{margin-left:14px;cursor:default;color:var(--ok,#1b7f3b)}
  .ml-ozet{all:unset;box-sizing:border-box;cursor:pointer;margin-left:6px;font:600 12px var(--f-ui,system-ui);color:var(--form,#0f5c63);text-decoration:underline;text-underline-offset:2px}
  .ml-cx .ml-ic{color:#b7791f}
-@@ -777,7 +803,7 @@ function unsHTML(r, id){
+@@ -198,7 +224,16 @@ legend{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:upperca
+ /* 2.6.1: çıkmış bilgisi soluk; "Çıkmışın aslı" satırı aynı bilgiyi taşıyan düğme varken gizli */
+ .fb p small{color:var(--muted)}
+ .fb:has(.ml-cx) .cxas{display:none}
+-.fb .src{margin-top:8px;font-size:12.5px;color:var(--muted)}
++.fb .src{margin-top:8px;font-size:12.5px;color:var(--muted)}/* 3.0: yeni sayılar etiketi, ipucu, benzer soru (app.js: vrNo, ipHTML, bzHTML) */
++.vrc{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--flame-soft,var(--k1-soft));color:var(--flame,var(--k1));font:600 12px/1.5 var(--f-ui,system-ui);white-space:nowrap}
++.ipk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
++.ipk .cz{flex:1 0 100%;margin:0;box-sizing:border-box}
++.ipb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}
++.ipb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.ipn{font-size:13px;line-height:1.4;color:var(--muted)}
++.bz{margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
++.bzh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px}
++.bzh b{font-size:16px}.bzh span{font-size:13px;color:var(--muted)}
+ .hint{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+ .qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+ .keys{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@@ -512,6 +547,10 @@ function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const
+ const answered = r => r.ids.filter(id => r.ans[id] !== undefined).length;
+ const revealed = (r, id) => r.finished || (r.mode === "study" && r.ans[id] !== undefined);
+ function status(r, id){ const a = r.ans[id]; if(a === undefined) return "blank"; return a === byId[id].a ? "ok" : "bad"; }
++// 3.0: bu denemede sorunun hangi çeşidi (başka sayılarla) geldi; -1 = asıl sayılar. İşlem alanının çizimi de çeşide göre ayrı
++const vi = (r, id) => r && r.vs && r.vs[id] >= 0 ? r.vs[id] : -1;
++const qv = (r, id) => { const q = byId[id], i = vi(r, id); return i >= 0 && q.vr && q.vr[i] ? Object.assign({}, q, q.vr[i]) : q; };
++const sk = id => { const i = vi(S.run, id); return i >= 0 ? id + "#" + i : id; };
+ function stats(r, ids){
+   ids = ids || r.ids; let ok = 0, bad = 0, empty = 0;
+   ids.forEach(id => { const s = status(r, id); if(s === "ok") ok++; else if(s === "bad") bad++; else empty++; });
+@@ -680,7 +719,7 @@ function isCalc(q){
+   return /\d/.test(t) && /hesapla|kaçtır|kaç olur|kaç olarak|kaç bulunur|değeri nedir|değeri kaç|ortalama|standart sapma|varyans|medyan|ortanca|yüzde/i.test(t) && (t.match(/\d+(?:[.,]\d+)?/g) || []).length >= 2;
+ }
+ function scrHTML(id){
+-  const q = byId[id], has = SCR[id] && SCR[id].s && SCR[id].s.length;
++  const q = byId[id], has = SCR[sk(id)] && SCR[sk(id)].s && SCR[sk(id)].s.length;
+   const open = scrUI.open[id] !== undefined ? scrUI.open[id] : (has || isCalc(q));
+   if(!open) return '<button type="button" class="scr-open" data-act="scr" data-t="open">✎ İşlem alanı</button>';
+   const b = (t, l, on) => '<button type="button" class="stb' + (on ? " on" : "") + '" data-act="scr" data-t="' + t + '">' + l + '</button>';
+@@ -694,7 +733,7 @@ function scrMount(){
+   try{ scrMount1(); }
+   catch(err){   // 2.5.5: bozuk kayıt alanı kilitlemesin: o sorunun çizimini sıfırla, bir kez daha kur
+     scrLog("kurulamadı: " + (err && err.message));
+-    try{ if(S.run) delete SCR[S.run.ids[S.run.cur]]; scrMount1(); }catch(_){}
++    try{ if(S.run) delete SCR[sk(S.run.ids[S.run.cur])]; scrMount1(); }catch(_){}
+   }
+ }
+ let scrLg = 0;
+@@ -702,7 +741,7 @@ function scrLog(m){ try{ if(scrLg++ > 2) return; const L = JSON.parse(localStora
+ function scrMount1(){
+   if(scrRO){ scrRO.disconnect(); scrRO = null; }
+   const cv = document.getElementById("scrc"); if(!cv || !S.run) return;
+-  const id = S.run.ids[S.run.cur];
++  const id = sk(S.run.ids[S.run.cur]);
+   let d = SCR[id]; if(!d || !Array.isArray(d.s)) d = SCR[id] = { w:0, s:[] };
+   d.s = d.s.filter(st => Array.isArray(st) && st.length && st.every(q => q && isFinite(q[0]) && isFinite(q[1])));
+   if(!(d.w > 50)) d.w = 0;
+@@ -777,13 +816,13 @@ function unsHTML(r, id){
  }
  function filterHTML(r){
    const u = nUns(r), ch = (f, t) => '<button type="button" class="fchip' + ((r.filter || "") === f && !r.onlyWrong ? ' on' : '') + '" data-act="filt" data-f="' + f + '">' + t + '</button>';
@@ -3619,16 +3835,25 @@ index 3a536ec..205e488 100644
    const e = nEmpty(r);
    if(!r.filter && !u && e === r.ids.length) return '';
    return '<div class="qfilt">' + ch("", "Hepsi · " + r.ids.length) + ch("empty", "Boş · " + e) + ch("uns", "Emin değilim · " + u) + '</div>';
-@@ -797,7 +823,7 @@ function quizHTML(){
+ }
+ function quizHTML(){
+-  const r = S.run, k = r.cur, id = r.ids[k], q = byId[id], a = r.ans[id], rev = revealed(r, id);
++  const r = S.run, k = r.cur, id = r.ids[k], q = qv(r, id), a = r.ans[id], rev = revealed(r, id);
+   const opts = q.o.map((t, i) => {
+     const c = optClass(r, id, i);
+     const dim = rev && !c ? " dim" : "";
+@@ -796,8 +835,8 @@ function quizHTML(){
+   let fb = "";
    if(rev){
      const st = status(r, id);
-     const title = st === "ok" ? "Doğru." : st === "bad" ? "Yanlış. Doğru cevap: " + L[q.a] : "Boş bıraktın. Doğru cevap: " + L[q.a];
+-    const title = st === "ok" ? "Doğru." : st === "bad" ? "Yanlış. Doğru cevap: " + L[q.a] : "Boş bıraktın. Doğru cevap: " + L[q.a];
 -    fb = '<div class="fb ' + (st === "ok" ? "ok" : st === "bad" ? "bad" : "") + '" role="status"><h4>' + title + '</h4><p>' + exE(q.e, a, st === "ok") + '</p><div class="src">Kaynak: ' + esc(q.s) + '</div>' + (window.ML ? ML.btn(q.id) : '') + (window.ML && ML.rep ? ML.rep(q.id) : '') + (window.ML && ML.guess && st === "ok" ? ML.guess(q.id) : '') + '</div>';
-+    fb = '<div class="fb ' + (st === "ok" ? "ok" : st === "bad" ? "bad" : "") + '" role="status"><h4>' + title + '</h4><p>' + exE(q.e, a, st === "ok") + '</p><div class="src">Kaynak: ' + esc(q.s) + '</div>' + (window.ML && ML.neden && st === "bad" ? ML.neden(q.id, a) : '') + (window.ML && ML.yrd ? ML.yrd(q.id, a, r.om && r.om[id]) : '') + (window.ML ? ML.btn(q.id) : '') + (window.ML && ML.rep ? ML.rep(q.id) : '') + (window.ML && ML.guess && st === "ok" ? ML.guess(q.id) : '') + '</div>';
++    const title = st === "ok" ? (r.ip && r.ip[id] ? "Doğru, ipucuyla: yarın yeniden sorulacak." : "Doğru.") : st === "bad" ? "Yanlış. Doğru cevap: " + L[q.a] : "Boş bıraktın. Doğru cevap: " + L[q.a];
++    fb = '<div class="fb ' + (st === "ok" ? "ok" : st === "bad" ? "bad" : "") + '" role="status"><h4>' + title + '</h4><p>' + exE(q.e, a, st === "ok") + '</p><div class="src">Kaynak: ' + esc(q.s) + '</div>' + (window.ML && ML.neden && st === "bad" ? ML.neden(q.id, a) : '') + (window.ML && ML.yrd ? ML.yrd(q.id, a, r.om && r.om[id], vi(r, id)) : '') + (window.ML ? ML.btn(q.id) : '') + (window.ML && ML.rep ? ML.rep(q.id, vi(r, id)) : '') + (window.ML && ML.guess && st === "ok" && !(r.ip && r.ip[id]) ? ML.guess(q.id) : '') + '</div>' + (window.ML && ML.benzer && st === "bad" ? ML.benzer(q.id) : '');
    } else if(r.mode !== "study"){
      fb = '<p class="hint">İşaretini değiştirmek için başka bir şıkka, silmek için aynı şıkka dokun.</p>';
    }
-@@ -819,7 +845,7 @@ function quizHTML(){
+@@ -819,19 +858,19 @@ function quizHTML(){
        + '</div>';
    }
    const review = r.finished
@@ -3637,7 +3862,54 @@ index 3a536ec..205e488 100644
      : "";
    const done = answered(r);
    return '<section class="quiz"><div class="booklet" id="booklet">'
-@@ -1047,6 +1073,7 @@ setInterval(() => {
+     + review + filterHTML(r)
+-    + '<div class="qhead">' + (multi ? '<span class="cchip ' + CC(q.c) + '">' + esc(COURSES[q.c].short) + '</span>' : '') + '<span class="topic">' + esc(q.t) + '</span><span class="count">Soru ' + (k + 1) + ' / ' + r.ids.length + '</span>' + unsHTML(r, id) + '</div>'
++    + '<div class="qhead">' + (multi ? '<span class="cchip ' + CC(q.c) + '">' + esc(COURSES[q.c].short) + '</span>' : '') + '<span class="topic">' + esc(q.t) + '</span>' + (vi(r, id) >= 0 ? '<span class="vrc">Yeni sayılar</span>' : '') + '<span class="count">Soru ' + (k + 1) + ' / ' + r.ids.length + '</span>' + unsHTML(r, id) + '</div>'
+     + '<div class="progress" aria-hidden="true"><i style="width:' + (done / r.ids.length * 100).toFixed(1) + '%"></i></div>'
+     + '<article class="qcard"><div class="qnum">' + (k + 1) + '</div><div class="qbody">'
+     + (q.p ? '<div class="passage">' + q.p + '</div>' : "")
+     + '<p class="stem' + (q.l ? ' lead' : '') + '" id="stem" tabindex="-1">' + q.q + '</p>'
+     + (q.l ? '<ol class="roman">' + q.l.map((x, i) => '<li><b>' + ['I','II','III','IV','V','VI','VII','VIII','IX','X'][i] + '.</b><span>' + x + '</span></li>').join('') + '</ol>' : '')
+     + (q.q2 ? '<p class="stem">' + q.q2 + '</p>' : '')
+-    + '<ol class="opts">' + opts + '</ol>' + fb + '</div></article>'
++    + '<ol class="opts">' + opts + '</ol>' + (window.ML && ML.ip && r.mode === "study" && !rev ? ML.ip(q, (r.ip || {})[id]) : '') + fb + '</div></article>'
+     + scrHTML(id) + nav + confirm
+     + '</div>' + sheetHTML() + '</section>';
+ }
+@@ -860,7 +899,7 @@ function resultHTML(){
+     + '<td class="n">' + o.s.ok + '</td><td class="n">' + o.s.bad + '</td><td class="n">' + o.s.empty + '</td><td class="bar">' + stackHTML(o.s) + '</td><td class="n">' + pct(o.s.ok, o.s.total) + '</td></tr>').join("");
+   const wrong = r.ids.map((id, k) => ({ id, k })).filter(o => status(r, o.id) !== "ok");
+   const wl = wrong.length ? '<ul class="wl">' + wrong.map(o => {
+-    const q = byId[o.id], a = r.ans[o.id];
++    const q = qv(r, o.id), a = r.ans[o.id];
+     const ans = a === undefined ? '<span>Boş</span> · <span class="o">Doğru ' + L[q.a] + '</span>' : '<span class="x">Senin ' + L[a] + '</span> · <span class="o">Doğru ' + L[q.a] + '</span>';
+     return '<li><button type="button" data-act="review" data-k="' + o.k + '" data-only="1"><span class="k">' + (o.k + 1) + '</span><span class="t"><span class="meta">' + (multi ? '<span class="cchip ' + CC(q.c) + '">' + esc(COURSES[q.c].short) + '</span>' : '') + esc(q.t) + (r.uns && r.uns[o.id] ? ' <span class="wtag u">emin değildin</span>' : pUns(r, o.id) ? ' <span class="wtag u">bir şıktan emin değildin</span>' : '') + '</span><p>' + esc(plain(q.q)) + '</p></span><span class="ans">' + ans + '</span></button></li>';
+   }).join("") + '</ul>' : '<p class="empty">Yanlış ya da boş sorun yok. Bütün soruları doğru cevapladın.</p>';
+@@ -917,6 +956,7 @@ function startRun(ids, label, mode, minutes, re){
+   archRun(S.run);
+   const list = S.shuffle ? shuffle(ids) : ids.slice();
+   S.run = { mlid: Date.now(), mlc: [], label, ids:list, ans:{}, cur:0, finished:false, elapsed:0, mode, limit: mode === "timed" ? minutes * 60 : 0, re: re ? 1 : 0, onlyWrong:false, confirm:false, timeUp:false };
++  S.run.vs = {}; list.forEach(id => { const i = window.ML && ML.vr && byId[id].vr ? ML.vr(id) : -1; if(i >= 0) S.run.vs[id] = i; });
+   S.view = "quiz"; sheetOpen = false; save(); render(true);
+ }
+ function choose(i){
+@@ -960,12 +1000,13 @@ document.addEventListener("click", e => {
+       if(t === "open"){ scrUI.open[id] = true; render(); const s = document.getElementById("scr"); if(s) s.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
+       else if(t === "close"){ scrUI.open[id] = false; render(); }
+       else if(t === "pen" || t === "er"){ scrUI.tool = t; render(); }
+-      else if(t === "undo"){ const d = SCR[id]; if(d && d.s.length){ d.s.pop(); scrSave(); render(); } }
+-      else if(t === "clr"){ if(SCR[id]){ SCR[id].s = []; scrSave(); render(); } }
++      else if(t === "undo"){ const d = SCR[sk(id)]; if(d && d.s.length){ d.s.pop(); scrSave(); render(); } }
++      else if(t === "clr"){ if(SCR[sk(id)]){ SCR[sk(id)].s = []; scrSave(); render(); } }
+       else if(t === "fin"){ scrUI.finger = !scrUI.finger; try{ localStorage.setItem("ml.scrf", scrUI.finger ? "1" : "0"); }catch(e){} render(); }
+       else if(t === "big"){ scrUI.big = !scrUI.big; render(); }
+       break;
+     }
++    case "ipucu": if(r && !r.finished){ const id = r.ids[r.cur]; r.ip = r.ip || {}; r.ip[id] = (r.ip[id] || 0) + 1; save(); render(); } break;
+     case "finish": finish(false); break;
+     case "jump": r.cur = +el.dataset.k; r.confirm = false; save(); render(); bringCardIntoView(); break;
+     case "bubble": {
+@@ -1047,6 +1088,7 @@ setInterval(() => {
    const r = S.run;
    if(S.view === "quiz" && r && !r.finished && !r.paused && document.visibilityState === "visible"){
      r.elapsed++;
@@ -5301,10 +5573,10 @@ index 551b81a..f241dd0 100755
 +NODE_PATH="$(npm root -g 2>/dev/null)" node tools/yeni3.js "http://127.0.0.1:$PORT/" "${1:-}"; R3=$?      # 3.0: canlı slayt, Çalış, yardımcıyla konuşma
 +exit $(( R1 || R2 || R3 ))
 diff --git a/tools/e2e.js b/tools/e2e.js
-index 886e946..e403f38 100644
+index 0f3647c..1c3c1cb 100644
 --- a/tools/e2e.js
 +++ b/tools/e2e.js
-@@ -56,24 +56,26 @@ async function openTest(pg, href) {
+@@ -61,24 +61,26 @@ async function openTest(pg, href) {
        ok(!(await pg.$(".course .h")), name + ": kurul sayfasında hoca adı var");
        await shot("2-kurul");
        const course = await pg.$$eval(".course", as => as.map(a => a.getAttribute("href")).find(h => !/tum-dersler/.test(h)));   // "Tüm Dersler"de soru yok
@@ -5337,7 +5609,7 @@ index 886e946..e403f38 100644
        const doc = links.find(h => h && h.startsWith("#/d/"));
        if (doc) {
          await pg.goto(BASE + doc); await pg.waitForSelector(".pg img", { timeout: 20000 });
-@@ -97,7 +99,8 @@ async function openTest(pg, href) {
+@@ -102,7 +104,8 @@ async function openTest(pg, href) {
        }
        // test: ders sayfasındaki hazır testler (1.11: kurul sayfasında test listesi yok)
        ok(!(await pg.goto(BASE + kurul).then(() => pg.waitForSelector(".course")).then(() => pg.$("#sec-test"))), name + ": kurul sayfasında test listesi duruyor");
@@ -5347,14 +5619,14 @@ index 886e946..e403f38 100644
        const testHref = await pg.evaluate(() => { const a = [...document.querySelectorAll('#sec-test ~ .card a[href^="#/t/"], a[href^="#/t/"]')][0]; return a && a.getAttribute("href"); });
        if (testHref) {
          let fr = await openTest(pg, testHref);
-@@ -144,20 +147,20 @@ async function openTest(pg, href) {
+@@ -149,20 +152,20 @@ async function openTest(pg, href) {
        } else notes.push(name + ": test bulunamadı");
        // çıkmışlar
        await pg.goto(BASE + "#/cikmis"); await pg.waitForSelector(".cxc", { timeout: 10000 });
--      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".cxa").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // "Tüm Dersler" kutusunda PDF olmayabilir
--      ok(cx.length && cx.every(n => n >= 2), name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
-+      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".bt .btn").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // karışık satırında PDF, Tıp Tarihi'nde test olmayabilir
-+      ok(cx.length && cx.filter(n => n >= 2).length >= cx.length - 1, name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
+-      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".cxa").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // "Tüm Dersler" kutusunda PDF olmayabilir; K3 Biyokimya'nın PDF'i K1'de (yalnız test)
+-      ok(cx.length && cx.every(n => n >= 1) && cx.filter(n => n >= 2).length >= cx.length - 1, name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
++      const cx = await pg.$$eval(".cxc", cs => cs.map(c => c.querySelectorAll(".bt .btn").length + (c.querySelector("[data-cxall]") ? 1 : 0)));   // karışık satırında PDF, Tıp Tarihi'nde test olmayabilir; K3 Biyokimya'nın PDF'i K1'de
++      ok(cx.length && cx.filter(n => n >= 2).length >= cx.length - 2, name + ": çıkmışlar sayfasında test + PDF yan yana değil: " + cx.join(","));
        await shot("8-cikmislar");
        // karma deneme: altta Başla çubuğu
        await pg.goto(BASE + "#/karma"); await pg.waitForSelector(".gobar .go:not([disabled])", { timeout: 20000 });
@@ -5987,7 +6259,7 @@ index 0000000..b11448c
 +        A = [i["id"] for i in L]
 +    print(turet_hepsi(V, A or None), "destenin türetilenleri yenilendi"); V.save()
 diff --git a/tools/make_engine.py b/tools/make_engine.py
-index 676cfdc..ae7aee1 100644
+index 676cfdc..6ca3dc7 100644
 --- a/tools/make_engine.py
 +++ b/tools/make_engine.py
 @@ -508,6 +508,31 @@ PATCHES += [
@@ -6038,7 +6310,7 @@ index 676cfdc..ae7aee1 100644
  ]
  
  
-@@ -579,6 +613,20 @@ function blank(){"""),
+@@ -579,6 +613,56 @@ function blank(){"""),
      ("\n.wl .meta{", "\n.wl.old button{grid-template-columns:minmax(0,1fr) auto}.wl.old .t p{white-space:normal}.cover .oldp{margin-top:16px}\n.wl .meta{"),
  ]
  
@@ -6056,15 +6328,51 @@ index 676cfdc..ae7aee1 100644
 +    ("\nhtml.ml .top .chip{", "\nhtml.ml{--f-stem:var(--f-ui)} @media (max-width:560px){html.ml .qnum{display:none}html.ml .qhead{margin-bottom:8px}html.ml .fchip{padding:8px 13px;font-size:13px}}\nhtml.ml .top .chip{"),
 +]
 +
++
++# 3.0 (30 Ara): sayıları değişen hesap soruları (r.vs[id] = çeşit), ipucu (r.ip[id] = açılan satır), benzer soru. Mantık app.js'te (vrNo, ipHTML, bzHTML)
++UC_CSS = """/* 3.0: yeni sayılar etiketi, ipucu, benzer soru (app.js: vrNo, ipHTML, bzHTML) */
++.vrc{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--flame-soft,var(--k1-soft));color:var(--flame,var(--k1));font:600 12px/1.5 var(--f-ui,system-ui);white-space:nowrap}
++.ipk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
++.ipk .cz{flex:1 0 100%;margin:0;box-sizing:border-box}
++.ipb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}
++.ipb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
++.ipn{font-size:13px;line-height:1.4;color:var(--muted)}
++.bz{margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
++.bzh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px}
++.bzh b{font-size:16px}.bzh span{font-size:13px;color:var(--muted)}
++"""
++PATCHES += [
++    ("function stats(r, ids){", """// 3.0: bu denemede sorunun hangi çeşidi (başka sayılarla) geldi; -1 = asıl sayılar. İşlem alanının çizimi de çeşide göre ayrı
++const vi = (r, id) => r && r.vs && r.vs[id] >= 0 ? r.vs[id] : -1;
++const qv = (r, id) => { const q = byId[id], i = vi(r, id); return i >= 0 && q.vr && q.vr[i] ? Object.assign({}, q, q.vr[i]) : q; };
++const sk = id => { const i = vi(S.run, id); return i >= 0 ? id + "#" + i : id; };
++function stats(r, ids){"""),
++    ("const r = S.run, k = r.cur, id = r.ids[k], q = byId[id], a = r.ans[id]", "const r = S.run, k = r.cur, id = r.ids[k], q = qv(r, id), a = r.ans[id]"),
++    ("const title = st === \"ok\" ? \"Doğru.\" :", "const title = st === \"ok\" ? (r.ip && r.ip[id] ? \"Doğru, ipucuyla: yarın yeniden sorulacak.\" : \"Doğru.\") :"),
++    ("ML.yrd(q.id, a, r.om && r.om[id])", "ML.yrd(q.id, a, r.om && r.om[id], vi(r, id))"),
++    ("ML.rep(q.id)", "ML.rep(q.id, vi(r, id))"),
++    ("(window.ML && ML.guess && st === \"ok\" ? ML.guess(q.id) : '') + '</div>';", "(window.ML && ML.guess && st === \"ok\" && !(r.ip && r.ip[id]) ? ML.guess(q.id) : '') + '</div>' + (window.ML && ML.benzer && st === \"bad\" ? ML.benzer(q.id) : '');"),
++    ("+ '<ol class=\"opts\">' + opts + '</ol>' + fb", "+ '<ol class=\"opts\">' + opts + '</ol>' + (window.ML && ML.ip && r.mode === \"study\" && !rev ? ML.ip(q, (r.ip || {})[id]) : '') + fb"),
++    ("'<span class=\"topic\">' + esc(q.t) + '</span><span class=\"count\">Soru '", "'<span class=\"topic\">' + esc(q.t) + '</span>' + (vi(r, id) >= 0 ? '<span class=\"vrc\">Yeni sayılar</span>' : '') + '<span class=\"count\">Soru '"),
++    ("const q = byId[id], has = SCR[id] && SCR[id].s && SCR[id].s.length;", "const q = byId[id], has = SCR[sk(id)] && SCR[sk(id)].s && SCR[sk(id)].s.length;"),
++    ("if(S.run) delete SCR[S.run.ids[S.run.cur]];", "if(S.run) delete SCR[sk(S.run.ids[S.run.cur])];"),
++    ("  const id = S.run.ids[S.run.cur];\n  let d = SCR[id];", "  const id = sk(S.run.ids[S.run.cur]);\n  let d = SCR[id];"),
++    ("else if(t === \"undo\"){ const d = SCR[id];", "else if(t === \"undo\"){ const d = SCR[sk(id)];"),
++    ("else if(t === \"clr\"){ if(SCR[id]){ SCR[id].s = [];", "else if(t === \"clr\"){ if(SCR[sk(id)]){ SCR[sk(id)].s = [];"),
++    ("onlyWrong:false, confirm:false, timeUp:false };\n", "onlyWrong:false, confirm:false, timeUp:false };\n  S.run.vs = {}; list.forEach(id => { const i = window.ML && ML.vr && byId[id].vr ? ML.vr(id) : -1; if(i >= 0) S.run.vs[id] = i; });\n"),
++    ("const q = byId[o.id], a = r.ans[o.id];", "const q = qv(r, o.id), a = r.ans[o.id];"),
++    ("    case \"finish\": finish(false); break;", "    case \"ipucu\": if(r && !r.finished){ const id = r.ids[r.cur]; r.ip = r.ip || {}; r.ip[id] = (r.ip[id] || 0) + 1; save(); render(); } break;\n    case \"finish\": finish(false); break;"),
++    ("\n.hint{font-size:12.5px;", UC_CSS + ".hint{font-size:12.5px;"),
++]
  
  def apply_patches(s, strict=True):
      for a, b in PATCHES:
 diff --git a/tools/medlock.py b/tools/medlock.py
-index 045536f..7522d75 100644
+index c6ee974..afe7c40 100644
 --- a/tools/medlock.py
 +++ b/tools/medlock.py
 @@ -383,6 +383,19 @@ def add_doc(V, pdf=None, rendered=None, **meta):
-     for k in ("dq", "al", "src", "m", "u", "kn", "dz"):     # yeniden eklemede eski alanları koru
+     for k in ("dq", "al", "src", "m", "u", "kn", "dz") + (("hv", "yz") if old.get("n") == n else ()):     # yeniden eklemede eski alanları koru
          if k not in it and k in old:
              it[k] = old[k]
 +    if old.get("v") == it["v"]:                             # görseller aynı: sayfaya bağlı alanlar ve canlı katman da geçerli
@@ -6153,7 +6461,16 @@ index 045536f..7522d75 100644
      return it
  
  
-@@ -801,6 +870,7 @@ def build_index(V):
+@@ -615,6 +684,8 @@ def coz(q):
+ def write_test(V, it, blob):
+     for q in blob.get("data", []):
+         norm_question(coz(q))
++    import sablon                                               # hesap sorularının başka sayılı çeşitleri (vr), şablonlar d/sb'de
++    sablon.koy(V, blob.get("data", []))
+     V.put_json(f"d/{it['x']}", blob)
+     raw = json.dumps(blob, ensure_ascii=False, sort_keys=True).encode()
+     it["v"] = hashlib.sha256(raw).hexdigest()[:8]
+@@ -801,6 +872,7 @@ def build_index(V):
      V.put_json("d/s", {"d": D, "q": Q})
      build_lexicon(V)
      build_latin(V)
@@ -6161,7 +6478,19 @@ index 045536f..7522d75 100644
      return len(D), len(Q)
  
  
-@@ -961,11 +1031,18 @@ def check(V):
+@@ -954,18 +1026,29 @@ def check(V):
+         if it["k"] == "video":
+             continue
+         if it["k"] in ("test", "kart"):
+-            V.get_json(f"d/{it['x']}")
++            blob = V.get_json(f"d/{it['x']}")
+             n += 1
++            for q in blob.get("data", []) if it["k"] == "test" else []:
++                for v in q.get("vr") or []:
++                    if len(v["o"]) != len(q["o"]) or v["o"] == q["o"] and v["q"] == q["q"]:
++                        sys.exit(f"bozuk çeşit: {it['id']} {q['id']} (python3 tools/sablon.py yaz)")
+         else:
+             V.get_json(f"d/{it['x']}/t")
              for i in range(1, it["n"] + 1):
                  V.get(f"d/{it['x']}/{i}")
                  n += 1
@@ -6180,7 +6509,7 @@ index 045536f..7522d75 100644
      # d/ altındaki her dosya bu anahtarla çözülebilmeli (yanlışlıkla konmuş şifresiz ya da yabancı dosya kalmasın)
      bad = []
      for root, _, files in os.walk(os.path.join(V.repo, "d")):
-@@ -1227,6 +1304,7 @@ def fix_rot(V, ident, dry=False, min_conf=2.0, pages=None, angle=None):
+@@ -1227,6 +1310,7 @@ def fix_rot(V, ident, dry=False, min_conf=2.0, pages=None, angle=None):
      if changed and not dry:
          V.put_json(f"d/{it['x']}/t", texts)
          it["v"] = hv.hexdigest()[:8]
@@ -6188,7 +6517,7 @@ index 045536f..7522d75 100644
      return changed
  
  
-@@ -1431,6 +1509,10 @@ def main():
+@@ -1431,6 +1515,10 @@ def main():
      fn.add_argument("start")
      fn.add_argument("end")
      fn.add_argument("--dn", default="d1")
@@ -6199,7 +6528,7 @@ index 045536f..7522d75 100644
      uy = sp.add_parser("uyut", help="dersin soru ve kartları tekrara yalnız sınavına 14 gün kala gelir (son sınav geçince hiç); argümansız liste")
      uy.add_argument("course", nargs="?"); uy.add_argument("--rm", action="store_true")
      sn = sp.add_parser("sinav", help="yaklaşan sınav uyarısı: tarih ve ders (ana sayfada --gun kadar önceden çıkar, varsayılan 21)")
-@@ -1564,6 +1646,12 @@ def main():
+@@ -1564,6 +1652,12 @@ def main():
              print("gelen kutusu boş")
          for i in ids:
              m = json.loads(V.get(f"d/in/{i}.j"))
@@ -6212,7 +6541,7 @@ index 045536f..7522d75 100644
              line = f"{i} · {m.get('name')} · {m.get('size', 0) // 1024} KB · {m.get('by')} · {datetime.datetime.fromtimestamp(m['at'] / 1000):%d.%m %H:%M} · kurul={m.get('g') or '?'} ders={m.get('c') or '?'} tür={m.get('k')}" + (f" · not: {m['note']}" if m.get("note") else "")
              if a.get:
                  os.makedirs(a.get, exist_ok=True)
-@@ -1640,6 +1728,7 @@ def main():
+@@ -1640,6 +1734,7 @@ def main():
                         hoca=d.get("h"), date=d.get("d"))
          it["kn"] = [d["id"]]
          print("kart destesi", it["id"], it["n"], "kart")
@@ -6220,7 +6549,7 @@ index 045536f..7522d75 100644
      elif a.cmd == "known":
          print("\n".join(known_sources(V)))
          return
-@@ -1673,6 +1762,7 @@ def main():
+@@ -1673,6 +1768,7 @@ def main():
              it.pop("hv", None)
          for h in L:
              print(f'{it["id"]} s.{h["p"]} · {h["s"]} {h["t"]}{" · soru" if h.get("q") else ""} · {h["n"]}')
@@ -6228,7 +6557,7 @@ index 045536f..7522d75 100644
      elif a.cmd == "konu-ad":
          # katalogda ta = {ders: {eski ad: yeni ad}}; uygulama eski adla kaydedilmiş geçmişi de yeni adla gösterir
          TA = V.cat.setdefault("ta", {})
-@@ -1731,6 +1821,29 @@ def main():
+@@ -1731,6 +1827,29 @@ def main():
          d = next((x for x in V.cat["donemler"] if x["id"] == a.dn), None) or sys.exit("dönem yok: " + a.dn)
          d["final"] = {"start": a.start, "end": a.end}
          print(d["name"], "final dönemi:", a.start, "–", a.end)
@@ -6258,6 +6587,326 @@ index 045536f..7522d75 100644
      elif a.cmd == "uyut":
          U = [c for c in V.cat.get("uyut", []) if c != a.course]
          if a.course and not a.rm:
+diff --git a/tools/sablon.py b/tools/sablon.py
+new file mode 100644
+index 0000000..0eaec9c
+--- /dev/null
++++ b/tools/sablon.py
+@@ -0,0 +1,314 @@
++#!/usr/bin/env python3
++"""Sayıları değişen hesap soruları (3.0). Şablonlar soru içeriğidir: şifreli d/sb dosyasında durur, burada yalnız hesaplayıcı var.
++
++  MEDLOCK_PASS=... python3 tools/sablon.py al x.json            şablonları dışarı yaz (scratchpad'e; commit etme)
++  MEDLOCK_PASS=... python3 tools/sablon.py dene [x.json] [--ornek]  denetle; --ornek her sorudan bir çeşidi yazar
++  MEDLOCK_PASS=... python3 tools/sablon.py yaz x.json           denetle, d/sb'ye yaz, testlerdeki çeşitleri (vr) yenile
++
++Şablon: {"<soru id>": {"asil": {"n": 35}, "p": {"n": [21, 25, …]} ya da [{…}, …], "t": ["r = m / n"], "k": ["r != m"],
++"q": [["35 kişilik", "«n» kişilik"]], "o": ["«n+1»", …], "cz": [["Kural", "…"], …], "ct": {"0": "…"}, "cn": "…", "ck": "…", "kt": "…"}}
++- «…» içi hesaplanır, sayı Türkçe yazılır (0,25). q asıl sorunun köküne uygulanan değiştirmelerdir: kök metni burada yinelenmez.
++- Şıkların sırası ve doğru şıkkın yeri asıl soruyla aynıdır: i. şık her çeşitte aynı hatadan çıkar (cevap kaydı karşılaştırılabilsin).
++- asil değerleriyle kurulunca asıl kökü ve şıkları birebir üretmeyen şablon kullanılmaz: soru sonradan değişirse çeşitleri kendiliğinden düşer.
++- kt: sonucu başka yoldan doğrulayan koşul. cn/ck yazılmazsa asıl sorununki kalır (sayı içeriyorsa yazmak zorunlu; "=" olduğu gibi al).
++"""
++import hashlib, itertools, json, math, os, random, re, sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import medlock as M
++
++SB, KAC = "d/sb", 8
++
++# ---------- sayı yazımı ve ekler ----------
++def _yuv(x):
++    x = round(float(x), 9)
++    return int(x) if x == int(x) else x
++
++
++def f(x):
++    x = _yuv(x)
++    return ("−" if x < 0 else "") + (str(abs(x)) if isinstance(x, int) else ("%.9f" % abs(x)).rstrip("0")).replace(".", ",")
++
++
++def f1(x):
++    return ("−" if x < 0 else "") + ("%.1f" % (abs(x) + 1e-9)).replace(".", ",")
++
++
++def f2(x):
++    return f(round(x + (1e-9 if x > 0 else -1e-9), 2))
++
++
++def b(x, ay="."):
++    x = _yuv(x)
++    return re.sub(r"(?<=\d)(?=(\d{3})+$)", ay, str(x)) if isinstance(x, int) else f(x)
++
++
++def s(x):    # 1500, 10 000
++    return b(x, " ") if abs(x) >= 10000 else f(x)
++
++
++def sg(x):
++    return "0" if _yuv(x) == 0 else ("+" if x > 0 else "−") + f(abs(x))
++
++
++def us(n):
++    return str(n).translate(str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
++
++
++def nd(x):
++    t = f(x).split(",")
++    return len(t[1]) if len(t) > 1 else 0
++
++
++_SOZ = {0: "ı..", 1: "i..", 2: "iv.", 3: "ü.t", 4: "ü.t", 5: "i.t", 6: "ıv.", 7: "iv.", 8: "i..", 9: "u..", 10: "u..", 20: "iv.", 30: "u..",
++        40: "ı.t", 50: "iv.", 60: "ı.t", 70: "i.t", 80: "i..", 90: "ı..", 100: "ü..", 1000: "i..", 10 ** 6: "u.."}
++
++
++def _son(n):
++    t = f(n)
++    n = int(t.split(",")[1]) if "," in t else abs(int(_yuv(n)))
++    if n % 10 or n % 100:
++        return _SOZ[n % 10 or n % 100]
++    if n % 1000:
++        return _SOZ[100]
++    return _SOZ[0 if not n else 1000 if n % 10 ** 6 else 10 ** 6]
++
++
++def iy(n):   # 18'i, 12'si
++    v = _son(n)
++    return "'" + ("s" if v[1] == "v" else "") + v[0]
++
++
++def bel(n):  # 18'i, 12'yi
++    v = _son(n)
++    return "'" + ("y" if v[1] == "v" else "") + v[0]
++
++
++def yon(n):  # 5'e, 6'ya
++    v = _son(n)
++    return "'" + ("y" if v[1] == "v" else "") + ("e" if v[0] in "iü" else "a")
++
++
++def gen(n):  # 5'in, 6'nın
++    v = _son(n)
++    return "'" + ("n" if v[1] == "v" else "") + v[0] + "n"
++
++
++def iyg(n):  # 1500'ünün
++    return iy(n) + "n" + _son(n)[0] + "n"
++
++
++def de(n):
++    v = _son(n)
++    return "'" + ("t" if v[2] == "t" else "d") + ("e" if v[0] in "iü" else "a")
++
++
++def den(n):
++    return de(n) + "n"
++
++
++def dir_(n):
++    v = _son(n)
++    return "'" + ("t" if v[2] == "t" else "d") + v[0] + "r"
++
++
++def ve(L, son=" ve "):
++    L = [x if isinstance(x, str) else f(x) for x in L]
++    return ", ".join(L[:-1]) + son + L[-1]
++
++
++def vir(L):
++    return ", ".join(x if isinstance(x, str) else f(x) for x in L)
++
++
++ORT = dict(f=f, f1=f1, f2=f2, b=b, s=s, sg=sg, us=us, nd=nd, iy=iy, bel=bel, yon=yon, gen=gen, iyg=iyg, de=de, den=den, dir=dir_, ve=ve, vir=vir,
++           sqrt=math.sqrt, log10=math.log10, floor=math.floor, ceil=math.ceil, round=round, abs=abs, min=min, max=max, sum=sum, sorted=sorted,
++           len=len, list=list, dict=dict, str=str, int=int, set=set, range=range, zip=zip, all=all, any=any, tam=lambda x: _yuv(x) == int(_yuv(x)))
++
++
++class Uymaz(Exception):
++    pass
++
++
++def _es(x, o):
++    return eval(x, {"__builtins__": {}, **ORT, **o})          # şablonlar yalnız sahibinin şifreli dosyasından gelir
++
++
++def yaz(t, o):
++    def g(m):
++        x = _es(m[1], o)
++        return x if isinstance(x, str) else f(x)
++    return re.sub(r"«(.+?)»", g, t)
++
++
++def ortam(T, par):
++    o = dict(par)
++    for x in T.get("t", []):
++        ad, i = x.split("=", 1)
++        o[ad.strip()] = _es(i.strip(), o)
++    return o
++
++
++duz = lambda t: " ".join(M.strip_html(t or "").replace("\u00a0", " ").split())
++SAYI = re.compile(r"\d+(?:[.,]\d+)*")
++
++
++def parca(e, ad):
++    m = re.search(r'<span class="%s">(.*?)<br></span>' % ad, e or "", re.S)
++    return m[1] if m else ""
++
++
++def kur(q, T, par):
++    """Bir çeşit: {q, o, e}. Koşullar tutmuyorsa None."""
++    o = ortam(T, par)
++    if not all(_es(k, o) for k in T.get("k", [])):
++        return None
++    kok = q["q"]
++    for a, y in T["q"]:
++        if a not in kok:
++            raise Uymaz("kökte yok: " + a)
++        kok = kok.replace(a, yaz(y, o), 1)
++    sik = [yaz(x, o) for x in T["o"]]
++    ek = {}
++    for k in ("cn", "ck"):
++        v, eski = T.get(k), parca(q["e"], k)
++        if v == "=":
++            ek[k] = eski
++        elif v is not None:
++            ek[k] = yaz(v, o)
++        elif eski and re.search(r"\d", re.sub(r"\d+:\d\d|\(?slayt [\d–, ]+\)?|(?<=[a-zçğıöşü]) \d(?=, \d+:)", "", duz(eski))):
++            raise Uymaz(f"{k} sayı içeriyor, şablonda yok: {duz(eski)[:80]}")
++        else:
++            ek[k] = eski
++    ham = {"id": q["id"], "o": sik, "a": q["a"], "cz": [[yaz(a, o), yaz(x, o)] for a, x in T["cz"]],
++           "ct": {k: yaz(x, o) for k, x in (T.get("ct") or {}).items()}}
++    e = M.coz(ham)["e"]
++    for k in ("cn", "ck"):                                      # eskiler zaten HTML: ikinci kez kesir()/bagla() görmesin
++        if ek[k]:
++            e += f'<span class="{k}">{M.kesir(ek[k]) if T.get(k) not in (None, "=") and k == "cn" else M.bagla(ek[k]) if T.get(k) not in (None, "=") else ek[k]}<br></span>'
++    m = re.search(r"<small>Çıkmış.*$", q["e"], re.S)
++    if m:
++        e += "<small>Sayıları değiştirildi; aslı çıkmış soru.</small><br>" + m[0]
++    if T.get("kt") and not _es(T["kt"], o):
++        raise Uymaz("sonuç doğrulanmadı: " + json.dumps(par, ensure_ascii=False))
++    return {"q": kok, "o": sik, "e": e, "_ct": ham.get("ct") or {k: yaz(x, o) for k, x in (T.get("ct") or {}).items()}}
++
++
++def denet(q, v, par):
++    """Biçim denetimi: şıklar farklı mı, çok basamaklı ondalık var mı, tuzaktaki sayı o şıkta geçiyor mu."""
++    O = [duz(x) for x in v["o"]]
++    if len(set(O)) < len(O):
++        return "aynı şık: " + " | ".join(O)
++    if any(re.search(r",\d{5}", x) for x in O + [duz(v["q"]), duz(v["e"])]):
++        return "uzun ondalık: " + " | ".join(O)
++    if "«" in v["q"] + v["e"] + "".join(O):
++        return "hesaplanmamış yer"
++    sayi = lambda t: {float(x.replace(".", "").replace(",", ".")) for x in SAYI.findall(duz(t).replace(" 000", "000"))}
++    for i, t in v["_ct"].items():
++        m = re.match(r"%?[−+-]?(\d+(?:,\d+)?)(?: |,|')(?=.*(çıktıysa|kendisi))", duz(t))
++        if m and float(m[1].replace(",", ".")) not in sayi(v["o"][int(i)]):
++            return f"tuzak {i} şıkla uyuşmuyor: {duz(t)[:50]} | {duz(v['o'][int(i)])}"
++    return ""
++
++
++def uret(q, T, kac=KAC):
++    """Sorunun çeşitleri. Şablon asıl soruyu üretmiyorsa Uymaz."""
++    a0 = kur(q, T, T["asil"])
++    if a0 is None:
++        raise Uymaz("asıl değerler koşulu tutmuyor")
++    if duz(a0["q"]) != duz(q["q"]):
++        raise Uymaz("kök farklı: " + duz(a0["q"])[:120])
++    for i, (x, y) in enumerate(zip(a0["o"], q["o"])):
++        if duz(x) != duz(y):
++            raise Uymaz(f"şık {i} farklı: {duz(x)} ≠ {duz(y)}")
++    h = denet(q, a0, T["asil"])
++    if h:
++        raise Uymaz("asıl: " + h)
++    P = T["p"]
++    G = P if isinstance(P, list) else [dict(zip(P, x)) for x in itertools.product(*P.values())]
++    random.Random(int(hashlib.sha256(q["id"].encode()).hexdigest(), 16)).shuffle(G := list(G))
++    out, gor = [], {duz(q["q"])}
++    say = {}
++    for par in G:
++        par = {**T["asil"], **par}
++        if par == T["asil"]:
++            continue
++        v = kur(q, T, par)
++        if not v or duz(v["q"]) in gor or denet(q, v, par):
++            continue
++        c = duz(v["o"][q["a"]])
++        if say.get(c, 0) >= 2:                                    # aynı cevap en çok iki kez
++            continue
++        say[c] = say.get(c, 0) + 1
++        gor.add(duz(v["q"]))
++        v.pop("_ct")
++        out.append(v)
++        if len(out) >= kac:
++            break
++    if len(out) < 3:
++        raise Uymaz(f"yalnız {len(out)} çeşit çıktı")
++    return out
++
++
++def koy(V, data, T=None, sus=False):
++    """Test verisindeki sorulara çeşitleri (vr) yazar; şablonu artık uymayanınki silinir. write_test her yazışta çağırır."""
++    if T is None:
++        if getattr(V, "_sb", None) is None:
++            V._sb = V.get_json(SB) if os.path.exists(os.path.join(M.REPO, SB)) else {}
++        T = V._sb
++    n = 0
++    for q in data:
++        q.pop("vr", None)
++        if q["id"] in T:
++            try:
++                q["vr"] = uret(q, T[q["id"]]); n += 1
++            except Uymaz as x:
++                if not sus:
++                    print("şablon uymuyor:", q["id"], "·", x)
++    return n
++
++
++def sorular(V):
++    S = {}
++    for it in V.cat["items"]:
++        if it["k"] == "test":
++            for q in V.get_json(f"d/{it['x']}")["data"]:
++                S.setdefault(q["id"], q)
++    return S
++
++
++def main():
++    a = sys.argv[1:]
++    V = M.Vault()
++    if a[:1] == ["al"]:
++        json.dump(V.get_json(SB) if os.path.exists(os.path.join(M.REPO, SB)) else {}, open(a[1], "w", encoding="utf8"), ensure_ascii=False, indent=1)
++        return print("yazıldı:", a[1])
++    dosya = next((x for x in a[1:] if not x.startswith("--")), None)
++    T = json.load(open(dosya, encoding="utf8")) if dosya else V.get_json(SB)
++    S, kotu, n = sorular(V), 0, 0
++    for k in T:
++        if k not in S:
++            print("soru yok:", k); kotu += 1; continue
++        try:
++            L = uret(S[k], T[k]); n += len(L)
++            if "--ornek" in a:
++                v = L[0]; q = S[k]
++                print(f"\n[{k}] {len(L)} çeşit · {duz(v['q'])}\n   " + " || ".join(("✓" if i == q["a"] else "") + duz(x) for i, x in enumerate(v["o"])) + "\n   " + duz(re.sub(r"<br>", " ⏎ ", v["e"])))
++        except Uymaz as x:
++            print("✗", k, "·", x); kotu += 1
++        except Exception as x:
++            print("✗", k, "· hata:", type(x).__name__, x); kotu += 1
++    print(len(T) - kotu, "şablon tamam,", kotu, "sorunlu,", n, "çeşit")
++    if a[:1] == ["yaz"]:
++        if kotu:
++            sys.exit("önce sorunluları düzelt")
++        V.put_json(SB, T); V._sb = T
++        for it in V.cat["items"]:
++            if it["k"] == "test":
++                blob = V.get_json(f"d/{it['x']}")
++                if any(q["id"] in T or q.get("vr") for q in blob["data"]):
++                    M.write_test(V, it, blob); print(it["id"], sum(bool(q.get("vr")) for q in blob["data"]))
++        M.compute_refs(V); M.build_index(V); V.save()
++
++
++if __name__ == "__main__":
++    main()
 diff --git a/tools/uyum.js b/tools/uyum.js
 new file mode 100644
 index 0000000..23dbe61
@@ -6440,10 +7089,10 @@ index 0000000..ac1fa3b
 +    {"cekirdek": cekirdek, "ekle": ekle, "kaldir": kaldir}[sys.argv[1]](sys.argv[2])
 diff --git a/tools/yeni3.js b/tools/yeni3.js
 new file mode 100644
-index 0000000..e3eb294
+index 0000000..de6b2c1
 --- /dev/null
 +++ b/tools/yeni3.js
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,115 @@
 +// 3.0 denetimi (check_site.sh çalıştırır): canlı slayt, Çalış akışı, hazırlık tahmini, yardımcıyla konuşma (sahte Google ile; gerçek anahtar kullanılmaz)
 +const { chromium } = require("playwright");
 +const BASE = process.argv[2], PASS = process.env.MEDLOCK_PASS, SHOT = process.argv[3];
@@ -6470,7 +7119,8 @@ index 0000000..e3eb294
 +// uydurma geçmiş: tahmin 40 sorudan sonra çıkar
 +const gecmis = pg => pg.evaluate(async () => {
 +  const { S, PS, loadTest, today, addDays } = window.__ml, td = today(), qh = {}, srs = {}; let n = 0;
-+  for (const it of S.cat.items.filter(i => i.g === "k2" && i.k === "test" && !i.nb).slice(0, 5)) for (const q of (await loadTest(it)).data.slice(0, 40)) { const l = ++n % 3 ? 1 : 0, d = addDays(td, -(n % 20)); qh[it.id + "|" + q.id] = { n: 1, k: l, l, d, hh: [[d, l, 30]], t: q.t, c: it.c, at: Date.now() }; if (!l && n < 30) srs[it.id + "|" + q.id] = { b: 0, due: td, w: 1, t: Date.now(), u: Date.now() }; }
++  const kr = S.cat.kurullar.find(k => td >= k.start && td <= k.end), sor = g => S.cat.items.filter(i => i.g === g && i.k === "test" && !i.nb), g = kr && sor(kr.id).reduce((a, i) => a + Math.min(40, i.n), 0) > 60 ? kr.id : "k2";   // içinde bulunulan kurul (yeterli sorusu yoksa Kurul 2)
++  for (const it of sor(g).slice(0, 5)) for (const q of (await loadTest(it)).data.slice(0, 40)) { const l = ++n % 3 ? 1 : 0, d = addDays(td, -(n % 20)); qh[it.id + "|" + q.id] = { n: 1, k: l, l, d, hh: [[d, l, 30]], t: q.t, c: it.c, at: Date.now() }; if (!l && n < 30) srs[it.id + "|" + q.id] = { b: 0, due: td, w: 1, t: Date.now(), u: Date.now() }; }
 +  PS.set("qh", qh); PS.set("srs", srs); return n;
 +});
 +(async () => {
@@ -6533,6 +7183,27 @@ index 0000000..e3eb294
 +      await pg.click('#gks [data-dk="15"]'); await pg.click("#calb"); await sleep(1500); ok(await pg.$("#akb:not([hidden])"), ad + ": Çalış şeridi açılmadı"); const Y = [H()];
 +      for (let i = 0; i < 6 && await pg.$("#akb:not([hidden])"); i++) { await pg.click('#akb [data-ak="ileri"]'); await sleep(1700); Y.push(H()); }
 +      ok(Y.some(h => /^\/d\/.*on=/.test(h)) && Y.some(h => /^\/t\/mix/.test(h)), ad + ": Çalış adımları eksik (" + Y.join(" → ") + ")"); ok(await pg.$(".akson"), ad + ": bitiş kartı çıkmadı"); log.push(ad + ": " + Y.join(" → "));
++    });
++    // sayıları değişen hesap soruları, ipucu, benzer soru: motorda ve Tekrar'da
++    await step("hesap soruları", async () => {
++      const Q = [["bf-k2-derleme", "bfsb-cs-t001"], ["bf-k2-cikmis", "bf2cx-034"], ["bf-k2-derleme", "bfsb-vk-012"]], a = Q.map(x => x.join("|")), gir = (k, v) => pg.evaluate(([k, v]) => window.__ml.PS.set(k, v), [k, v]), oku = k => pg.evaluate(k => window.__ml.PS.get(k, {}), k);
++      const gun = await pg.evaluate(() => window.__ml.today()), dun = await pg.evaluate(() => window.__ml.addDays(window.__ml.today(), -2));
++      const mot = async (ids, mode, no) => { await gir("mix", { at: Date.now(), k: "mix:h" + no, t: "Hesap", c: "Karma", ids, auto: { mode, minutes: 5 }, back: "#/" }); await git("#/t/mix?r=h" + no); for (let i = 0; i < 40; i++) { const f = pg.frames().find(f => f !== pg.mainFrame()); if (f && await f.$(".qcard").catch(() => null)) return f; await sleep(200); } throw new Error("motor açılmadı"); };
++      await gir("qh", {}); await gir("srs", { [a[2]]: { b: 0, w: 2, due: gun, t: 1, u: 1 } }); await pg.evaluate(() => { for (const k in window.__ml.VRS) delete window.__ml.VRS[k]; });
++      let f = await mot(Q, "study", 1); ok(/38 cm/.test(await f.$eval("#stem", e => e.textContent)) && !(await f.$(".vrc")), ad + ": ilk görüşte sayılar değişmiş");
++      while (await f.$(".ipb")) { await f.click(".ipb"); await sleep(150); } ok((await f.$$(".ipk .cr")).length === 3 && !/1368|1458/.test(await f.$eval(".ipk", e => e.textContent)), ad + ": ipucu eksik ya da cevabı veriyor"); await shot("ipucu");
++      await f.click('.opt[data-i="2"]'); await sleep(300); let h = (await oku("qh"))[a[0]], s = (await oku("srs"))[a[0]]; ok(h && h.k === 0 && h.hh[0][4] === "i" && h.hh[0][3] == null && s && s.due > gun && !s.w, ad + ": ipucuyla doğru yanlış kaydedildi " + JSON.stringify([h && h.hh, s]));
++      await f.click('[data-act="next"]'); await sleep(200); await f.click('.opt[data-i="0"]'); await sleep(200); ok(!(await f.$(".bz")), ad + ": ilk yanlışta benzer soru çıktı"); await f.click('[data-act="next"]'); await sleep(200); await f.click('.opt[data-i="0"]'); await f.waitForSelector(".bz", { timeout: 8000 });
++      ok(await f.$eval("#stem", e => e.textContent) !== await f.$eval(".bz .stem", e => e.textContent) && /yeni sayılar/.test(await f.$eval(".bzh", e => e.textContent)), ad + ": üçüncü yanlışta yeni sayılı soru gelmedi"); await f.click(".bz .opt"); await sleep(200); ok(await f.$(".bz .fb") && /b/i.test((await oku("qh"))[a[2]].hh[0][4]), ad + ": benzer sorunun cevabı işlenmedi"); await shot("benzer");
++      f = await mot(Q, "exam", 2); let n = 0; for (let i = 0; i < 3; i++) { if (await f.$(".vrc")) n++; ok(!(await f.$(".ipb")), ad + ": sınav modunda ipucu var"); const nx = await f.$('[data-act="next"]'); if (nx) await nx.click(); await sleep(150); } ok(n === 3, ad + ": ikinci görüşte " + n + "/3 sorunun sayısı değişti");
++      await git("#/t/bf-k2-cikmis"); for (let i = 0; i < 40; i++) { f = pg.frames().find(f => f !== pg.mainFrame()); if (f && await f.$(".gobar .go").catch(() => null)) break; await sleep(200); } await f.click(".gobar .go"); await sleep(500); n = 0; for (let i = 0; i < 60; i++) { if (await f.$(".vrc")) n++; const nx = await f.$('[data-act="next"]'); if (!nx) break; await nx.click(); } ok(!n, ad + ": çıkmış testinde " + n + " sorunun sayısı değişmiş");
++      // Tekrar: hesap (3. yanlış) ve hesapsız (Bilmiyorum)
++      const D = await pg.evaluate(async () => { const M = window.__ml, B = await M.loadTest(M.S.byId["tb-k2-derleme"]); for (const q of B.data) if (!q.vr && await M.bzBul("tb-k2-derleme|" + q.id, null)) return "tb-k2-derleme|" + q.id; });
++      for (const k of [a[0], D]) {
++        await gir("qh", { [k]: { n: 2, k: 0, l: 0, d: dun, t: "x", c: "Biyofizik", at: 1, hh: [[dun, 0, 9, 1]] } }); await gir("srs", { [k]: { b: 0, w: 2, due: gun, t: 1, u: 1 } }); await git("#/"); await git("#/tekrar?s=1&e=" + k.length); await pg.waitForSelector("#rvidk"); const hs = k === a[0]; ok(!!(await pg.$(".rvpage .vrc")) === hs && !!(await pg.$(".ipb")) === hs, ad + ": Tekrar'da etiket ya da ipucu yanlış " + k);
++        await pg.click("#rvidk"); await pg.waitForSelector("#rvbz .bz", { timeout: 9000 }); await pg.click("#rvbz .opt"); await sleep(200); const z = (await oku("qh"))[k].hh.at(-1); ok(await pg.$("#rvbz .fb") && /b/i.test(z[4]) && z[3] === -1 && !!z[6] === hs, ad + ": Tekrar kaydı " + JSON.stringify(z)); if (hs) await shot("tekrar-benzer");
++      }
++      log.push(ad + " hesap soruları tamam");
 +    });
 +  }
 +  await b.close(); console.log(JSON.stringify({ ok: !fails.length, fails, log }, null, 1)); process.exit(fails.length ? 1 : 0);
