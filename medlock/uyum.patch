@@ -1,7 +1,7 @@
-# MedLock 3.0 yaması · 2026-12-30 · taban: MedLock 0c3ca7c Drive denetimi: bekleyen büyük slayt kaydı, ses kaydı eşlemesi
+# MedLock 3.0 yaması · 2027-01-02 · taban: MedLock 97a8cee Drive denetimi: K1 PCR ve Solüsyon Hazırlama notları, K1 Tıbbi Biyoloji derlem
 # Uygulama adımları: UYUM.md › Yayına alma. d/ (şifreli katmanlar) ve v.json yamada yok.
 diff --git a/CLAUDE.md b/CLAUDE.md
-index 30c8db8..a7e54c9 100644
+index 7fbbbce..10a7ae2 100644
 --- a/CLAUDE.md
 +++ b/CLAUDE.md
 @@ -3,6 +3,7 @@
@@ -113,20 +113,29 @@ index 30c8db8..a7e54c9 100644
  Elenen: günlük soru üst sınırı (sorun çok çözmek değil, geç başlamak). Yerine uzun süredir açılmamış ders için uyarı düşünülebilir; Buğra'ya ayrıca sorulmadı.
  
  ## Tekrar, sınav öncesi ve final dönemi
-@@ -286,10 +317,11 @@ Hoca Mustafa Sarıkaya bütün slaytlarını WhatsApp'tan toplu gönderdi; Buğr
+@@ -286,10 +317,20 @@ Hoca Mustafa Sarıkaya bütün slaytlarını WhatsApp'tan toplu gönderdi; Buğr
  `tools/anatomi.py`: genel anatomi Latincesi (ders kaynağı değil, uygulamada böyle yazıyor; Buğra bunu açıkça istedi): kelimeler (isim/sıfat, kategori, Türkçe anlam ve -in/iyelik biçimleri), örnek terimler (`EX`, Latince + doğru Türkçe adı), dilbilgisi dersleri. `python3 tools/anatomi.py` örneklerin hepsi çözülüyor mu diye bakar.
  - Blob `d/<hid("anatomi")>`, katalogda `lat`. `index`/`add-doc` her seferinde yeniden kurar ve slaytlardaki Latince terimleri tarar (`sl`, sayfa dizini `pg`; slayt görünümünde sözlük düğmesi çıkar).
  - Anatomi/Histoloji slaytları gelince: slaytta geçen ama çözülemeyen kelimeleri (`anatomi.py` içinde N/A listelerine) ekle; testlerde yine yalnız slayt kaynak olur. 24 Kas: Deniz Ay'ın 5 destesindeki 78 kelime eklendi (anlamlar slayttan). Slaytlarda cins hataları var (os "Masc.", systema "Fem.", funiculus "Fem."); sözlük ve kartlar doğrusunu kullanır (slayt 155: os neutrum). latinceye-giris s. 84'te "Crus (Fem)" yanlış, crus neutrum. 4 Ara taramasında da: foramen "Fem." (anatomide-sik-kullanilan-terimler s. 4), systema "Fem." (latince-sifatlar s. 48), "Corpus cavernosus" (latince-sifatlar s. 70; doğrusu cavernosum).
 +- **Ad kuralı (23 Ara):** hocanın slaytı → sözlük → atlas; aynı yapının Türkçesi her yerde aynı başlar. Sözlük anlamları hocanın sözlük slaytına uyduruldu (anatomide-sik-kullanilan-terimler s. 3–7: fovea "genişçe, fazla derin olmayan çukur", crista "ibik, keskin kenar", tuber, tuberculum, tuberositas, eminentia, hiatus, lamina, pars, truncus). "Topuk" yalnız calx/calcaneus (slaytta kalkaneal = topuk); malleolus = ayak bileği çıkıntısı. Yeni slayt gelince önce sözlük, sonra atlas (`UYUM.md` › Adlar).
  - Eski kök sözlüğü (`kokler.py`, `lex`) "Kökler" sekmesinde durur. Tekrar anahtarları: `lex|<kök>`, `lat|w:<kelime>`, `lat|t:<terim>`.
  
++## Önizleme (özel artifact; Buğra yayına çıkmamış sürümü buradan dener)
++https://claude.ai/artifact/ARYqspCkZqic2qmZRmrEDU (slug `4c4fb8e0-81ed-4392-806b-bb1f83a1290f`), yalnız Buğra'nın hesabında açılır; **yayın değildir, canlıya dokunmaz**. 2 Oca 2027, Buğra "3.0 ve atlası da at" deyince yenilendi (23 Ara'dan kalmaydı): gerçek tarih, Kurul 3 tam, öbür kurulların bütün soruları ve önemli slaytları. Geliştirme dalında gözle görülür bir şey değişince bunu da yenile.
++```
++node tools/onizle_ornek.js http://127.0.0.1:8771/ML3/ ornek.json            # uydurma örnek kayıtlar (geliştirme klasörü yerelde sunulur)
++python3 tools/onizle.py <çıktı klasörü> <atlas deposu> ornek.json          # çıktı klasörü durursa anahtar aynı kalır, yalnız değişen dosyalar yüklenir
++node tools/onizle_dene.js http://127.0.0.1:8771/ONIZ/ [resim klasörü] [yedek.json]   # telefon ve tablet, kum havuzu çerçevesi; fails boş olmalı
++```
++Sonra `publish_files` (patch, aynı slug; bir çağrıda en çok 64 MiB): önce yeni `veri/*.json` paketleri, sonra sayfa, `dizin.json` ve kalanlar; eski paketler `remove` ile. Açılış kartında "Kendi kayıtlarınla dene": MedLock › Ayarlar › Yedek al dosyası örneğin yerine geçer, cihazdan çıkmaz. Senkron, indirme ve yardımcı orada çalışmaz.
++
  ## Denetim
 -`MEDLOCK_PASS=... bash tools/check_site.sh` bütün blobları çözer, siteyi yerelde sunar ve telefon/tablet boyutunda giriş, slayt, test ("Slayta git"), sonuç, tekrar ve arama akışını (`tools/e2e.js`) ve geri tuşunu (`tools/back.js`) dener (Playwright gerekir). Çıktılardaki `fails` boş olmalı.
 +`MEDLOCK_PASS=... bash tools/check_site.sh` bütün blobları çözer, siteyi yerelde sunar ve telefon/tablet boyutunda giriş, slayt, test ("Slayta git"), sonuç, tekrar ve arama akışını (`tools/e2e.js`) ve geri tuşunu (`tools/back.js`) dener (Playwright gerekir). Çıktılardaki `fails` boş olmalı. Atlas ya da yardımcı açıkken `tools/uyum.sh <atlas klasörü>` da.
  
  ## Astronomican
  Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor. Yeni test ve notlar sadece MedLock'a eklenir.
-@@ -331,7 +363,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -331,7 +372,7 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Profiller ve senkron
  - Her kullanıcının ilerlemesi (tekrar listesi, test sonuçları ve yarım kalan test durumları, işaretler, döndürülmüş sayfalar, ilerleme istatistikleri, hata bildirimleri) cihazda `ml.p.<profil>` anahtarında durur. Uygulama hataları cihazda `ml.errs`.
  - Senkron anahtarı (yalnız `gist` yetkili GitHub anahtarı) **repoya ve kataloğa asla konmaz**; her cihazda Ayarlar › Profil › Cihazlar arası senkron'dan girilir ve yalnız o cihazda durur. Profiller "MedLock senkron" adlı gizli gist'te `p-<profil>.txt` olarak, uygulama anahtarıyla AES-GCM şifreli tutulur ve cihazlar arasında birleştirilir (kayıt bazında en yeni kazanır; deneme geçmişi ve günlük sayılar birleşir). Profil kimliği adın kendisidir: her cihazda aynı adı kullanmak gerekir.
@@ -135,7 +144,7 @@ index 30c8db8..a7e54c9 100644
  - Sayım: her cevap bir kez (`days`): motorda sayılan soru id'leri `run.mlc`'de; tekrarda aynı oturumda yeniden sorulan sayılmaz. Konu hakimiyeti ve "ilk denemede doğru" yalnız o günün ilk cevabından (`qhRecord`). Seri: en az 1 soru ya da 15 dk çalışma (Saat ya da kendiliğinden sayılan); Pazartesi–Pazar haftasında 1 gün ara serbest (`STREAK_TXT`).
  - Senkron: `syncNow` sürerken yeniden çağrılırsa aynı sözü (`SY.p`) döndürür; GitHub istekleri `fetchT` ile 20 sn'de keser. (Eskiden meşgulken hemen dönüyordu ve Düello'nun "senkron bekleniyor" yeniden çizimi sonsuz döngüye girip uygulamayı donduruyordu.) Düello ilk açılışta yalnız bir kez kendiliğinden eşitler (`SY.dt`).
  - Denetim betiği api.github.com isteklerini engeller; gerçek senkron verisine dokunmaz.
-@@ -340,3 +372,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
+@@ -340,3 +381,16 @@ Eski merkez sayfa (claude.ai artifact) bir prototipti ve artık güncellenmiyor.
  ## Boyut
  GitHub Pages sitesi 1 GB'ı geçmemeli. Yatay slaytlar 1100 px WebP q52 (~40 KB/sayfa); dikey A4 sayfalar (not, özet, çıkmış) küçük yazı yüzünden 1800 px q62 (~60–250 KB/sayfa). Ne kadar yer kaldığını izle (`du -sh d`).
  Videolar Drive'da durur (`add-video`), yer tutmaz. Yer biterse (~800 MB): Buğra yeni boş bir depo açar (ör. `MedLock-2`) ve Pages'i açar. Bütün Pages siteleri aynı kökte (tixdinakar.github.io) olduğu için uygulama oradaki blobları doğrudan okuyabilir; aynı anahtarla şifrelenir, şifre tek kalır. O zaman katalog öğelerine depo alanı (`r`) eklenip uygulama ve `medlock.py` buna göre güncellenecek. Eski Astronomican depoları kullanılmaz. Video ve ses GitHub'a uygun değil (dosya başına 100 MB sınırı); gerekirse Drive'da durur, MedLock bağlantı verir. Yalnız görselleri yenilemek için `add_doc(..., keep_text=True)` eski OCR metnini korur.
@@ -553,7 +562,7 @@ index 147ebe8..2e7753c 100644
 +.bzh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px}
 +.bzh b{font-size:16px}.bzh span{font-size:13px;color:var(--muted)}
 diff --git a/app.js b/app.js
-index bfaa0eb..d6e90ea 100644
+index bfaa0eb..97f74a5 100644
 --- a/app.js
 +++ b/app.js
 @@ -4,8 +4,27 @@
@@ -578,7 +587,7 @@ index bfaa0eb..d6e90ea 100644
 +    "İlerleme › Rapor: bugün, dün ve son 7 gün; hangi konularda yükseldin, hangilerinde zorlandın",
 +    "Hesap sorusu yeniden gelince sayıları değişiyor (100 soru); çıkmışlarda kendi sayılarıyla duruyor",
 +    "Hesap sorusunda İpucu: çözümün adımları sonuca varmadan tek tek açılır (çalışma modunda ve Tekrar’da). İpucuyla yaptığın soru yarın yeniden gelir",
-+    "Aynı soruyu üçüncü kez kaçırınca açıklamanın altında aynı bilgiyi soran başka bir soru çıkıyor",
++    "Aynı soruyu üçüncü kez kaçırınca açıklamanın altında benzer bir soru çıkıyor; hesap sorusunda aynı soru yeni sayılarla",
 +    "Soruya koyduğun ? ve ✕ işaretleri, süren ve seçtiğin yanlış şık artık soru geçmişinde saklanıyor",
 +    "3D atlas: Kurul 3 kemikleri için adım adım dersler, “Sağ mı, sol mu?” ve test. Yanlışların Tekrar’a gelir"
 +  ] },
@@ -590,7 +599,7 @@ index bfaa0eb..d6e90ea 100644
  ];
  const vcmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
 -const APPV = "81d7379688";                            // arayüz sürümü; tools/medlock.py stamp yazar
-+const APPV = "1c16b257cc";                            // arayüz sürümü; tools/medlock.py stamp yazar
++const APPV = "bb7cc5010b";                            // arayüz sürümü; tools/medlock.py stamp yazar
  const INT = [1, 3, 7, 14, 30];             // Leitner aralıkları (gün)
  const $ = (s, el = document) => el.querySelector(s);
  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -6587,6 +6596,282 @@ index c6ee974..afe7c40 100644
      elif a.cmd == "uyut":
          U = [c for c in V.cat.get("uyut", []) if c != a.course]
          if a.course and not a.rm:
+diff --git a/tools/onizle.js b/tools/onizle.js
+new file mode 100644
+index 0000000..254f097
+--- /dev/null
++++ b/tools/onizle.js
+@@ -0,0 +1,64 @@
++// MedLock önizlemesi (tools/onizle.py kurar): sayfanın istediği şifreli dosyaları yanındaki paketlerden verir, ilk açılışta örnek kayıt koyar.
++// Uygulama kodu (app.js, app.css, engine.html) geliştirme sürümünün aynısıdır. Bu sayfa canlı MedLock'a, senkrona ve Google'a bağlanmaz.
++(() => {
++  const asil = window.fetch.bind(window), kok = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), pak = new Map(), $ = i => document.getElementById(i);
++  const json = (u, o) => asil(u, o).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
++  const dizin = json("veri/dizin.json", { cache: "no-cache" }), paket = n => { if (!pak.has(n)) pak.set(n, dizin.then(D => json("veri/" + D.p[n] + ".json")).catch(e => { pak.delete(n); throw e; })); return pak.get(n); };
++  const bayt = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
++  const cevap = (govde, tip) => new Response(govde, { status: 200, headers: { "Content-Type": tip || "application/octet-stream" } });
++
++  // yardımcı 3.0'da kapalı gelir; biri burada açarsa gerçek model yerine yanıtın görünüşü çıkar
++  function ornek(o) {
++    let g = ""; try { const b = JSON.parse(o.body); g = b.contents.map(x => x.parts.map(p => p.text || "").join("\n")).join("\n"); } catch (e) {}
++    const s = (/\[s\. (\d+)\]/.exec(g) || /(?:SLAYT|Slayt|SAYFA|s\.) (\d+)/.exec(g) || [])[1];
++    const y = "Önizlemede **gerçek model bağlı değil**; bu yazı yalnız yanıtın nasıl göründüğünü gösteriyor.\n\nMedLock'ta kendi ücretsiz anahtarını girince burada baktığın yerle ilgili gerçek yanıt gelir." + (s ? "\n\n- Slayta dayanan cümlenin yanında numarası durur [s. " + s + "]; dokununca o slayt açılır.\n- Slaytta olmayan bilgi \"Slaytta yok:\" diye ayrılır." : "");
++    const L = y.match(/[\s\S]{1,14}/g), e = new TextEncoder();
++    return new Response(new ReadableStream({ async start(c) { for (let i = 0; i < L.length; i++) { await new Promise(r => setTimeout(r, 35)); c.enqueue(e.encode("data: " + JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text: L[i] }] }, ...(i === L.length - 1 ? { finishReason: "STOP" } : {}) }] }) + "\n\n")); } c.close(); } }), { status: 200, headers: { "Content-Type": "text/event-stream" } });
++  }
++
++  window.fetch = async (u, o) => {
++    const tam = new URL(typeof u === "string" ? u : u.url || String(u), location.href).href.replace(/[?#].*$/, ""), y = tam.startsWith(kok) ? tam.slice(kok.length) : null;
++    if (y === null) {
++      if (/generativelanguage\.googleapis\.com|api\.groq\.com/.test(tam)) return /\/models$/.test(tam) ? cevap(JSON.stringify({ models: [{ name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] }] }), "application/json") : ornek(o || {});
++      if (/api\.github\.com|gist/.test(tam)) throw new TypeError("Önizlemede senkron kapalı");
++      return asil(u, o);
++    }
++    if (y === "v.json") return cevap(JSON.stringify(window.ONIZ.v), "application/json");
++    if (/^d\//.test(y)) {
++      const D = (await dizin).d, p = y in D ? y : /^d\/\w+\/\d+$/.test(y) ? "yok" : null; if (!p) return new Response("", { status: 404 });
++      return cevap(bayt((await paket(D[p]))[p]));
++    }
++    return asil(tam, o);
++  };
++
++  // örnek kayıt: ilk açılışta ve örnek kayıtlar yenilenince; burada çözülmüş önceki kayıt silinmez, ml.eski'de durur (yüklenen yedek saklanmaz, dosyası kişide)
++  const kur = async D => {
++    const eski = localStorage.getItem("ml.yedek") ? null : localStorage.getItem("ml.p.dene"); Object.keys(localStorage).filter(k => /^ml\./.test(k)).forEach(k => localStorage.removeItem(k));
++    for (const [k, v] of Object.entries(await json("veri/ornek.json", { cache: "no-cache" }))) localStorage.setItem(k, v);
++    localStorage.setItem("ml.ornek", D.s); if (eski) try { localStorage.setItem("ml.eski", eski); } catch (e) {}
++  };
++  // kişinin kendi yedeği örneğin yerine geçer, bu cihazdan çıkmaz. Uygulama sayfa kapanırken bellekteki kaydı yazdığı için yedek önce ml.gelen'de bekler, yeni açılışta uygulamadan önce yerine konur
++  const koy = () => {
++    const g = localStorage.getItem("ml.gelen"); if (!g) return; localStorage.removeItem("ml.gelen"); const j = JSON.parse(g), ad = j.p.name || "Önizleme"; ["gdl", "tko", "tky", "tkc"].forEach(k => localStorage.removeItem("ml." + k + ".dene")); ["ml.ak", "ml.eski"].forEach(k => localStorage.removeItem(k));
++    localStorage.setItem("ml.p.dene", JSON.stringify(Object.assign({}, j.p, { id: "dene", name: ad }))); localStorage.setItem("ml.profiles", JSON.stringify([{ id: "dene", name: ad }])); localStorage.setItem("ml.yedek", j.at);
++  };
++  const hazir = (async () => {
++    const D = await dizin; let y = null;
++    try { if (localStorage.getItem("ml.ornek") !== D.s) await kur(D); koy(); localStorage.setItem("ml.k", JSON.stringify(D.k)); y = localStorage.getItem("ml.yedek"); } catch (e) { console.warn("kayıt yeri yok", e); }
++    return y;
++  })();
++  const yedek = async f => {
++    const j = JSON.parse(await f.text()); if (j.medlock !== 2 || !j.profile) throw new Error("yedek değil");
++    localStorage.setItem("ml.gelen", JSON.stringify({ at: String(j.at || "").slice(0, 10) || "yedek", p: j.profile }));
++  };
++
++  const kutu = $("oniz"), kapat = h => { kutu.hidden = true; try { sessionStorage.setItem("ml.oniz", "1"); } catch (e) {} if (h) location.hash = h; };
++  let gor = false; try { gor = !!sessionStorage.getItem("ml.oniz"); } catch (e) {}
++  $("on1").onclick = () => kapat("#/"); $("on2").onclick = () => kapat("#/tekrar?s=1&c=Biyofizik");
++  $("on3").querySelector("input").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await yedek(f); location.reload(); } catch (x) { $("onm").textContent = "Bu dosya açılamadı: MedLock’un “Yedek al” ile verdiği .json dosyasını seç."; e.target.value = ""; } };
++  $("on4").onclick = () => { try { localStorage.removeItem("ml.ornek"); } catch (e) {} location.reload(); };
++  hazir.then(y => {
++    if (y) { $("onm").textContent = "Kendi yedeğin yüklü (" + y.split("-").reverse().join(".") + "). Burada yaptıkların MedLock’a geçmez."; $("on2").hidden = true; $("on4").hidden = false; $("on3").firstChild.textContent = "Daha yeni bir yedek seç"; }
++    kutu.hidden = gor; const s = document.createElement("script"); s.src = "app.js"; document.body.appendChild(s);
++  }, e => { $("app").innerHTML = '<div class="boot"><p style="color:#fff;padding:20px">Önizleme dosyaları açılamadı. Sayfayı yenile.</p></div>'; console.error(e); });
++})();
+diff --git a/tools/onizle.py b/tools/onizle.py
+new file mode 100644
+index 0000000..9e70005
+--- /dev/null
++++ b/tools/onizle.py
+@@ -0,0 +1,112 @@
++#!/usr/bin/env python3
++"""MedLock önizlemesi (Buğra'nın özel artifact'i): yayına çıkmamış sürüm, kendi anahtarıyla şifrelenmiş küçük kasa, örnek kayıtlar ve atlasla birlikte.
++  MEDLOCK_PASS=... python3 tools/onizle.py <boş çıktı klasörü> <atlas deposu> <ornek.json>
++Örnek kayıtları tools/onizle_ornek.js üretir, sonucu tools/onizle_dene.js dener. Çıktı ders içeriği taşır: repoya konmaz, yalnız özel artifact'e gider.
++Uygulama kodu aynen kopyalanır; sayfanın istediği d/ dosyalarını onizle.js yanındaki paketlerden verir. Canlı MedLock'a, senkrona ve Google'a bağlanmaz."""
++import base64, copy, gzip, hashlib, hmac, io, json, os, re, secrets, shutil, subprocess, sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import medlock as M
++from cryptography.hazmat.primitives.ciphers.aead import AESGCM
++from PIL import Image, ImageDraw, ImageFont
++ML = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT, AT, ORN = map(os.path.abspath, sys.argv[1:4])
++V = M.Vault()
++# önizlemenin kendi anahtarı; çıktı klasöründe eskisi varsa o kalır, böylece içeriği değişmeyen paketlerin adı da değişmez ve yeniden yüklenmesi gerekmez
++DEK = base64.b64decode(json.load(open(OUT + "/veri/dizin.json"))["k"]) if os.path.exists(OUT + "/veri/dizin.json") else secrets.token_bytes(32); A = AESGCM(DEK)
++shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/veri")
++def kilit(b): iv = hmac.new(DEK, b, hashlib.sha256).digest()[:12]; return iv + A.encrypt(iv, b, None)
++var = lambda p: os.path.exists(f"{ML}/{p}")
++
++# ---- içerik: bütün testler ve kartlar; içinde bulunulan kurulun belgeleri tam, öbürlerinin önemli sayfaları ----
++C = copy.deepcopy(V.cat); bugun = __import__("datetime").date.today().isoformat()
++KR = next((k["id"] for k in C["kurullar"] if k["start"] <= bugun <= k["end"]), "k3"); TAM, BELGE = {"enzimlere-giris"}, {"k2-sinav-sabahi-notu", "k2-formuller"}
++C["items"] = [i for i in C["items"] if i["k"] in ("slayt", "test", "kart") or i["id"] in BELGE or (i["g"] == KR and i["k"] in ("not", "ozet", "cikmis"))]
++for a in ("todo", "skip", "takvim"): C.pop(a, None)
++for i in C["items"]:
++    for a in ("src", "qb"): i.pop(a, None)
++C["atlas"] = {"u": "atlas/index.html", "on": 1}
++oku = lambda p: json.loads(gzip.decompress(V.get(p)))
++hesap = {}                                                      # sayıları değişen soruların dayandığı slaytlar da görünsün
++for i in C["items"]:
++    if i["k"] != "test": continue
++    T = oku(f"d/{i['x']}")
++    for q in T["data"]:
++        r = (T.get("refs") or {}).get(q["id"])
++        if q.get("vr") and r: hesap.setdefault(r[0], set()).update(r[1])
++G = {"test": [], "kart": [], "ara": [], "metin": [], "resim": []}                         # paket sırası: sık istenen küçük dosyalar bir arada
++for i in sorted(C["items"], key=lambda i: i["g"] != KR):
++    x = i["x"]
++    if i["k"] in ("test", "kart"): G[i["k"]].append(f"d/{x}"); continue
++    G["metin"] += [f"d/{x}/{f}" for f in "tko" if var(f"d/{x}/{f}")]
++    O = oku(f"d/{x}/o").get("s", []) if var(f"d/{x}/o") else []
++    G["resim"] += [f"d/{x}/{p}" for p in range(1, i["n"] + 1)
++                   if i["k"] != "slayt" or i["g"] == KR or i["id"] in TAM or p == 1 or (p <= len(O) and O[p - 1] >= 2) or p in hesap.get(i["id"], ())]
++for a in ("lat", "lex"):
++    if C.get(a): G["test"].append("d/" + C[a]["x"])
++for y in (C.get("yrd") or {}).values(): G["test"].append("d/" + y["x"])
++G["ara"].append("d/s")
++im = Image.new("RGB", (1100, 825), "#eef1f7"); d = ImageDraw.Draw(im); f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
++for k, t in enumerate(("Bu slaytın resmi önizlemede yok.", "Asıl MedLock’ta bütün slaytlar var.")): d.text((550 - d.textlength(t, font=f) / 2, 360 + k * 54), t, fill="#5f677d", font=f)
++b = io.BytesIO(); im.save(b, "WEBP", quality=60)
++
++# ---- paketler (~1,6 MB); adları içerikten, tarayıcıda kalan eski paket yenisiyle karışmasın ----
++P, D = [], {}
++def paketle(L):
++    cur, sz = {}, 0
++    for p, v in L:
++        z = base64.b64encode(kilit(v)).decode()
++        if sz and sz + len(z) > 1_700_000: P.append(cur); cur, sz = {}, 0
++        cur[p] = z; sz += len(z); D[p] = len(P)
++    if cur: P.append(cur)
++paketle([("d/c", gzip.compress(json.dumps(C, ensure_ascii=False).encode(), mtime=0)), ("yok", b.getvalue())])
++for g in G.values(): paketle([(p, V.get(p)) for p in g])
++AD = []
++for c in P: s = json.dumps(c); h = hashlib.sha256(s.encode()).hexdigest()[:12]; AD.append(h); open(f"{OUT}/veri/{h}.json", "w").write(s)
++orn = open(ORN, encoding="utf-8").read(); json.loads(orn); open(OUT + "/veri/ornek.json", "w", encoding="utf-8").write(orn)
++json.dump({"d": D, "p": AD, "k": base64.b64encode(DEK).decode(), "s": hashlib.sha256(orn.encode()).hexdigest()[:8]}, open(f"{OUT}/veri/dizin.json", "w"))
++
++# ---- uygulama ve atlas ----
++for f in ("app.css", "engine.html"): shutil.copy(f"{ML}/{f}", OUT)
++s = open(f"{ML}/app.js", encoding="utf-8").read(); assert s.count('const NAME = "MedLock";') == 1
++open(f"{OUT}/app.js", "w", encoding="utf-8").write(s.replace('const NAME = "MedLock";', 'const NAME = "MedLock önizleme";'))
++os.makedirs(OUT + "/icons"); [shutil.copy(f"{ML}/icons/{n}.png", OUT + "/icons") for n in (64, 192)]
++shutil.copy(f"{ML}/tools/onizle.js", OUT + "/oniz.js"); subprocess.run(["python3", f"{AT}/kaynak/uyum.py", "artifact", OUT + "/atlas"], check=True, stdout=subprocess.DEVNULL)
++app, VER = re.search(r'const APPV = "(\w+)"', s)[1], re.search(r'const VERSION = "([\d.]+)"', s)[1]; ROMA = {"k1": "1", "k2": "2", "k3": "3", "k4": "4"}[KR]
++open(f"{OUT}/index.html", "w", encoding="utf-8").write(f'''<!DOCTYPE html>
++<html lang="tr">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++<title>MedLock {VER} önizleme</title>
++<meta name="claude:search" content="MedLock {VER}'ın denenebilir önizlemesi: ana sayfada Çalış düğmesi ve hazırlık haritası, canlı slaytlar (Kapat-aç, Önemliler, Yazı), sayıları değişen hesap soruları, ipucu ve benzer soru, 3D anatomi atlası. Örnek kayıtlarla ya da kişinin kendi yedek dosyasıyla açılır; canlı uygulamaya bağlı değildir.">
++<meta name="theme-color" content="#121a33">
++<link rel="icon" type="image/png" href="icons/64.png">
++<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
++<link rel="stylesheet" href="app.css">
++<style>
++#oniz{{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(8,12,28,.66);font:16px/1.5 var(--f-ui)}}
++#oniz[hidden]{{display:none}}
++#oniz>div{{width:100%;max-width:440px;padding:22px 20px;border-radius:18px;background:#fff;color:#151b2e}}
++#oniz h2{{margin:0 0 6px;font:700 22px/1.2 var(--f-cond)}}
++#oniz p{{margin:0 0 12px}}#oniz .ku{{margin:12px 0 0;font-size:14px;color:#5f677d}}
++#oniz button,#oniz label{{display:block;box-sizing:border-box;width:100%;min-height:48px;margin-top:8px;padding:11px 16px;border:1px solid #c9cfdd;border-radius:12px;background:#fff;color:#151b2e;font:600 16px/1.35 var(--f-ui);text-align:left;cursor:pointer}}
++#oniz button small,#oniz label small{{display:block;font-weight:400;font-size:14px;color:#5f677d}}
++#oniz button.a{{border-color:#121a33;background:#121a33;color:#fff;text-align:center}}
++#oniz input{{position:absolute;width:1px;height:1px;opacity:0}}#oniz :focus-visible,#oniz label:focus-within{{outline:3px solid #7f9cf5;outline-offset:2px}}
++</style>
++</head>
++<body>
++<div id="app"><div class="boot"><img src="icons/192.png" alt="" width="72" height="72"></div></div>
++<div id="toast" role="status" aria-live="polite"></div>
++<div id="oniz" hidden><div role="dialog" aria-modal="true" aria-labelledby="onb"><h2 id="onb">MedLock {VER} önizlemesi</h2>
++<p id="onm">Kayıtlar örnek. Burada yaptıkların MedLock’a geçmez.</p>
++<button type="button" class="a" id="on1">Ana sayfadan başla</button>
++<button type="button" id="on2">Yeni hesap sorularını dene<small>Sayılar değişiyor, İpucu düğmesi, üçüncü yanlışta benzer soru</small></button>
++<label id="on3">Kendi kayıtlarınla dene<small>MedLock › Ayarlar › Yedek al ile inen dosyayı seç</small><input type="file" accept="application/json,.json"></label>
++<button type="button" id="on4" hidden>Örnek kayıtlara dön</button>
++<p class="ku">Kurul {ROMA} tam; öbür kurulların bütün soruları ve önemli slaytları var. Senkron, indirme ve yardımcı burada çalışmaz.</p></div></div>
++<script>window.ONIZ = {{ v: {{ c: "oniz", app: "{app}" }} }};</script>
++<script src="oniz.js"></script>
++</body>
++</html>
++''')
++T = [(os.path.join(r, f), os.path.getsize(os.path.join(r, f))) for r, _, F in os.walk(OUT) for f in F]
++print("kurul", KR, "öğe", len(C["items"]), "dosya", len(D), "paket", len(P), "veri MB", round(sum(b for a, b in T if "/veri/" in a and "/atlas/" not in a) / 1e6, 1), "toplam", len(T), "dosya", round(sum(b for _, b in T) / 1e6, 1), "MB")
+diff --git a/tools/onizle_dene.js b/tools/onizle_dene.js
+new file mode 100644
+index 0000000..eba4119
+--- /dev/null
++++ b/tools/onizle_dene.js
+@@ -0,0 +1,39 @@
++// Önizlemeyi artifact'e benzer koşulda dener: kum havuzu çerçevesi, dışarı bağlantı kapalı.  node tools/onizle_dene.js http://127.0.0.1:8771/ONIZ/ [resim klasörü] [yedek.json]
++const { chromium } = require("playwright"), sleep = ms => new Promise(r => setTimeout(r, ms)), [, , ADR, SHOT, YEDEK] = process.argv, KOK = new URL(ADR).origin, YOL = new URL(ADR).pathname;
++(async () => { const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] }), F = [], L = [], ok = (x, m) => { if (!x) F.push(m); };
++  for (const [n, o] of [["tel", { viewport: { width: 412, height: 860 }, deviceScaleFactor: 2 }], ["tab", { viewport: { width: 1280, height: 760 } }]]) {
++    const c = await b.newContext(Object.assign({ hasTouch: true, serviceWorkers: "block" }, o)), pg = await c.newPage(), E = [], D = new Set(); pg.on("pageerror", e => E.push(e.message)); pg.on("console", m => { if (m.type() === "error" && !/fonts\.g|ERR_|net::/.test(m.text())) E.push("konsol: " + m.text().slice(0, 200)); });
++    await pg.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), r => { D.add(new URL(r.request().url()).host); r.abort(); });
++    await pg.route("**/kabuk.html", r => r.fulfill({ contentType: "text/html", body: '<!DOCTYPE html><style>html,body{margin:0;height:100%}iframe{width:100%;height:100%;border:0}</style><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="fullscreen" src="' + YOL + 'index.html"></iframe>' }));
++    const sh = x => SHOT && pg.screenshot({ path: `${SHOT}/o-${n}-${x}.png` }), cer = async () => { for (let i = 0; i < 60; i++) { const f = pg.frames().find(x => x.url().includes(YOL + "index.html")); if (f && await f.evaluate(() => !document.getElementById("oniz").hidden || !!document.querySelector("#main")).catch(() => 0)) return f; await sleep(250); } throw new Error("önizleme açılmadı"); };
++    const git = async (f, h, w) => { await f.evaluate(x => { location.hash = x; }, h); await sleep(w || 1500); }, say = (f, s) => f.$$eval(s, e => e.length), yaz = (f, s) => f.$eval(s, e => e.innerText.replace(/\s*\n+\s*/g, " | ")).catch(() => "");
++    const adim = async (ad, fn) => { try { await fn(); } catch (e) { F.push(n + " " + ad + ": " + e.message.split("\n")[0]); await sh("hata-" + ad.replace(/\W+/g, "")); } };
++    // eski önizlemeyi açmış cihaz: önceki kayıt silinmeden örnek yenilenir
++    await pg.goto(KOK + YOL + "oniz.js"); await pg.evaluate(() => { localStorage.setItem("ml.p.dene", '{"id":"dene","name":"Önizleme","qh":{}}'); localStorage.setItem("ml.oniz", "1"); localStorage.setItem("ml.v", '{"c":"oniz","app":"eski"}'); localStorage.setItem("ml.k", '"AAAA"'); });
++    await pg.goto(KOK + "/kabuk.html"); let f = await cer(); await f.waitForSelector(".hero", { timeout: 30000, state: "attached" }); await sh("0-kart");
++    await adim("ilk açılış", async () => { ok(await f.$eval("#oniz", e => !e.hidden), n + ": karşılama kartı çıkmadı"); ok(await f.evaluate(() => !!localStorage.getItem("ml.eski") && !localStorage.getItem("ml.oniz")), n + ": eski kayıt saklanmadı"); const k = await f.$eval("#oniz>div", e => e.getBoundingClientRect().height); ok(k < o.viewport.height - 20, n + ": kart ekrana sığmıyor " + k); });
++    await adim("ana sayfa", async () => { await f.click("#on1"); await sleep(1200); await sh("1-ana"); L.push(n + " ana: " + (await yaz(f, ".hero")).slice(0, 220)); ok(await f.$("#updc"), n + ": sürüm notu yok"); });
++    await adim("Çalış", async () => { await f.click("#calb"); await sleep(2200); await sh("2-calis"); L.push(n + " çalış → " + f.url().split("#")[1]); ok(!/Bir sorun çıktı|Bulunamadı/.test(await yaz(f, "#main")), n + ": Çalış açılmadı"); });
++    await adim("hesap soruları", async () => {
++      await f.evaluate(() => { sessionStorage.removeItem("ml.oniz"); location.hash = ""; }); await pg.reload(); f = await cer(); await f.waitForSelector(".hero", { timeout: 30000, state: "attached" }); await f.click("#on2"); await f.waitForSelector("#rv .opt", { timeout: 30000 }); const S = { yeni: 0, ipucu: 0, sayi: 0, benzer: 0 }; let i = 0;
++      for (; i < 8; i++) {
++        await sleep(500); const yeni = await say(f, "#rv .vrc"); S.yeni += yeni ? 1 : 0; const ip = await f.$("#rv .ipb"); if (ip) { S.ipucu++; if (S.ipucu === 1) { await ip.click(); await sleep(400); ok(await say(f, "#rv .ipk .cr"), n + ": İpucu satır açmadı"); await f.evaluate(() => { const d = document.querySelector("#main .doc"); d.scrollTop = d.scrollHeight; }); await sleep(300); await sh("3-ipucu"); const ust = await f.evaluate(() => { const x = document.querySelector("#rv .ipb") || document.querySelector("#rv .ipk"), r = x.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && (x === e || x.contains(e)); }); ok(ust, n + ": en alta inince İpucu düğmesi örtülü kalıyor"); } }
++        const ids = await f.evaluate(() => { const x = [...document.querySelectorAll("#rv .opts .opt")]; return x.length; }); ok(ids === 5, n + ": şık sayısı " + ids); let bz = 0;
++        for (const sira of [0, 1]) { const q = await f.evaluate(() => { const B = [...document.querySelectorAll("#rv .opts .opt")].filter(x => !x.closest(".bz")); return B.length; }); if (!q) break; const B = await f.$$("#rv .opts .opt"); await B[sira].click(); await sleep(900); bz = await say(f, "#rv .bz"); break; }
++        if (bz) { const h = await yaz(f, "#rv .bzh b"); S[/yeni sayılar/.test(h) ? "sayi" : "benzer"]++; if (S.sayi + S.benzer === 1) { await f.$eval("#rv .bz", e => e.scrollIntoView({ block: "center" })); await sleep(300); await sh("4-benzer"); } }
++        const s = await f.evaluateHandle(() => [...document.querySelectorAll("#main button")].find(x => /^(Sonraki|Bitir|Devam)/.test(x.innerText.trim()) && !x.disabled)); if (!s.asElement()) break; await s.asElement().click();
++      }
++      L.push(n + " tekrar: " + JSON.stringify(S) + " soru " + i); ok(S.yeni === 6, n + ": “Yeni sayılar” 6 olmalıydı, " + S.yeni); ok(S.ipucu === 6, n + ": İpucu 6 soruda olmalıydı, " + S.ipucu); ok(S.sayi + S.benzer >= 4, n + ": benzer soru az çıktı");
++    });
++    await adim("slayt", async () => { await git(f, "#/d/vucut-sivi-kompartmanlari/12", 2500); await sh("5-slayt"); ok(await f.evaluate(() => { const g = document.querySelector('.pg[data-p="12"] img'); return g && g.complete && g.naturalWidth > 500; }), n + ": K3 slaytının resmi gelmedi"); await f.click('.kdock [data-dk="ac"]'); await sleep(600); ok(await say(f, ".msk"), n + ": Kapat-aç çalışmadı"); });
++    await adim("test", async () => { await git(f, "#/t/bf-k2-tahmin-3", 2500); let t = pg.frames().find(x => /srcdoc/.test(x.url())); ok(t, n + ": test açılmadı"); await t.click("button.go"); await sleep(900); await sh("6-test"); L.push(n + " testte yeni sayılı soru etiketi: " + await say(t, ".vrc")); });
++    await adim("3D atlas", async () => { await git(f, "#/atlas?k=ust-kemik", 500); let a; for (let i = 0; i < 60; i++) { a = pg.frames().find(x => /atlas\/index/.test(x.url())); if (a && await a.evaluate(() => !!(window.AN && AN.durum().bekle === 0 && document.querySelector("[data-ds]"))).catch(() => 0)) break; await sleep(500); } ok(a && await a.evaluate(() => !!window.AN), n + ": atlas açılmadı"); await sh("7-atlas"); });
++    for (const h of ["#/lib/k3", "#/ilerleme", "#/plan", "#/tekrar", "#/cikmis", "#/karma", "#/ara?q=Km", "#/ayarlar", "#/kartlar"]) await adim(h, async () => { await git(f, h, 1100); ok(!/Bir sorun çıktı|Bulunamadı/.test(await yaz(f, "#main")), n + " " + h + " açılmadı"); });
++    if (YEDEK) await adim("kendi yedeği", async () => {
++      await f.evaluate(() => { sessionStorage.removeItem("ml.oniz"); location.hash = ""; }); await pg.reload(); f = await cer(); await (await f.$("#on3 input")).setInputFiles({ name: "bozuk.json", mimeType: "application/json", buffer: Buffer.from("{}") }); await sleep(500); ok(/açılamadı/.test(await yaz(f, "#onm")), n + ": yanlış dosyada uyarı yok");
++      await (await f.$("#on3 input")).setInputFiles(YEDEK); await sleep(2500); f = await cer(); await f.waitForSelector(".hero", { timeout: 30000, state: "attached" }); await sleep(2500); ok(/Kendi yedeğin yüklü/.test(await yaz(f, "#onm")) && !(await f.$eval("#on4", e => e.hidden)), n + ": yedek kartı değişmedi"); const J = JSON.parse(require("fs").readFileSync(YEDEK, "utf8")).profile, gz = await f.evaluate(() => { const p = JSON.parse(localStorage.getItem("ml.p.dene")); return [p.name, Object.keys(p.qh).length, Object.keys(p.srs).length]; }); ok(gz[0] === J.name && gz[1] >= Object.keys(J.qh).length && gz[2] >= Object.keys(J.srs).length * .9, n + ": yedeğin kayıtları yerine geçmedi " + gz.slice(1)); ok((await yaz(f, ".bar, .top, #main")).includes(J.name), n + ": ana sayfada yedeğin adı yok"); await sh("8-yedek"); await f.click("#on1"); await sleep(1000); await sh("9-yedek-ana");
++      for (const h of ["#/tekrar", "#/ilerleme", "#/lib/k2", "#/plan"]) { await git(f, h, 1500); ok(!/Bir sorun çıktı|Bulunamadı/.test(await yaz(f, "#main")), n + " yedekle " + h); await sh("y" + h.replace(/\W+/g, "-")); } L.push(n + " yedekle tekrar sayfası açıldı");
++      await f.evaluate(() => { sessionStorage.removeItem("ml.oniz"); location.hash = ""; }); await pg.reload(); f = await cer(); await f.click("#on4"); await sleep(2500); f = await cer(); await f.waitForSelector(".hero", { timeout: 30000, state: "attached" }); ok(/Kayıtlar örnek/.test(await yaz(f, "#onm")) && await f.evaluate(() => JSON.parse(localStorage.getItem("ml.p.dene")).name === "Önizleme" && !localStorage.getItem("ml.eski") && !localStorage.getItem("ml.yedek")), n + ": örneğe dönülmedi");
++    });
++    ok(!E.length, n + " hata: " + [...new Set(E)].join(" | ")); L.push(n + " dışarı giden: " + [...D].join(" ")); await c.close(); }
++  console.log(" - " + L.join("\n - ")); console.log(JSON.stringify({ fails: F }, null, 1)); await b.close(); process.exit(F.length ? 1 : 0); })().catch(e => { console.log("HATA", e.stack.split("\n").slice(0, 6).join("\n")); process.exit(1); });
+diff --git a/tools/onizle_ornek.js b/tools/onizle_ornek.js
+new file mode 100644
+index 0000000..225c677
+--- /dev/null
++++ b/tools/onizle_ornek.js
+@@ -0,0 +1,37 @@
++// Önizlemenin örnek kayıtları (uydurma; kimsenin gerçek kaydı değil). Geliştirme sürümünü 127.0.0.1'de açar, kayıtları uygulamanın kendi biçiminde kurar:
++//   MEDLOCK_PASS=... node tools/onizle_ornek.js http://127.0.0.1:8771/ML3/ ornek.json
++// Biten kurul büyük ölçüde çözülmüş, içinde bulunulan kurul başlamış görünür. Biyofizik tekrarında iki kez yanlış yapılmış hesap soruları (HES) ile yakın sorusu olan sözel sorular (SOZ) durur:
++// üçüncü yanlışta benzer soru çıkar, hesap soruları yeni sayılarla gelir.
++const { chromium } = require("playwright"), fs = require("fs");
++const HES = ["bfsb-vk-012", "bfsb-us-014", "bfsb-dm-027", "bfsb-vk-031", "bfsb-bp-t010", "bfsb-it-t001"], SOZ = ["bfsb-us-005", "bfsb-dm-009"];
++(async () => {
++  const b = await chromium.launch(), pg = await (await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" })).newPage(), E = []; pg.on("pageerror", e => E.push(e.message));
++  await pg.goto(process.argv[2]); await pg.waitForSelector("#pw"); await pg.fill("#pw", process.env.MEDLOCK_PASS); await pg.click("#lb");
++  await pg.waitForSelector("#pn", { timeout: 60000 }); await pg.fill("#pn", "Önizleme"); await pg.click("#pf button"); await pg.waitForSelector(".hero", { timeout: 30000 });
++  const O = await pg.evaluate(async ([HES, SOZ]) => {
++    const { S, PS, loadTest, tdeck, today, addDays } = window.__ml, td = today(), qh = {}, srs = {}, rd = {}, days = {}, tm = {}; let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, ms = g => Date.now() - g * 864e5;
++    const kr = S.cat.kurullar.find(k => td >= k.start && td <= k.end) || S.cat.kurullar[2], on = S.cat.kurullar.filter(k => k.end < td).pop();
++    const ekle = (key, q, it, g, l) => { const d = addDays(td, -g), y = q.o.map((_, i) => i).filter(i => i !== q.a)[Math.floor(r() * (q.o.length - 1))]; qh[key] = { n: 1, k: l, l, d, hh: [[d, l, 20 + Math.floor(r() * 60)].concat(l ? [] : [y])], t: q.t, c: it.c, at: ms(g) }; return y; };
++    // her destenin kendi başarısı: biten kurulda .45–.95, yenisinde başlanmış üç deste
++    const YENI = { "hucre-zarlarinin-membran-yapisi": [.9, .8], "vucut-sivi-kompartmanlari": [.85, .7], "homeostazis": [.5, .6] };
++    for (const K of [on, kr]) {
++      const D = S.cat.items.filter(i => i.g === K.id && i.k === "slayt"), B = {}; D.forEach(d => { B[d.id] = .45 + r() * .5; if (K === on ? r() < .8 : YENI[d.id] && YENI[d.id][0] > .3) rd[d.id] = { p: Math.min(d.n, 9), m: d.n, ok: K === on ? (r() < .8 ? ms(12) : 0) : YENI[d.id][0] > .7 ? ms(3) : 0, at: ms(K === on ? 12 : 1) }; });
++      for (const it of S.cat.items.filter(i => i.g === K.id && i.k === "test" && !i.nb)) for (const q of (await loadTest(it)).data) {
++        const de = tdeck(it.c, q.t), Y = YENI[de]; if (K === on ? r() > .6 : !Y || r() > Y[0]) continue;
++        const g = K === on ? 9 + Math.floor(r() * 30) : 1 + Math.floor(r() * 4), l = r() < (K === on ? B[de] || .7 : Y[1]) ? 1 : 0, key = it.id + "|" + q.id; ekle(key, q, it, g, l);
++        if (!l && it.c !== "Biyofizik") srs[key] = { b: 0, due: addDays(td, K === on ? Math.floor(r() * 16) - 1 : Math.floor(r() * 3)), w: 1, t: ms(g), u: ms(g) };
++      }
++    }
++    const it = S.byId["bf-k2-derleme"], T = await loadTest(it), yok = [];
++    for (const id of HES.concat(SOZ)) { const q = T.data.find(x => x.id === id), key = it.id + "|" + id; if (!q) { yok.push(id); continue; }
++      const y = ekle(key, q, it, 16, 0), d2 = addDays(td, -2); qh[key] = Object.assign(qh[key], { n: 2, d: d2, at: ms(2), hh: [qh[key].hh[0], [d2, 0, 55, y]] }); srs[key] = { b: 0, due: addDays(td, -1), w: 2, t: ms(16), u: ms(2) }; }
++    [22, 41, 30, 18, 35].forEach((n, i) => { const d = addDays(td, -1 - i); days[d] = { ornek: n }; tm[d] = { ornek: { Biyokimya: 900 + n * 40, Fizyoloji: 500 + n * 22, Tekrar: 420 } }; });
++    for (const [k, v] of Object.entries({ qh, srs, rd, days, tm })) PS.set(k, v);
++    return { qh: Object.keys(qh).length, srs: Object.keys(srs).length, bugun: window.__ml.srsBugun().length, yok, bz: (await Promise.all(SOZ.map(id => window.__ml.bzBul("bf-k2-derleme|" + id)))).map(x => x && x.qid) };
++  }, [HES, SOZ]);
++  await new Promise(r => setTimeout(r, 1500));
++  const L = await pg.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^ml\.(profiles|dev|prof|p\.)/.test(k)) o[k] = localStorage.getItem(k); } return o; });
++  const id = JSON.parse(L["ml.profiles"])[0].id, P = JSON.parse(L["ml.p." + id]); if (P.name !== "Önizleme") throw new Error("profil beklenen değil");
++  fs.writeFileSync(process.argv[3], JSON.stringify({ "ml.profiles": JSON.stringify([{ id: "dene", name: "Önizleme" }]), "ml.dev": '"ornek"', "ml.prof": '"dene"', "ml.p.dene": JSON.stringify(Object.assign({}, P, { id: "dene" })), "ml.seenv": '"2.8"' }));
++  console.log(JSON.stringify(O), "hata:", E.join(" | ") || "yok", "boyut", fs.statSync(process.argv[3]).size); await b.close(); if (E.length || O.yok.length || O.bz.includes(null)) process.exit(1);
++})().catch(e => { console.log("HATA", e.message); process.exit(1); });
 diff --git a/tools/sablon.py b/tools/sablon.py
 new file mode 100644
 index 0000000..0eaec9c
